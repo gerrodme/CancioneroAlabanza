@@ -2,6 +2,10 @@
 
 Formato: versión · resumen. El detalle está en `git log`. La versión vive en `pieb-cancionero/pieb-cancionero.php`.
 
+## 1.43.0 · 2026-12-18
+
+**El formulario de la canción avisa mejor y no pierde cambios.** Los errores al guardar salen en la barra fija de abajo (antes quedaban fuera de la pantalla) y además bajo el campo que falla, que recibe el foco. Quitar una partitura, un audio o una etiqueta, marcar la principal o soltar archivos cuenta como cambio sin guardar: «Cancelar» pide confirmación. Un tempo fuera de 20–400 ya no se guarda en silencio (el servidor lo borraba) y una tonalidad que no se reconoce muestra un aviso. Audios, Partituras editables y YouTube se pliegan cuando están vacíos; la ayuda de varias tonalidades solo sale con dos o más partituras; «Partitura» ya no lleva asterisco (basta con partitura o letra). Cada partitura muestra las etiquetas «Descripción» y «Tonalidad», con «Original (Sol)» como ejemplo. En el móvil los nombres de archivo ya no se parten letra a letra y la letra crece con su contenido. Autor va tras el título también al tabular, y las ayudas del formulario se leen mejor (más contraste).
+
 ## 1.42.0 · 2026-11-23
 
 **La lista de canciones aguanta mejor los momentos de mucho uso y gasta menos datos en el móvil.** Si alguien cambia una canción mientras muchas personas tienen el cancionero abierto, ahora solo una petición rehace la lista y las demás reciben la anterior unas décimas de segundo, en vez de rehacerla todas a la vez (quien hizo el cambio lo ve siempre). Al abrir el cancionero, el navegador pregunta si la lista ha cambiado y, si no, no la vuelve a descargar (antes eran ~500 KB cada vez). Guardar el equipo, la escaleta u otros ajustes de una iglesia ya no obliga a rehacer la lista, y la lista deja de llevar la miniatura de cada canción, que la interfaz no usaba (más ligera y rápida de montar). La prueba de carga (`herramientas/prueba_carga.py`) ya no pide miniaturas y revalida la lista como un navegador.

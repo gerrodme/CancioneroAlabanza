@@ -1,19 +1,19 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Cancionero 1.40.1\n"
+"Project-Id-Version: Cancionero 1.42.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-23 07:39+0000\n"
+"POT-Creation-Date: 2026-12-18 08:12+0000\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "X-Domain: pieb-cancionero\n"
 
-#: assets/cancionero.js:362 assets/cancionero.js:622 assets/cancionero.js:651 assets/cancionero.js:2439 assets/cancionero.js:2489 assets/cancionero.js:3015 assets/cultos.js:367 assets/visor.js:705 assets/visor.js:871
+#: assets/cancionero.js:362 assets/cancionero.js:622 assets/cancionero.js:651 assets/cancionero.js:2439 assets/cancionero.js:2489 assets/cancionero.js:3065 assets/cultos.js:367 assets/visor.js:705 assets/visor.js:871
 msgid "Letra"
 msgstr ""
 
-#: assets/cancionero.js:545 assets/cancionero.js:4022
+#: assets/cancionero.js:545 assets/cancionero.js:4077
 msgid "Añadir sección"
 msgstr ""
 
@@ -147,7 +147,7 @@ msgstr ""
 msgid "Nº himnario"
 msgstr ""
 
-#: assets/cancionero.js:1077 assets/cancionero.js:1797 assets/cancionero.js:3279
+#: assets/cancionero.js:1077 assets/cancionero.js:1797 assets/cancionero.js:3334
 msgctxt "tonalidad de la canción"
 msgid "Tono"
 msgstr ""
@@ -172,7 +172,7 @@ msgstr ""
 msgid "Con letra"
 msgstr ""
 
-#: assets/cancionero.js:1080 assets/cancionero.js:2487 assets/cancionero.js:3035
+#: assets/cancionero.js:1080 assets/cancionero.js:2487
 msgid "Audios"
 msgstr ""
 
@@ -224,7 +224,7 @@ msgstr ""
 msgid "Próximos cultos"
 msgstr ""
 
-#: assets/cancionero.js:1196 assets/cancionero.js:1214 assets/cancionero.js:1508 assets/cancionero.js:1531 assets/cancionero.js:1684 assets/cancionero.js:3129 assets/cancionero.js:3131
+#: assets/cancionero.js:1196 assets/cancionero.js:1214 assets/cancionero.js:1508 assets/cancionero.js:1531 assets/cancionero.js:1684 assets/cancionero.js:3184 assets/cancionero.js:3186
 msgid "Nueva canción"
 msgstr ""
 
@@ -250,7 +250,7 @@ msgstr ""
 msgid "Administración del cancionero"
 msgstr ""
 
-#: assets/cancionero.js:1238 assets/cancionero.js:1539 assets/cancionero.js:4857 assets/cancionero.js:4888
+#: assets/cancionero.js:1238 assets/cancionero.js:1539 assets/cancionero.js:4912 assets/cancionero.js:4943
 msgid "Equipo"
 msgstr ""
 
@@ -270,11 +270,11 @@ msgstr ""
 msgid "Administración"
 msgstr ""
 
-#: assets/cancionero.js:1248 assets/cancionero.js:1536 assets/cancionero.js:3387 assets/cancionero.js:5151
+#: assets/cancionero.js:1248 assets/cancionero.js:1536 assets/cancionero.js:3442 assets/cancionero.js:5206
 msgid "Ajustes y equipo"
 msgstr ""
 
-#: assets/cancionero.js:1250 assets/cancionero.js:3443
+#: assets/cancionero.js:1250 assets/cancionero.js:3498
 msgid "Acerca del Cancionero"
 msgstr ""
 
@@ -338,7 +338,7 @@ msgstr ""
 msgid "Subir partitura, letra y audios"
 msgstr ""
 
-#: assets/cancionero.js:1532 assets/cancionero.js:3355 assets/cancionero.js:3362
+#: assets/cancionero.js:1532 assets/cancionero.js:3410 assets/cancionero.js:3417
 msgid "Subir varias canciones"
 msgstr ""
 
@@ -362,7 +362,7 @@ msgstr ""
 msgid "Correos con acceso, administradores, responsables de escaleta y dominio"
 msgstr ""
 
-#: assets/cancionero.js:1540 assets/cancionero.js:4857
+#: assets/cancionero.js:1540 assets/cancionero.js:4912
 msgid "Accesos"
 msgstr ""
 
@@ -370,7 +370,7 @@ msgstr ""
 msgid "Quién entra y cuánto se usa"
 msgstr ""
 
-#: assets/cancionero.js:1541 assets/cancionero.js:4857
+#: assets/cancionero.js:1541 assets/cancionero.js:4912
 msgid "Escaleta"
 msgstr ""
 
@@ -378,7 +378,7 @@ msgstr ""
 msgid "Logo e imagen de cabecera de la hoja impresa del culto"
 msgstr ""
 
-#: assets/cancionero.js:1542 assets/cancionero.js:4857 assets/cancionero.js:4976
+#: assets/cancionero.js:1542 assets/cancionero.js:4912 assets/cancionero.js:5031
 msgid "Fondos de las letras"
 msgstr ""
 
@@ -386,7 +386,7 @@ msgstr ""
 msgid "Imágenes de fondo para las presentaciones de letras"
 msgstr ""
 
-#: assets/cancionero.js:1544 assets/cancionero.js:4858 assets/cancionero.js:4908 assets/cancionero.js:4985
+#: assets/cancionero.js:1544 assets/cancionero.js:4913 assets/cancionero.js:4963 assets/cancionero.js:5040
 msgid "Papelera"
 msgstr ""
 
@@ -398,15 +398,15 @@ msgstr ""
 msgid "Restaurar o eliminar cultos borrados"
 msgstr ""
 
-#: assets/cancionero.js:1546 assets/cancionero.js:4857
+#: assets/cancionero.js:1546 assets/cancionero.js:4912
 msgid "Acceso con Google"
 msgstr ""
 
-#: assets/cancionero.js:1546 assets/cancionero.js:4965
+#: assets/cancionero.js:1546 assets/cancionero.js:5020
 msgid "Client ID de Google"
 msgstr ""
 
-#: assets/cancionero.js:1547 assets/cancionero.js:4858
+#: assets/cancionero.js:1547 assets/cancionero.js:4913
 msgid "Archivos"
 msgstr ""
 
@@ -414,7 +414,7 @@ msgstr ""
 msgid "Protección y archivos sin usar"
 msgstr ""
 
-#: assets/cancionero.js:1548 assets/cancionero.js:4858
+#: assets/cancionero.js:1548 assets/cancionero.js:4913
 msgid "Copias de seguridad"
 msgstr ""
 
@@ -553,11 +553,11 @@ msgstr ""
 msgid "Ordenar por %s"
 msgstr ""
 
-#: assets/cancionero.js:1795 assets/cancionero.js:3269
+#: assets/cancionero.js:1795 assets/cancionero.js:3324
 msgid "Nº"
 msgstr ""
 
-#: assets/cancionero.js:1796 assets/cancionero.js:3009 assets/cultos.js:743 assets/cultos.js:2280
+#: assets/cancionero.js:1796 assets/cancionero.js:3059 assets/cultos.js:743 assets/cultos.js:2280
 msgid "Título"
 msgstr ""
 
@@ -606,7 +606,7 @@ msgid_plural "Seleccionar las %d de la lista"
 msgstr[0] ""
 msgstr[1] ""
 
-#: assets/cancionero.js:1862 assets/cancionero.js:1905 assets/cancionero.js:4564
+#: assets/cancionero.js:1862 assets/cancionero.js:1905 assets/cancionero.js:4619
 msgid "Quitar la selección"
 msgstr ""
 
@@ -614,11 +614,11 @@ msgstr ""
 msgid "Etiquetar"
 msgstr ""
 
-#: assets/cancionero.js:1864 assets/cancionero.js:3749 assets/cancionero.js:3755
+#: assets/cancionero.js:1864 assets/cancionero.js:3804 assets/cancionero.js:3810
 msgid "Borrar"
 msgstr ""
 
-#: assets/cancionero.js:1865 assets/cancionero.js:2160 assets/cancionero.js:3053 assets/cancionero.js:4191 assets/cancionero.js:4303 assets/cancionero.js:4668 assets/cancionero.js:4823 assets/cancionero.js:5632 assets/cancionero.js:6288 assets/cancionero.js:6404 assets/cultos.js:750 assets/letras.js:536
+#: assets/cancionero.js:1865 assets/cancionero.js:2160 assets/cancionero.js:3097 assets/cancionero.js:4246 assets/cancionero.js:4358 assets/cancionero.js:4723 assets/cancionero.js:4878 assets/cancionero.js:5687 assets/cancionero.js:6343 assets/cancionero.js:6459 assets/cultos.js:750 assets/letras.js:536
 msgid "Cancelar"
 msgstr ""
 
@@ -633,7 +633,7 @@ msgstr[1] ""
 msgid "No"
 msgstr ""
 
-#: assets/cancionero.js:1870 assets/cancionero.js:4830
+#: assets/cancionero.js:1870 assets/cancionero.js:4885
 msgid "Sí, borrar"
 msgstr ""
 
@@ -645,7 +645,7 @@ msgstr ""
 msgid "Escribe o elige una etiqueta."
 msgstr ""
 
-#: assets/cancionero.js:1889 assets/cancionero.js:2813
+#: assets/cancionero.js:1889 assets/cancionero.js:2838
 msgid "Esa etiqueta es universal: solo la pone la administración central."
 msgstr ""
 
@@ -653,7 +653,7 @@ msgstr ""
 msgid "Toca las canciones que quieras etiquetar (con Mayús, un rango)"
 msgstr ""
 
-#: assets/cancionero.js:1908 assets/cancionero.js:2808
+#: assets/cancionero.js:1908 assets/cancionero.js:2833
 msgid "Añadir etiqueta"
 msgstr ""
 
@@ -727,7 +727,7 @@ msgstr ""
 msgid "No se pudieron cargar las canciones: %s"
 msgstr ""
 
-#: assets/cancionero.js:1974 assets/cancionero.js:5838 assets/cancionero.js:6144 assets/cancionero.js:6293 assets/cancionero.js:6418 assets/cultos.js:63
+#: assets/cancionero.js:1974 assets/cancionero.js:5893 assets/cancionero.js:6199 assets/cancionero.js:6348 assets/cancionero.js:6473 assets/cultos.js:63
 #, javascript-format
 msgid "%d canción"
 msgid_plural "%d canciones"
@@ -795,7 +795,7 @@ msgstr ""
 msgid "Sin letra"
 msgstr ""
 
-#: assets/cancionero.js:2044 assets/cancionero.js:5696
+#: assets/cancionero.js:2044 assets/cancionero.js:5751
 #, javascript-format
 msgid "%d audio"
 msgid_plural "%d audios"
@@ -839,19 +839,19 @@ msgstr[1] ""
 msgid "Nunca"
 msgstr ""
 
-#: assets/cancionero.js:2198 assets/cancionero.js:6455
+#: assets/cancionero.js:2198 assets/cancionero.js:6510
 msgid "¿Cerrar sin guardar los cambios?"
 msgstr ""
 
-#: assets/cancionero.js:2198 assets/cancionero.js:6455
+#: assets/cancionero.js:2198 assets/cancionero.js:6510
 msgid "Cerrar sin guardar"
 msgstr ""
 
-#: assets/cancionero.js:2198 assets/cancionero.js:6455
+#: assets/cancionero.js:2198 assets/cancionero.js:6510
 msgid "Seguir editando"
 msgstr ""
 
-#: assets/cancionero.js:2247 assets/cancionero.js:3360 assets/cancionero.js:4223 assets/cancionero.js:6183 assets/cancionero.js:6326 assets/cultos.js:1768 assets/letras.js:531 assets/visor.js:727 assets/visor.js:873
+#: assets/cancionero.js:2247 assets/cancionero.js:3415 assets/cancionero.js:4278 assets/cancionero.js:6238 assets/cancionero.js:6381 assets/cultos.js:1768 assets/letras.js:531 assets/visor.js:727 assets/visor.js:873
 msgid "Cerrar"
 msgstr ""
 
@@ -871,7 +871,7 @@ msgstr ""
 msgid "Error"
 msgstr ""
 
-#: assets/cancionero.js:2440 assets/cancionero.js:2936
+#: assets/cancionero.js:2440 assets/cancionero.js:2977
 msgid "Audio"
 msgstr ""
 
@@ -883,7 +883,7 @@ msgstr ""
 msgid "Ver canciones con esta etiqueta"
 msgstr ""
 
-#: assets/cancionero.js:2455 assets/cancionero.js:2509 assets/cancionero.js:2564 assets/cancionero.js:2852 assets/cancionero.js:2912 assets/cancionero.js:3011 assets/cultos.js:368 assets/cultos.js:599
+#: assets/cancionero.js:2455 assets/cancionero.js:2509 assets/cancionero.js:2564 assets/cancionero.js:2883 assets/cancionero.js:3062 assets/cultos.js:368 assets/cultos.js:599
 msgid "Tonalidad"
 msgstr ""
 
@@ -901,7 +901,7 @@ msgstr ""
 msgid "Cantar"
 msgstr ""
 
-#: assets/cancionero.js:2467 assets/cancionero.js:4223 assets/cultos.js:386
+#: assets/cancionero.js:2467 assets/cancionero.js:4278 assets/cultos.js:386
 msgid "Editar"
 msgstr ""
 
@@ -929,7 +929,7 @@ msgstr ""
 msgid "Completa la ficha:"
 msgstr ""
 
-#: assets/cancionero.js:2488 assets/cancionero.js:3039
+#: assets/cancionero.js:2488
 msgid "Partituras editables"
 msgstr ""
 
@@ -949,7 +949,7 @@ msgstr ""
 msgid "Versiones en YouTube"
 msgstr ""
 
-#: assets/cancionero.js:2494 assets/cancionero.js:3020
+#: assets/cancionero.js:2494 assets/cancionero.js:3070
 msgid "Notas para el equipo"
 msgstr ""
 
@@ -1061,7 +1061,7 @@ msgstr ""
 msgid "¿Borrar «%s»? Se mueve a la papelera del cancionero y un administrador podrá recuperarla."
 msgstr ""
 
-#: assets/cancionero.js:2724 assets/cancionero.js:3025
+#: assets/cancionero.js:2724
 msgid "obligatorio"
 msgstr ""
 
@@ -1103,287 +1103,317 @@ msgstr ""
 msgid "p. ej. 72"
 msgstr ""
 
-#: assets/cancionero.js:2801
+#: assets/cancionero.js:2819
+msgid "No reconozco esa tonalidad (p. ej. Sol, Mi m, F#)."
+msgstr ""
+
+#: assets/cancionero.js:2826
 msgid "Algunos datos los rellenó otra persona y no se pueden cambiar aquí."
 msgstr ""
 
-#: assets/cancionero.js:2808
+#: assets/cancionero.js:2833
 msgid "Navidad, Santa Cena, alabanza…"
 msgstr ""
 
 #. %s: nombre de la etiqueta %s: nombre del archivo %s: título de la canción
-#: assets/cancionero.js:2825 assets/cancionero.js:2866 assets/cancionero.js:3287 assets/cultos.js:663
+#: assets/cancionero.js:2851 assets/cancionero.js:2901 assets/cancionero.js:3342 assets/cultos.js:663
 #, javascript-format
 msgid "Quitar %s"
 msgstr ""
 
 #. 1: nombre del archivo, 2: tamaño del archivo, 3: tamaño máximo permitido
-#: assets/cancionero.js:2839
+#: assets/cancionero.js:2865
 #, javascript-format
 msgid "«%1$s» pesa %2$s; el máximo es %3$s"
 msgstr ""
 
 #. %s: nombre del archivo %s: título de la canción
-#: assets/cancionero.js:2856 assets/cancionero.js:3280 assets/cultos.js:601
+#: assets/cancionero.js:2886 assets/cancionero.js:3335 assets/cultos.js:601
 #, javascript-format
 msgid "Tonalidad de %s"
 msgstr ""
 
-#: assets/cancionero.js:2871 assets/cancionero.js:3230
+#. %s: tonalidad de la canción, p. ej. Sol
+#: assets/cancionero.js:2893
+#, javascript-format
+msgid "Original (%s)"
+msgstr ""
+
+#: assets/cancionero.js:2893
+msgid "Original"
+msgstr ""
+
+#: assets/cancionero.js:2908
+msgid "Si subes la canción en varias tonalidades, indica la de cada partitura. Sin tonalidad, se entiende que está en la original de la canción."
+msgstr ""
+
+#: assets/cancionero.js:2909
+msgid "Si subes la canción en varias tonalidades, indica la de cada partitura. Sin tonalidad, se entiende que está en la habitual de la canción."
+msgstr ""
+
+#: assets/cancionero.js:2910 assets/cancionero.js:3285
 msgid "Elegir partituras"
 msgstr ""
 
 #. %s: tamaño máximo por archivo
-#: assets/cancionero.js:2872
+#: assets/cancionero.js:2911
 #, javascript-format
 msgid "PDF, JPG o PNG · máx. %s por archivo"
 msgstr ""
 
 #. %s: nombre del archivo
-#: assets/cancionero.js:2874 assets/cancionero.js:3233
+#: assets/cancionero.js:2913 assets/cancionero.js:3288
 #, javascript-format
 msgid "«%s» no es PDF, JPG ni PNG"
 msgstr ""
 
-#: assets/cancionero.js:2885
+#: assets/cancionero.js:2926
 msgid "Principal"
 msgstr ""
 
-#: assets/cancionero.js:2886
+#: assets/cancionero.js:2927
 msgid "Hacer principal"
 msgstr ""
 
-#: assets/cancionero.js:2890
+#: assets/cancionero.js:2931
 msgid "ver"
 msgstr ""
 
-#: assets/cancionero.js:2893 assets/cancionero.js:2903
-msgid "Descripción (p. ej. «Original», «En Sol», «Acordes»)"
+#: assets/cancionero.js:2934 assets/cancionero.js:2944
+msgid "Descripción"
+msgstr ""
+
+#: assets/cancionero.js:2934 assets/cancionero.js:2944
+msgid "p. ej. «Original», «En Sol», «Acordes»"
 msgstr ""
 
 #. %s: nombre del archivo
-#: assets/cancionero.js:2893 assets/cancionero.js:2903 assets/cancionero.js:2963 assets/cancionero.js:2968
+#: assets/cancionero.js:2934 assets/cancionero.js:2944 assets/cancionero.js:3005 assets/cancionero.js:3010
 #, javascript-format
 msgid "Descripción de %s"
 msgstr ""
 
 #. %s: tamaño del archivo
-#: assets/cancionero.js:2900
+#: assets/cancionero.js:2941
 #, javascript-format
 msgid "nueva · %s"
 msgstr ""
 
-#: assets/cancionero.js:2917
+#: assets/cancionero.js:2957
 msgid "Elegir audios"
 msgstr ""
 
 #. %s: tamaño máximo por archivo
-#: assets/cancionero.js:2918
+#: assets/cancionero.js:2958
 #, javascript-format
 msgid "MP3, M4A, OGG, WAV o AAC · máx. %s por archivo"
 msgstr ""
 
 #. %s: nombre del archivo
-#: assets/cancionero.js:2920
+#: assets/cancionero.js:2960
 #, javascript-format
 msgid "«%s» no es un audio MP3, M4A, OGG, WAV o AAC"
 msgstr ""
 
-#: assets/cancionero.js:2929
+#: assets/cancionero.js:2969
 msgid "Nombre (p. ej. «Ensayo voces»)"
 msgstr ""
 
-#: assets/cancionero.js:2929
+#: assets/cancionero.js:2969
 msgid "Nombre del audio"
 msgstr ""
 
-#: assets/cancionero.js:2930
+#: assets/cancionero.js:2970
 msgid "Descripción (opcional)"
 msgstr ""
 
-#: assets/cancionero.js:2930
+#: assets/cancionero.js:2970
 msgid "Descripción del audio"
 msgstr ""
 
-#: assets/cancionero.js:2936
+#: assets/cancionero.js:2977
 msgid "escuchar"
 msgstr ""
 
 #. %s: tamaño del archivo
-#: assets/cancionero.js:2940 assets/cancionero.js:2967
+#: assets/cancionero.js:2981 assets/cancionero.js:3009
 #, javascript-format
 msgid "nuevo · %s"
 msgstr ""
 
-#: assets/cancionero.js:2949
+#: assets/cancionero.js:2990
 msgid "Elegir archivos editables"
 msgstr ""
 
 #. %s: tamaño máximo por archivo
-#: assets/cancionero.js:2950
+#: assets/cancionero.js:2991
 #, javascript-format
 msgid "MuseScore, MusicXML, Sibelius, Finale, Dorico, Guitar Pro, MIDI… · máx. %s por archivo"
 msgstr ""
 
 #. %s: nombre del archivo
-#: assets/cancionero.js:2952
+#: assets/cancionero.js:2993
 #, javascript-format
 msgid "«%s» no es una partitura editable (MuseScore, MusicXML, Sibelius, Finale…)"
 msgstr ""
 
-#: assets/cancionero.js:2962
+#: assets/cancionero.js:3004
 msgid "Archivo"
 msgstr ""
 
-#: assets/cancionero.js:2962
+#: assets/cancionero.js:3004
 msgid "descargar"
 msgstr ""
 
-#: assets/cancionero.js:2963 assets/cancionero.js:2968
+#: assets/cancionero.js:3005 assets/cancionero.js:3010
 msgid "Descripción (p. ej. «Arreglo coro», «En Sol»)"
 msgstr ""
 
-#: assets/cancionero.js:2981
+#: assets/cancionero.js:3024
 msgid "Enlace de YouTube"
 msgstr ""
 
-#: assets/cancionero.js:2986
+#: assets/cancionero.js:3029
 msgid "Descripción (coro, piano…)"
 msgstr ""
 
-#: assets/cancionero.js:2986
+#: assets/cancionero.js:3029
 msgid "Descripción del vídeo"
 msgstr ""
 
-#: assets/cancionero.js:2988
+#: assets/cancionero.js:3031
 msgid "Quitar enlace"
 msgstr ""
 
-#: assets/cancionero.js:2992
+#: assets/cancionero.js:3035
 msgid "Añadir enlace"
 msgstr ""
 
-#: assets/cancionero.js:2998 assets/cancionero.js:3101 assets/cultos.js:695 assets/cultos.js:798
+#: assets/cancionero.js:3048 assets/cancionero.js:3156 assets/cultos.js:695 assets/cultos.js:798
 msgid "Guardar cambios"
 msgstr ""
 
-#: assets/cancionero.js:2998 assets/cancionero.js:3101
+#: assets/cancionero.js:3048 assets/cancionero.js:3156
 msgid "Guardar canción"
 msgstr ""
 
-#: assets/cancionero.js:3005
+#: assets/cancionero.js:3055
 msgid "Esta canción la comparten varias iglesias: puedes añadir partituras, audios y datos, pero no cambiar lo que añadió otra persona."
 msgstr ""
 
-#: assets/cancionero.js:3010
-msgid "Número de himnario"
-msgstr ""
-
-#: assets/cancionero.js:3011
-msgid "Tonalidad original"
-msgstr ""
-
-#: assets/cancionero.js:3012
-msgid "Tempo (BPM)"
-msgstr ""
-
-#: assets/cancionero.js:3013
+#: assets/cancionero.js:3060
 msgid "Autor / compositor"
 msgstr ""
 
-#: assets/cancionero.js:3017
+#: assets/cancionero.js:3061
+msgid "Número de himnario"
+msgstr ""
+
+#: assets/cancionero.js:3062
+msgid "Tonalidad original"
+msgstr ""
+
+#: assets/cancionero.js:3063
+msgid "Tempo (BPM)"
+msgstr ""
+
+#: assets/cancionero.js:3067
 msgid "La letra solo la pueden corregir quien creó la canción o la administración central."
 msgstr ""
 
-#: assets/cancionero.js:3018
+#: assets/cancionero.js:3068
 msgid "Opcional. Separa las estrofas con una línea en blanco. Marca con Sección los títulos como Coro o Verso, y con Estribillo las líneas que se repiten. La letra también se usa en la búsqueda."
 msgstr ""
 
-#: assets/cancionero.js:3022
+#: assets/cancionero.js:3072
 msgid "Solo las ve tu iglesia."
 msgstr ""
 
-#: assets/cancionero.js:3026
-msgid "Puedes subir varias: la original, en otra tonalidad, con acordes…"
+#: assets/cancionero.js:3076
+msgid "Necesitas al menos una partitura o la letra. Puedes subir varias: la original, en otra tonalidad, con acordes…"
 msgstr ""
 
-#: assets/cancionero.js:3028
+#: assets/cancionero.js:3078
 msgid "La partitura principal la elige quien creó la canción."
 msgstr ""
 
-#: assets/cancionero.js:3031
-msgid "Si subes la canción en varias tonalidades, indica la de cada partitura. Sin tonalidad, se entiende que está en la original de la canción."
-msgstr ""
-
-#: assets/cancionero.js:3032
-msgid "Si subes la canción en varias tonalidades, indica la de cada partitura. Sin tonalidad, se entiende que está en la habitual de la canción."
-msgstr ""
-
 #. %s: enlace «Súbelas de golpe»
-#: assets/cancionero.js:3033
+#: assets/cancionero.js:3081
 #, javascript-format
 msgid "¿Son varias canciones distintas? %s."
 msgstr ""
 
-#: assets/cancionero.js:3033
+#: assets/cancionero.js:3081
 msgid "Súbelas de golpe"
 msgstr ""
 
-#: assets/cancionero.js:3036
+#: assets/cancionero.js:3082
+msgid "Audios (opcional)"
+msgstr ""
+
+#: assets/cancionero.js:3083
 msgid "Ensayos, voces por separado, pistas… Ponle a cada uno un nombre y, si quieres, una descripción."
 msgstr ""
 
-#: assets/cancionero.js:3040
-msgid "Opcional: el archivo original para quien quiera modificar o transportar la partitura (MuseScore, Sibelius, Finale…). Se descargan; la partitura que se ve sigue siendo el PDF o la imagen."
+#: assets/cancionero.js:3085
+msgid "Partituras editables (opcional)"
 msgstr ""
 
-#: assets/cancionero.js:3045
+#: assets/cancionero.js:3086
+msgid "El archivo original para quien quiera modificar o transportar la partitura (MuseScore, Sibelius, Finale…). Se descargan; la partitura que se ve sigue siendo el PDF o la imagen."
+msgstr ""
+
+#: assets/cancionero.js:3091
 msgid "Pulsa Intro o coma para añadir cada etiqueta."
 msgstr ""
 
-#: assets/cancionero.js:3046
+#: assets/cancionero.js:3092
 msgid "Las etiquetas son de tu iglesia. Las universales las pone la administración central."
 msgstr ""
 
-#: assets/cancionero.js:3048
-msgid "Vídeos de YouTube"
+#: assets/cancionero.js:3093
+msgid "Vídeos de YouTube (opcional)"
 msgstr ""
 
-#: assets/cancionero.js:3060 assets/cultos.js:757
+#: assets/cancionero.js:3109 assets/cultos.js:757
 msgid "Escribe el título."
 msgstr ""
 
-#: assets/cancionero.js:3062
+#: assets/cancionero.js:3111
+msgid "El tempo va de 20 a 400 BPM."
+msgstr ""
+
+#: assets/cancionero.js:3113
 msgid "Añade al menos una partitura o una letra."
 msgstr ""
 
-#: assets/cancionero.js:3063
+#: assets/cancionero.js:3115
 msgid "Hay enlaces que no son de YouTube."
 msgstr ""
 
 #. %s: nombre del archivo que se sube
-#: assets/cancionero.js:3082
+#: assets/cancionero.js:3137
 #, javascript-format
 msgid "Subiendo %s…"
 msgstr ""
 
-#: assets/cancionero.js:3088 assets/cultos.js:770
+#: assets/cancionero.js:3143 assets/cultos.js:770
 msgid "Guardando…"
 msgstr ""
 
-#: assets/cancionero.js:3092
+#: assets/cancionero.js:3147
 msgid "Cambios guardados"
 msgstr ""
 
-#: assets/cancionero.js:3092
+#: assets/cancionero.js:3147
 msgid "Canción añadida"
 msgstr ""
 
-#: assets/cancionero.js:3220 assets/cancionero.js:3308
+#: assets/cancionero.js:3275 assets/cancionero.js:3363
 msgid "Subir"
 msgstr ""
 
-#: assets/cancionero.js:3226
+#: assets/cancionero.js:3281
 #, javascript-format
 msgid "%d canción quitada de la lista"
 msgid_plural "%d canciones quitadas de la lista"
@@ -1391,167 +1421,167 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. %s: tamaño máximo por archivo
-#: assets/cancionero.js:3231
+#: assets/cancionero.js:3286
 #, javascript-format
 msgid "PDF, JPG o PNG · una canción por archivo · máx. %s cada uno"
 msgstr ""
 
-#: assets/cancionero.js:3256
+#: assets/cancionero.js:3311
 msgid "Ya hay una canción con este título"
 msgstr ""
 
-#: assets/cancionero.js:3259 assets/cancionero.js:3308 assets/cancionero.js:3628
+#: assets/cancionero.js:3314 assets/cancionero.js:3363 assets/cancionero.js:3683
 msgid "Subiendo…"
 msgstr ""
 
-#: assets/cancionero.js:3260
+#: assets/cancionero.js:3315
 msgid "Subida · ver"
 msgstr ""
 
 #. 1: tamaño del archivo, 2: tamaño máximo permitido
-#: assets/cancionero.js:3262
+#: assets/cancionero.js:3317
 #, javascript-format
 msgid "Pesa %1$s; el máximo es %2$s"
 msgstr ""
 
 #. %s: nombre del archivo
-#: assets/cancionero.js:3270
+#: assets/cancionero.js:3325
 #, javascript-format
 msgid "Número de himnario de %s"
 msgstr ""
 
 #. %s: nombre del archivo
-#: assets/cancionero.js:3274
+#: assets/cancionero.js:3329
 #, javascript-format
 msgid "Título de %s"
 msgstr ""
 
-#: assets/cancionero.js:3301
+#: assets/cancionero.js:3356
 #, javascript-format
 msgid "%d subida"
 msgid_plural "%d subidas"
 msgstr[0] ""
 msgstr[1] ""
 
-#: assets/cancionero.js:3301
+#: assets/cancionero.js:3356
 #, javascript-format
 msgid "%d por subir"
 msgstr ""
 
-#: assets/cancionero.js:3301
+#: assets/cancionero.js:3356
 msgid "Nada que subir"
 msgstr ""
 
-#: assets/cancionero.js:3302
+#: assets/cancionero.js:3357
 msgid "Elige o arrastra varias partituras: se creará una canción por archivo, con el nombre del archivo como título. Si el nombre lleva el número de himnario (menor de 300) o la tonalidad (C o Do, Bb o Sib…), se separan solos. Antes de subirlas puedes corregirlos."
 msgstr ""
 
-#: assets/cancionero.js:3306
+#: assets/cancionero.js:3361
 msgid "Quitar la que ya está en el cancionero"
 msgid_plural "Quitar las %d que ya están en el cancionero"
 msgstr[0] ""
 msgstr[1] ""
 
-#: assets/cancionero.js:3308
+#: assets/cancionero.js:3363
 #, javascript-format
 msgid "Subir %d canción"
 msgid_plural "Subir %d canciones"
 msgstr[0] ""
 msgstr[1] ""
 
-#: assets/cancionero.js:3327
+#: assets/cancionero.js:3382
 #, javascript-format
 msgid "%d canción no se pudo subir"
 msgid_plural "%d canciones no se pudieron subir"
 msgstr[0] ""
 msgstr[1] ""
 
-#: assets/cancionero.js:3327
+#: assets/cancionero.js:3382
 msgid "Canciones subidas"
 msgstr ""
 
-#: assets/cancionero.js:3387
+#: assets/cancionero.js:3442
 msgid "Cargando ajustes…"
 msgstr ""
 
-#: assets/cancionero.js:3387 assets/cancionero.js:5151 assets/cancionero.js:6419
+#: assets/cancionero.js:3442 assets/cancionero.js:5206 assets/cancionero.js:6474
 msgid "Ajustes"
 msgstr ""
 
-#: assets/cancionero.js:3414
+#: assets/cancionero.js:3469
 msgctxt "componente de terceros: JSZip, que viene dentro de PptxGenJS"
 msgid "JSZip (la incluye PptxGenJS)"
 msgstr ""
 
-#: assets/cancionero.js:3414
+#: assets/cancionero.js:3469
 msgctxt "licencia de un componente de terceros"
 msgid "MIT o GPLv3"
 msgstr ""
 
-#: assets/cancionero.js:3415
+#: assets/cancionero.js:3470
 msgctxt "componente de terceros: la tipografía en que se basa el logo"
 msgid "Unbounded (tipografía del logo)"
 msgstr ""
 
 #. %s: número de versión, p. ej. 1.17.0
-#: assets/cancionero.js:3420
+#: assets/cancionero.js:3475
 #, javascript-format
 msgid "Versión %s"
 msgstr ""
 
 #. %s: nombre que esta web da a su cancionero
-#: assets/cancionero.js:3421
+#: assets/cancionero.js:3476
 #, javascript-format
 msgid "Este cancionero: %s"
 msgstr ""
 
-#: assets/cancionero.js:3422
+#: assets/cancionero.js:3477
 msgid "Herramienta libre para que cualquier grupo gestione sus partituras, setlists y cultos."
 msgstr ""
 
-#: assets/cancionero.js:3423
+#: assets/cancionero.js:3478
 msgid "Creado por Gerson Rodrigo Menéndez."
 msgstr ""
 
-#: assets/cancionero.js:3424
+#: assets/cancionero.js:3479
 msgid "Desarrollado con la ayuda de Claude, de Anthropic."
 msgstr ""
 
-#: assets/cancionero.js:3426
+#: assets/cancionero.js:3481
 msgid "Licencia"
 msgstr ""
 
 #. %1$s y %2$s son enlaces: «GPL-2.0 o posterior» y «CC BY-SA 4.0»
-#: assets/cancionero.js:3429
+#: assets/cancionero.js:3484
 #, javascript-format
 msgid "Software libre. El código se distribuye con licencia %1$s; la documentación, con %2$s."
 msgstr ""
 
-#: assets/cancionero.js:3430
+#: assets/cancionero.js:3485
 msgid "GPL-2.0 o posterior"
 msgstr ""
 
-#: assets/cancionero.js:3431
+#: assets/cancionero.js:3486
 msgid "Se ofrece con la esperanza de que sea útil, pero sin ninguna garantía, ni siquiera la implícita de comerciabilidad o de idoneidad para un fin concreto."
 msgstr ""
 
-#: assets/cancionero.js:3434
+#: assets/cancionero.js:3489
 msgid "Código fuente y novedades"
 msgstr ""
 
-#: assets/cancionero.js:3436
+#: assets/cancionero.js:3491
 msgid "Código fuente"
 msgstr ""
 
-#: assets/cancionero.js:3437
+#: assets/cancionero.js:3492
 msgid "Novedades de cada versión"
 msgstr ""
 
-#: assets/cancionero.js:3439
+#: assets/cancionero.js:3494
 msgid "Componentes de terceros"
 msgstr ""
 
-#: assets/cancionero.js:3488
+#: assets/cancionero.js:3543
 #, javascript-format
 msgid "Bienvenida enviada a %d persona"
 msgid_plural "Bienvenida enviada a %d personas"
@@ -1559,7 +1589,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. 1: número de personas, 2: lista de correos, cada uno con su motivo
-#: assets/cancionero.js:3491
+#: assets/cancionero.js:3546
 #, javascript-format
 msgid "No se envió a %1$d persona: %2$s"
 msgid_plural "No se envió a %1$d personas: %2$s"
@@ -1567,152 +1597,152 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. %s: motivo del error
-#: assets/cancionero.js:3495
+#: assets/cancionero.js:3550
 #, javascript-format
 msgid "Se interrumpió el envío (%s). Puedes enviarla a quien falte desde la lista del equipo."
 msgstr ""
 
-#: assets/cancionero.js:3513
+#: assets/cancionero.js:3568
 msgid "Texto largo"
 msgstr ""
 
-#: assets/cancionero.js:3514
+#: assets/cancionero.js:3569
 msgid "Una canción del culto"
 msgstr ""
 
-#: assets/cancionero.js:3515
+#: assets/cancionero.js:3570
 msgid "Varias canciones del culto"
 msgstr ""
 
-#: assets/cancionero.js:3515
+#: assets/cancionero.js:3570
 msgid "Texto corto"
 msgstr ""
 
-#: assets/cancionero.js:3519
+#: assets/cancionero.js:3574
 msgid "Varias líneas: cada línea se imprime en su línea."
 msgstr ""
 
-#: assets/cancionero.js:3520
+#: assets/cancionero.js:3575
 msgid "Se elige una de las canciones del culto o se escribe un nombre."
 msgstr ""
 
-#: assets/cancionero.js:3521
+#: assets/cancionero.js:3576
 msgid "Se eligen varias de las canciones del culto o se escriben nombres."
 msgstr ""
 
-#: assets/cancionero.js:3521
+#: assets/cancionero.js:3576
 msgid "Una línea de texto."
 msgstr ""
 
-#: assets/cancionero.js:3527 assets/cancionero.js:3528
+#: assets/cancionero.js:3582 assets/cancionero.js:3583
 msgid "La primera del culto"
 msgstr ""
 
-#: assets/cancionero.js:3527 assets/cancionero.js:3528
+#: assets/cancionero.js:3582 assets/cancionero.js:3583
 msgid "La siguiente a la última asignada antes"
 msgstr ""
 
-#: assets/cancionero.js:3527 assets/cancionero.js:3528 assets/cultos.js:2047
+#: assets/cancionero.js:3582 assets/cancionero.js:3583 assets/cultos.js:2047
 msgid "Ninguna"
 msgstr ""
 
-#: assets/cancionero.js:3528
+#: assets/cancionero.js:3583
 msgid "Las que no estén en otras secciones"
 msgstr ""
 
-#: assets/cancionero.js:3616
+#: assets/cancionero.js:3671
 msgid "Elegir imagen"
 msgstr ""
 
-#: assets/cancionero.js:3623 assets/cancionero.js:4144 assets/cultos.js:2122
+#: assets/cancionero.js:3678 assets/cancionero.js:4199 assets/cultos.js:2122
 msgid "Quitar"
 msgstr ""
 
-#: assets/cancionero.js:3654
+#: assets/cancionero.js:3709
 msgid "Solo se admiten imágenes JPG o PNG."
 msgstr ""
 
 #. %s: tamaño de la imagen elegida (p. ej. 3,4 MB)
-#: assets/cancionero.js:3655
+#: assets/cancionero.js:3710
 #, javascript-format
 msgid "La imagen pesa %s y el máximo son 2 MB."
 msgstr ""
 
-#: assets/cancionero.js:3689
+#: assets/cancionero.js:3744
 msgid "Imagen de cabecera (arriba a la izquierda)"
 msgstr ""
 
-#: assets/cancionero.js:3689
+#: assets/cancionero.js:3744
 msgid "Vista previa de la imagen de cabecera"
 msgstr ""
 
-#: assets/cancionero.js:3690 assets/letras.js:584
+#: assets/cancionero.js:3745 assets/letras.js:584
 msgid "Sin imagen"
 msgstr ""
 
-#: assets/cancionero.js:3690
+#: assets/cancionero.js:3745
 msgid "JPG o PNG, de hasta 2 MB. Si no eliges ninguna, se imprime el nombre del cancionero."
 msgstr ""
 
-#: assets/cancionero.js:3693
+#: assets/cancionero.js:3748
 msgid "Logo de la iglesia (arriba a la derecha)"
 msgstr ""
 
-#: assets/cancionero.js:3693
+#: assets/cancionero.js:3748
 msgid "Vista previa del logo"
 msgstr ""
 
-#: assets/cancionero.js:3694
+#: assets/cancionero.js:3749
 msgid "Sin logo"
 msgstr ""
 
-#: assets/cancionero.js:3694
+#: assets/cancionero.js:3749
 msgid "JPG o PNG, de hasta 2 MB. Si no eliges ninguno, se imprime el logo del Cancionero."
 msgstr ""
 
-#: assets/cancionero.js:3698
+#: assets/cancionero.js:3753
 msgid "Aquí solo se eligen las dos imágenes de la cabecera de la hoja impresa. Las secciones, los títulos y el resto de la escaleta se preparan en cada culto, en su pestaña Escaleta."
 msgstr ""
 
-#: assets/cancionero.js:3700
+#: assets/cancionero.js:3755
 msgid "Cabecera de la hoja impresa"
 msgstr ""
 
-#: assets/cancionero.js:3727 assets/letras.js:590
+#: assets/cancionero.js:3782 assets/letras.js:590
 msgid "Aún no hay imágenes de fondo."
 msgstr ""
 
-#: assets/cancionero.js:3733
+#: assets/cancionero.js:3788
 msgid "Subir imágenes"
 msgstr ""
 
 #. %d: número de la imagen de fondo
-#: assets/cancionero.js:3747 assets/letras.js:586
+#: assets/cancionero.js:3802 assets/letras.js:586
 #, javascript-format
 msgid "Fondo %d"
 msgstr ""
 
 #. %d: número de la imagen de fondo
-#: assets/cancionero.js:3749
+#: assets/cancionero.js:3804
 #, javascript-format
 msgid "Borrar el fondo %d"
 msgstr ""
 
-#: assets/cancionero.js:3755
+#: assets/cancionero.js:3810
 msgid "¿Borrar esta imagen de fondo? No se puede deshacer."
 msgstr ""
 
-#: assets/cancionero.js:3761
+#: assets/cancionero.js:3816
 msgid "Fondo borrado"
 msgstr ""
 
 #. 1: número de la imagen que se está subiendo, 2: total de imágenes
-#: assets/cancionero.js:3769
+#: assets/cancionero.js:3824
 #, javascript-format
 msgid "Subiendo %1$d de %2$d…"
 msgstr ""
 
-#: assets/cancionero.js:3796
+#: assets/cancionero.js:3851
 #, javascript-format
 msgid "%d imagen subida"
 msgid_plural "%d imágenes subidas"
@@ -1720,447 +1750,447 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. 1: nombre del archivo, 2: tamaño del archivo (p. ej. 3,4 MB)
-#: assets/cancionero.js:3807
+#: assets/cancionero.js:3862
 #, javascript-format
 msgid "«%1$s» pesa %2$s y el máximo son 5 MB."
 msgstr ""
 
-#: assets/cancionero.js:3815
+#: assets/cancionero.js:3870
 msgid "Imágenes de fondo para las presentaciones de letras. Al exportar, se elige una al azar o la que quiera cada persona. Los cambios se aplican al momento."
 msgstr ""
 
-#: assets/cancionero.js:3817
+#: assets/cancionero.js:3872
 msgid "JPG o PNG, de hasta 5 MB cada una."
 msgstr ""
 
-#: assets/cancionero.js:3821 assets/letras.js:575
+#: assets/cancionero.js:3876 assets/letras.js:575
 msgid "Cargando…"
 msgstr ""
 
 #. 1: nombre de la sección o del campo, 2: posición nueva, 3: total
-#: assets/cancionero.js:3981
+#: assets/cancionero.js:4036
 #, javascript-format
 msgid "%1$s: ahora en la posición %2$d de %3$d"
 msgstr ""
 
-#: assets/cancionero.js:4011 assets/cultos.js:645 assets/cultos.js:2168
+#: assets/cancionero.js:4066 assets/cultos.js:645 assets/cultos.js:2168
 msgid "Arrastrar"
 msgstr ""
 
-#: assets/cancionero.js:4017
+#: assets/cancionero.js:4072
 msgid "No hay ninguna sección. Pulsa «Añadir sección» para crear la primera."
 msgstr ""
 
-#: assets/cancionero.js:4029 assets/cancionero.js:4045 assets/cancionero.js:4048
+#: assets/cancionero.js:4084 assets/cancionero.js:4100 assets/cancionero.js:4103
 msgid "(sin título)"
 msgstr ""
 
-#: assets/cancionero.js:4050
+#: assets/cancionero.js:4105
 msgid "Sin campos"
 msgstr ""
 
 #. %s: título de la sección
-#: assets/cancionero.js:4051 assets/cancionero.js:4061
+#: assets/cancionero.js:4106 assets/cancionero.js:4116
 #, javascript-format
 msgid "Subir la sección «%s»"
 msgstr ""
 
 #. %s: título de la sección
-#: assets/cancionero.js:4052 assets/cancionero.js:4063
+#: assets/cancionero.js:4107 assets/cancionero.js:4118
 #, javascript-format
 msgid "Bajar la sección «%s»"
 msgstr ""
 
-#: assets/cancionero.js:4061 assets/cancionero.js:4134
+#: assets/cancionero.js:4116 assets/cancionero.js:4189
 msgctxt "mover una sección o un campo de la escaleta hacia arriba"
 msgid "Subir"
 msgstr ""
 
-#: assets/cancionero.js:4063 assets/cancionero.js:4136
+#: assets/cancionero.js:4118 assets/cancionero.js:4191
 msgctxt "mover una sección o un campo de la escaleta hacia abajo"
 msgid "Bajar"
 msgstr ""
 
-#: assets/cancionero.js:4066
+#: assets/cancionero.js:4121
 msgid "p. ej. Anuncios"
 msgstr ""
 
-#: assets/cancionero.js:4069
+#: assets/cancionero.js:4124
 msgid "p. ej. (Indicación breve para este momento)"
 msgstr ""
 
-#: assets/cancionero.js:4074
+#: assets/cancionero.js:4129
 msgid "Esta sección no tiene campos y saldrá vacía en la hoja. Pulsa «Añadir campo»."
 msgstr ""
 
-#: assets/cancionero.js:4079
+#: assets/cancionero.js:4134
 msgid "Añadir campo"
 msgstr ""
 
-#: assets/cancionero.js:4110
+#: assets/cancionero.js:4165
 msgid "Canción propuesta"
 msgstr ""
 
-#: assets/cancionero.js:4110
+#: assets/cancionero.js:4165
 msgid "Canciones propuestas"
 msgstr ""
 
-#: assets/cancionero.js:4110
+#: assets/cancionero.js:4165
 msgid "Aparece ya elegida al rellenar la escaleta; se puede cambiar."
 msgstr ""
 
-#: assets/cancionero.js:4117
+#: assets/cancionero.js:4172
 msgid "Texto inicial (opcional)"
 msgstr ""
 
-#: assets/cancionero.js:4117
+#: assets/cancionero.js:4172
 msgid "Aparece ya escrito al rellenar la escaleta; se puede cambiar."
 msgstr ""
 
-#: assets/cancionero.js:4129
+#: assets/cancionero.js:4184
 msgid "p. ej. Presidencia"
 msgstr ""
 
 #. %s: nombre del campo
-#: assets/cancionero.js:4134 assets/cancionero.js:4148
+#: assets/cancionero.js:4189 assets/cancionero.js:4203
 #, javascript-format
 msgid "Subir el campo «%s»"
 msgstr ""
 
 #. %s: nombre del campo
-#: assets/cancionero.js:4136 assets/cancionero.js:4149
+#: assets/cancionero.js:4191 assets/cancionero.js:4204
 #, javascript-format
 msgid "Bajar el campo «%s»"
 msgstr ""
 
 #. %s: nombre del campo
-#: assets/cancionero.js:4138 assets/cancionero.js:4150
+#: assets/cancionero.js:4193 assets/cancionero.js:4205
 #, javascript-format
 msgid "Quitar el campo «%s»"
 msgstr ""
 
 #. %s: nombre del campo
-#: assets/cancionero.js:4143
+#: assets/cancionero.js:4198
 #, javascript-format
 msgid "Campo «%s» quitado"
 msgstr ""
 
-#: assets/cancionero.js:4157
+#: assets/cancionero.js:4212
 msgid "Tipo de campo"
 msgstr ""
 
-#: assets/cancionero.js:4158
+#: assets/cancionero.js:4213
 msgid "Etiqueta (opcional)"
 msgstr ""
 
-#: assets/cancionero.js:4158
+#: assets/cancionero.js:4213
 msgid "Si la pones, sale impresa delante del valor, como «Presidencia: …»."
 msgstr ""
 
-#: assets/cancionero.js:4161
+#: assets/cancionero.js:4216
 msgid "Preguntar si es cantado o instrumental"
 msgstr ""
 
-#: assets/cancionero.js:4161
+#: assets/cancionero.js:4216
 msgid "Cada canción lleva una casilla «Instrumental» y se imprime «(cantado)» o «(instrumental)» tras su nombre."
 msgstr ""
 
-#: assets/cancionero.js:4164
+#: assets/cancionero.js:4219
 msgid "Letra pequeña"
 msgstr ""
 
-#: assets/cancionero.js:4164
+#: assets/cancionero.js:4219
 msgid "Imprime este campo con letra más pequeña, por ejemplo para una nota."
 msgstr ""
 
 #. %s: título de la sección
-#: assets/cancionero.js:4186
+#: assets/cancionero.js:4241
 #, javascript-format
 msgid "Se quitará la sección «%s» y todos sus campos de la escaleta."
 msgstr ""
 
-#: assets/cancionero.js:4188
+#: assets/cancionero.js:4243
 msgid "Quitar sección"
 msgstr ""
 
 #. %s: título de la sección
-#: assets/cancionero.js:4198
+#: assets/cancionero.js:4253
 #, javascript-format
 msgid "Sección «%s» quitada"
 msgstr ""
 
-#: assets/cancionero.js:4199
+#: assets/cancionero.js:4254
 msgid "Sí, quitar la sección"
 msgstr ""
 
-#: assets/cancionero.js:4202 assets/cultos.js:2170
+#: assets/cancionero.js:4257 assets/cultos.js:2170
 msgid "Título de la sección"
 msgstr ""
 
-#: assets/cancionero.js:4202
+#: assets/cancionero.js:4257
 msgid "Se imprime siempre en MAYÚSCULAS."
 msgstr ""
 
-#: assets/cancionero.js:4204
+#: assets/cancionero.js:4259
 msgid "Nota bajo el título (opcional)"
 msgstr ""
 
-#: assets/cancionero.js:4204
+#: assets/cancionero.js:4259
 msgid "Sale debajo del título, en rojo y con letra más pequeña."
 msgstr ""
 
-#: assets/cancionero.js:4206
+#: assets/cancionero.js:4261
 msgid "Sección opcional: empieza sin incluir en los cultos nuevos"
 msgstr ""
 
-#: assets/cancionero.js:4206
+#: assets/cancionero.js:4261
 msgid "En cada culto nuevo aparece marcada como «No incluir en este culto»; se puede incluir cuando haga falta."
 msgstr ""
 
-#: assets/cancionero.js:4208
+#: assets/cancionero.js:4263
 msgid "Campos de la sección"
 msgstr ""
 
-#: assets/cancionero.js:4209
+#: assets/cancionero.js:4264
 msgid "Cada campo es una línea que se rellena al preparar la escaleta: un texto, o una o varias canciones del culto."
 msgstr ""
 
 #. %d: número de la sección dentro de la escaleta
-#: assets/cancionero.js:4240 assets/cultos.js:2389
+#: assets/cancionero.js:4295 assets/cultos.js:2389
 #, javascript-format
 msgid "La sección %d no tiene título: escríbelo para continuar."
 msgstr ""
 
-#: assets/cancionero.js:4262
+#: assets/cancionero.js:4317
 msgid "Cada sección es una fila de la hoja: su título a la izquierda y lo que se rellena a la derecha. Pulsa «Editar» para cambiarla. Para cambiar el orden, arrastra el asa de la izquierda o usa «Subir» y «Bajar»."
 msgstr ""
 
-#: assets/cancionero.js:4281
+#: assets/cancionero.js:4336
 msgid "p. ej. Nombre de tu iglesia o grupo"
 msgstr ""
 
-#: assets/cancionero.js:4287
+#: assets/cancionero.js:4342
 msgid "p. ej. tuiglesia.org (opcional)"
 msgstr ""
 
-#: assets/cancionero.js:4302
+#: assets/cancionero.js:4357
 msgid "Guardar ajustes"
 msgstr ""
 
 #. 1: personas a las que ya se ha enviado, 2: total de personas
-#: assets/cancionero.js:4326
+#: assets/cancionero.js:4381
 #, javascript-format
 msgid "Enviando la bienvenida… %1$d de %2$d"
 msgstr ""
 
 #. %s: fecha
-#: assets/cancionero.js:4353
+#: assets/cancionero.js:4408
 #, javascript-format
 msgid "Bienvenida enviada el %s"
 msgstr ""
 
-#: assets/cancionero.js:4419
+#: assets/cancionero.js:4474
 msgid "Para no quedarte sin acceso a los ajustes, que lo haga otro administrador."
 msgstr ""
 
-#: assets/cancionero.js:4422
+#: assets/cancionero.js:4477
 msgid "Quitar de administrador"
 msgstr ""
 
 #. %s: nombre o correo de la persona
-#: assets/cancionero.js:4423
+#: assets/cancionero.js:4478
 #, javascript-format
 msgid "%s ya no es administrador del cancionero"
 msgstr ""
 
-#: assets/cancionero.js:4426
+#: assets/cancionero.js:4481
 msgid "Hacer administrador"
 msgstr ""
 
 #. %s: nombre o correo de la persona
-#: assets/cancionero.js:4427
+#: assets/cancionero.js:4482
 #, javascript-format
 msgid "%s es administrador del cancionero"
 msgstr ""
 
-#: assets/cancionero.js:4432
+#: assets/cancionero.js:4487
 msgid "Quitar de responsable de escaleta"
-msgstr ""
-
-#. %s: nombre o correo de la persona
-#: assets/cancionero.js:4433
-#, javascript-format
-msgid "%s ya no es responsable de escaleta"
-msgstr ""
-
-#: assets/cancionero.js:4436
-msgid "Hacer responsable de escaleta"
-msgstr ""
-
-#. %s: nombre o correo de la persona
-#: assets/cancionero.js:4437
-#, javascript-format
-msgid "%s es responsable de escaleta"
-msgstr ""
-
-#: assets/cancionero.js:4441 assets/cancionero.js:4442
-msgid "Quitar del equipo"
-msgstr ""
-
-#. %s: nombre o correo de la persona
-#: assets/cancionero.js:4442
-#, javascript-format
-msgid "¿Quitar a %s del equipo? Perderá el acceso al cancionero."
-msgstr ""
-
-#. %s: nombre o correo de la persona
-#: assets/cancionero.js:4444
-#, javascript-format
-msgid "%s ya no está en el equipo"
-msgstr ""
-
-#: assets/cancionero.js:4448
-msgid "Añadir a la lista"
-msgstr ""
-
-#. %s: nombre o correo de la persona
-#: assets/cancionero.js:4449
-#, javascript-format
-msgid "%s se ha añadido a la lista"
-msgstr ""
-
-#. %s: nombre o correo de la persona
-#: assets/cancionero.js:4460 assets/cancionero.js:4463
-#, javascript-format
-msgid "Opciones de %s"
-msgstr ""
-
-#: assets/cancionero.js:4461
-msgid "Opciones"
 msgstr ""
 
 #. %s: nombre o correo de la persona
 #: assets/cancionero.js:4488
 #, javascript-format
+msgid "%s ya no es responsable de escaleta"
+msgstr ""
+
+#: assets/cancionero.js:4491
+msgid "Hacer responsable de escaleta"
+msgstr ""
+
+#. %s: nombre o correo de la persona
+#: assets/cancionero.js:4492
+#, javascript-format
+msgid "%s es responsable de escaleta"
+msgstr ""
+
+#: assets/cancionero.js:4496 assets/cancionero.js:4497
+msgid "Quitar del equipo"
+msgstr ""
+
+#. %s: nombre o correo de la persona
+#: assets/cancionero.js:4497
+#, javascript-format
+msgid "¿Quitar a %s del equipo? Perderá el acceso al cancionero."
+msgstr ""
+
+#. %s: nombre o correo de la persona
+#: assets/cancionero.js:4499
+#, javascript-format
+msgid "%s ya no está en el equipo"
+msgstr ""
+
+#: assets/cancionero.js:4503
+msgid "Añadir a la lista"
+msgstr ""
+
+#. %s: nombre o correo de la persona
+#: assets/cancionero.js:4504
+#, javascript-format
+msgid "%s se ha añadido a la lista"
+msgstr ""
+
+#. %s: nombre o correo de la persona
+#: assets/cancionero.js:4515 assets/cancionero.js:4518
+#, javascript-format
+msgid "Opciones de %s"
+msgstr ""
+
+#: assets/cancionero.js:4516
+msgid "Opciones"
+msgstr ""
+
+#. %s: nombre o correo de la persona
+#: assets/cancionero.js:4543
+#, javascript-format
 msgid "Enviar la bienvenida a %s"
 msgstr ""
 
-#: assets/cancionero.js:4502 assets/cancionero.js:5501
+#: assets/cancionero.js:4557 assets/cancionero.js:5556
 msgid "Puede cambiar los ajustes, gestionar el equipo y borrar canciones"
 msgstr ""
 
-#: assets/cancionero.js:4502 assets/cancionero.js:5501
+#: assets/cancionero.js:4557 assets/cancionero.js:5556
 msgid "Administrador"
 msgstr ""
 
-#: assets/cancionero.js:4503 assets/cancionero.js:5502
+#: assets/cancionero.js:4558 assets/cancionero.js:5557
 msgid "Puede preparar la escaleta de los cultos"
 msgstr ""
 
-#: assets/cancionero.js:4503 assets/cancionero.js:5502
+#: assets/cancionero.js:4558 assets/cancionero.js:5557
 msgid "Responsable de escaleta"
 msgstr ""
 
-#: assets/cancionero.js:4505 assets/cancionero.js:5500
+#: assets/cancionero.js:4560 assets/cancionero.js:5555
 msgid "Las cuentas de administración no reciben enlaces por correo"
 msgstr ""
 
-#: assets/cancionero.js:4505 assets/cancionero.js:5500
+#: assets/cancionero.js:4560 assets/cancionero.js:5555
 msgid "Administración · entra con contraseña"
 msgstr ""
 
-#: assets/cancionero.js:4506
+#: assets/cancionero.js:4561
 msgid "Ha entrado"
 msgstr ""
 
-#: assets/cancionero.js:4506
+#: assets/cancionero.js:4561
 msgid "Pendiente"
 msgstr ""
 
-#: assets/cancionero.js:4506 assets/cancionero.js:5503
+#: assets/cancionero.js:4561 assets/cancionero.js:5558
 msgid "Fuera de la lista"
 msgstr ""
 
-#: assets/cancionero.js:4511
+#: assets/cancionero.js:4566
 msgid "Los correos marcados son de cuentas de administración: no reciben enlaces por seguridad y entran con usuario y contraseña. Para probar el enlace, usa otro correo."
 msgstr ""
 
-#: assets/cancionero.js:4513
+#: assets/cancionero.js:4568
 msgid "Buscar en el equipo"
 msgstr ""
 
-#: assets/cancionero.js:4541
+#: assets/cancionero.js:4596
 msgid "Aún no hay nadie en la lista."
 msgstr ""
 
-#: assets/cancionero.js:4542
+#: assets/cancionero.js:4597
 msgid "Nadie coincide con la búsqueda."
 msgstr ""
 
-#: assets/cancionero.js:4555
+#: assets/cancionero.js:4610
 msgid "Seleccionar todos"
 msgstr ""
 
-#: assets/cancionero.js:4560
+#: assets/cancionero.js:4615
 msgid "Seleccionar quien no ha entrado"
 msgstr ""
 
-#: assets/cancionero.js:4577 assets/cancionero.js:4592
+#: assets/cancionero.js:4632 assets/cancionero.js:4647
 #, javascript-format
 msgid "Enviar la bienvenida a %d persona"
 msgid_plural "Enviar la bienvenida a %d personas"
 msgstr[0] ""
 msgstr[1] ""
 
-#: assets/cancionero.js:4577
+#: assets/cancionero.js:4632
 msgid "Enviar la bienvenida"
 msgstr ""
 
-#: assets/cancionero.js:4591
+#: assets/cancionero.js:4646
 #, javascript-format
 msgid "¿Enviar la bienvenida a %d persona?"
 msgid_plural "¿Enviar la bienvenida a %d personas?"
 msgstr[0] ""
 msgstr[1] ""
 
-#: assets/cancionero.js:4659
+#: assets/cancionero.js:4714
 msgid "Un correo por línea"
 msgstr ""
 
-#: assets/cancionero.js:4663 assets/cultos.js:2822
+#: assets/cancionero.js:4718 assets/cultos.js:2822
 msgid "Añadir"
 msgstr ""
 
-#: assets/cancionero.js:4670
+#: assets/cancionero.js:4725
 msgid "Correos"
 msgstr ""
 
-#: assets/cancionero.js:4670
+#: assets/cancionero.js:4725
 msgid "Uno o varios: uno por línea, o pega una lista (se separan por espacios, comas, puntos y comas o saltos de línea)."
 msgstr ""
 
-#: assets/cancionero.js:4675
+#: assets/cancionero.js:4730
 msgid "Añadir personas"
 msgstr ""
 
-#: assets/cancionero.js:4690
+#: assets/cancionero.js:4745
 msgid "Les llegará el correo de bienvenida."
 msgstr ""
 
-#: assets/cancionero.js:4690
+#: assets/cancionero.js:4745
 msgid "La bienvenida automática está desactivada (puedes enviarla después desde la lista)."
 msgstr ""
 
-#: assets/cancionero.js:4691
+#: assets/cancionero.js:4746
 msgid "La casilla de bienvenida de más abajo tiene un cambio sin guardar: hasta que guardes los ajustes se aplica lo anterior."
 msgstr ""
 
-#: assets/cancionero.js:4710
+#: assets/cancionero.js:4765
 msgid "Escribe al menos un correo."
 msgstr ""
 
 #. 1: número de correos, 2: lista de correos
-#: assets/cancionero.js:4713
+#: assets/cancionero.js:4768
 #, javascript-format
 msgid "Este correo no es válido: %2$s. No se ha añadido a nadie."
 msgid_plural "Estos correos no son válidos: %2$s. No se ha añadido a nadie."
@@ -2168,60 +2198,60 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. 1: número de correos, 2: lista de correos
-#: assets/cancionero.js:4719
+#: assets/cancionero.js:4774
 #, javascript-format
 msgid "Ya estaba en el equipo: %2$s"
 msgid_plural "Ya estaban en el equipo: %2$s"
 msgstr[0] ""
 msgstr[1] ""
 
-#: assets/cancionero.js:4728
+#: assets/cancionero.js:4783
 #, javascript-format
 msgid "%d persona añadida"
 msgid_plural "%d personas añadidas"
 msgstr[0] ""
 msgstr[1] ""
 
-#: assets/cancionero.js:4742
+#: assets/cancionero.js:4797
 msgid "Comprobando la protección de los archivos…"
 msgstr ""
 
-#: assets/cancionero.js:4749
+#: assets/cancionero.js:4804
 msgid "La carpeta de archivos privados está protegida: solo se entregan a quien ha iniciado sesión."
 msgstr ""
 
-#: assets/cancionero.js:4752
+#: assets/cancionero.js:4807
 msgid "Tu servidor entrega los archivos privados sin pedir sesión."
 msgstr ""
 
 #. %s: regla de configuración de Nginx
-#: assets/cancionero.js:4753
+#: assets/cancionero.js:4808
 #, javascript-format
 msgid "Si usas Nginx, añade esta regla a la configuración del sitio y recarga el servidor: %s. En Apache, comprueba que se permiten los archivos .htaccess (AllowOverride)."
 msgstr ""
 
-#: assets/cancionero.js:4754
+#: assets/cancionero.js:4809
 msgid "No se pudo comprobar la protección desde el servidor. Prueba a abrir una partitura en una ventana privada sin sesión: debe dar error."
 msgstr ""
 
-#: assets/cancionero.js:4758
+#: assets/cancionero.js:4813
 #, javascript-format
 msgid "Proteger %d archivo existente"
 msgid_plural "Proteger %d archivos existentes"
 msgstr[0] ""
 msgstr[1] ""
 
-#: assets/cancionero.js:4758
+#: assets/cancionero.js:4813
 msgid "Proteger archivos existentes"
 msgstr ""
 
 #. 1: archivos movidos, 2: total de archivos
-#: assets/cancionero.js:4765
+#: assets/cancionero.js:4820
 #, javascript-format
 msgid "Moviendo archivos… %1$d de %2$d"
 msgstr ""
 
-#: assets/cancionero.js:4770 assets/cancionero.js:4772
+#: assets/cancionero.js:4825 assets/cancionero.js:4827
 #, javascript-format
 msgid "%d archivo protegido"
 msgid_plural "%d archivos protegidos"
@@ -2229,63 +2259,63 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. 1: número de archivos, 2: lista de archivos con su motivo
-#: assets/cancionero.js:4771
+#: assets/cancionero.js:4826
 #, javascript-format
 msgid "%1$d no se pudieron mover: %2$s"
 msgstr ""
 
 #. %s: motivo del error
-#: assets/cancionero.js:4775
+#: assets/cancionero.js:4830
 #, javascript-format
 msgid "Se interrumpió: %s Vuelve a pulsar el botón para continuar."
 msgstr ""
 
-#: assets/cancionero.js:4782
+#: assets/cancionero.js:4837
 #, javascript-format
 msgid "Hay %d archivo subido antes de esta versión que todavía se puede abrir con su dirección directa. Muévelo a la carpeta privada (se hace por tandas; los enlaces directos antiguos dejarán de funcionar)."
 msgid_plural "Hay %d archivos subidos antes de esta versión que todavía se pueden abrir con su dirección directa. Muévelos a la carpeta privada (se hace por tandas; los enlaces directos antiguos dejarán de funcionar)."
 msgstr[0] ""
 msgstr[1] ""
 
-#: assets/cancionero.js:4783
+#: assets/cancionero.js:4838
 msgid "Todos los archivos del cancionero están en la carpeta privada."
 msgstr ""
 
-#: assets/cancionero.js:4794
+#: assets/cancionero.js:4849
 msgid "Buscando archivos sin usar…"
 msgstr ""
 
-#: assets/cancionero.js:4803
+#: assets/cancionero.js:4858
 #, javascript-format
 msgid "%d archivo es de una canción que está en la papelera: se conserva por si se recupera y aparecerá aquí cuando la papelera se vacíe."
 msgid_plural "%d archivos son de canciones que están en la papelera: se conservan por si se recuperan y aparecerán aquí cuando la papelera se vacíe."
 msgstr[0] ""
 msgstr[1] ""
 
-#: assets/cancionero.js:4805
+#: assets/cancionero.js:4860
 msgid "No hay archivos sin usar: todas las partituras, audios y editables pertenecen a alguna canción."
 msgstr ""
 
 #. 1: número de archivos, 2: tamaño total
-#: assets/cancionero.js:4814
+#: assets/cancionero.js:4869
 #, javascript-format
 msgid "Borrar %1$d archivo (%2$s)"
 msgid_plural "Borrar %1$d archivos (%2$s)"
 msgstr[0] ""
 msgstr[1] ""
 
-#: assets/cancionero.js:4814
+#: assets/cancionero.js:4869
 msgid "Marca los archivos que quieras borrar"
 msgstr ""
 
-#: assets/cancionero.js:4822
+#: assets/cancionero.js:4877
 #, javascript-format
 msgid "Se borrará %d archivo del servidor. No se puede deshacer."
 msgid_plural "Se borrarán %d archivos del servidor. No se puede deshacer."
 msgstr[0] ""
 msgstr[1] ""
 
-#: assets/cancionero.js:4827
+#: assets/cancionero.js:4882
 #, javascript-format
 msgid "%d archivo borrado"
 msgid_plural "%d archivos borrados"
@@ -2293,13 +2323,13 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. %s: espacio liberado (p. ej. 3 MB)
-#: assets/cancionero.js:4827
+#: assets/cancionero.js:4882
 #, javascript-format
 msgid "%s liberados"
 msgstr ""
 
 #. 1: número de archivos, 2: tamaño total
-#: assets/cancionero.js:4835
+#: assets/cancionero.js:4890
 #, javascript-format
 msgid "Ninguna canción usa este archivo · %2$s en total."
 msgid_plural "Ninguna canción usa estos %1$d archivos · %2$s en total."
@@ -2307,478 +2337,478 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. %s: nombre del archivo
-#: assets/cancionero.js:4838
+#: assets/cancionero.js:4893
 #, javascript-format
 msgid "Borrar %s"
 msgstr ""
 
 #. %s: título de la canción a la que pertenecía el archivo
-#: assets/cancionero.js:4841
+#: assets/cancionero.js:4896
 #, javascript-format
 msgid "era de «%s»"
 msgstr ""
 
-#: assets/cancionero.js:4857 assets/cancionero.js:4901
+#: assets/cancionero.js:4912 assets/cancionero.js:4956
 msgid "General"
 msgstr ""
 
-#: assets/cancionero.js:4858 assets/cancionero.js:4987
+#: assets/cancionero.js:4913 assets/cancionero.js:5042
 msgid "Iglesias"
 msgstr ""
 
-#: assets/cancionero.js:4884
+#: assets/cancionero.js:4939
 msgid "Esto es común a todas las iglesias."
 msgstr ""
 
 #. %s: nombre de la iglesia
-#: assets/cancionero.js:4888
+#: assets/cancionero.js:4943
 #, javascript-format
 msgid "Equipo de %s"
 msgstr ""
 
 #. %s: nombre de la iglesia activa
-#: assets/cancionero.js:4894
+#: assets/cancionero.js:4949
 #, javascript-format
 msgid "De %s: cada iglesia tiene los suyos."
 msgstr ""
 
-#: assets/cancionero.js:4902
+#: assets/cancionero.js:4957
 msgid "Nombre del cancionero"
 msgstr ""
 
-#: assets/cancionero.js:4902
+#: assets/cancionero.js:4957
 msgid "Se muestra arriba a la izquierda y en la pantalla de acceso. Por ejemplo: «Cancionero de la iglesia»."
 msgstr ""
 
-#: assets/cancionero.js:4903
+#: assets/cancionero.js:4958
 msgid "Línea bajo el nombre"
 msgstr ""
 
-#: assets/cancionero.js:4903
+#: assets/cancionero.js:4958
 msgid "Texto pequeño debajo del nombre. Por defecto es el nombre de la web; déjalo vacío para no mostrar nada."
 msgstr ""
 
-#: assets/cancionero.js:4905
+#: assets/cancionero.js:4960
 msgid "Apariencia"
 msgstr ""
 
-#: assets/cancionero.js:4906
+#: assets/cancionero.js:4961
 msgid "Tema por defecto"
 msgstr ""
 
-#: assets/cancionero.js:4906
+#: assets/cancionero.js:4961
 msgid "Para quien aún no ha elegido tema. Cada persona puede cambiarlo en su menú."
 msgstr ""
 
-#: assets/cancionero.js:4909
+#: assets/cancionero.js:4964
 msgid "Días que se conservan las canciones borradas"
 msgstr ""
 
-#: assets/cancionero.js:4909
+#: assets/cancionero.js:4964
 msgid "Pasado este plazo se eliminan solas, con sus partituras y audios. Pon 0 para no eliminarlas nunca automáticamente."
 msgstr ""
 
-#: assets/cancionero.js:4912
+#: assets/cancionero.js:4967
 msgid "Avisar por correo cuando alguien borre una canción"
 msgstr ""
 
 #. %s: correo de administración de la web
-#: assets/cancionero.js:4913
+#: assets/cancionero.js:4968
 #, javascript-format
 msgid "Les llega a los administradores del cancionero y al correo de administración de la web (%s), con la canción, sus archivos, quién la borró y cuándo. Los borrados seguidos llegan juntos en un solo correo, un minuto después."
 msgstr ""
 
-#: assets/cancionero.js:4917
+#: assets/cancionero.js:4972
 msgid "Estas personas pertenecen a esta iglesia: ven sus cultos y las canciones, que son comunes a todas."
 msgstr ""
 
-#: assets/cancionero.js:4918
+#: assets/cancionero.js:4973
 msgid "Puedes añadir a alguien que ya esté en otra iglesia: tendrá un selector para cambiar de una a otra."
 msgstr ""
 
-#: assets/cancionero.js:4919
+#: assets/cancionero.js:4974
 msgid "Cada persona entra con un enlace que recibe en su correo (o con Google, si lo configuras) y quien sale de la lista pierde el acceso. Los administradores pueden cambiar los ajustes, gestionar el equipo y borrar canciones; los responsables de escaleta, además de lo del equipo, preparan la escaleta de los cultos."
 msgstr ""
 
 #. %s: dirección de correo
-#: assets/cancionero.js:4927
+#: assets/cancionero.js:4982
 #, javascript-format
 msgid "Correo de prueba enviado a %s"
 msgstr ""
 
-#: assets/cancionero.js:4930
+#: assets/cancionero.js:4985
 msgid "Enviarme un correo de prueba"
 msgstr ""
 
-#: assets/cancionero.js:4931
+#: assets/cancionero.js:4986
 msgid "Comprueba que el servidor puede enviar los enlaces de acceso."
 msgstr ""
 
-#: assets/cancionero.js:4933
+#: assets/cancionero.js:4988
 msgid "Correo de bienvenida"
 msgstr ""
 
-#: assets/cancionero.js:4937
+#: assets/cancionero.js:4992
 msgid "Enviar un correo de bienvenida a quien se añada a la lista"
 msgstr ""
 
-#: assets/cancionero.js:4938
+#: assets/cancionero.js:4993
 msgid "Le llega el logo del cancionero, un botón para abrirlo y cómo entrar."
 msgstr ""
 
-#: assets/cancionero.js:4939
+#: assets/cancionero.js:4994
 msgid "Texto añadido a la bienvenida (opcional)"
 msgstr ""
 
-#: assets/cancionero.js:4939
+#: assets/cancionero.js:4994
 msgid "Aparece en el correo debajo de las instrucciones. Por ejemplo, dónde encontrar el cancionero en vuestra web."
 msgstr ""
 
 #. %s: dirección de correo
-#: assets/cancionero.js:4948
+#: assets/cancionero.js:5003
 #, javascript-format
 msgid "Bienvenida de prueba enviada a %s"
 msgstr ""
 
-#: assets/cancionero.js:4949
+#: assets/cancionero.js:5004
 msgid "Como tu cuenta es de administración, en tu correo el botón abre el cancionero sin iniciar sesión; al resto del equipo le deja dentro."
 msgstr ""
 
-#: assets/cancionero.js:4956
+#: assets/cancionero.js:5011
 msgid "Enviarme una bienvenida de prueba"
 msgstr ""
 
-#: assets/cancionero.js:4957
+#: assets/cancionero.js:5012
 msgid "Te llega a ti, con el texto de arriba aunque aún no esté guardado."
 msgstr ""
 
-#: assets/cancionero.js:4959
+#: assets/cancionero.js:5014
 msgid "Acceso por dominio"
 msgstr ""
 
-#: assets/cancionero.js:4960
+#: assets/cancionero.js:5015
 msgid "Dominio permitido"
 msgstr ""
 
-#: assets/cancionero.js:4960
+#: assets/cancionero.js:5015
 msgid "Opcional: cualquier cuenta de este dominio de Google Workspace podrá entrar."
 msgstr ""
 
-#: assets/cancionero.js:4964
+#: assets/cancionero.js:5019
 msgid "Acceso con Google (opcional)"
 msgstr ""
 
-#: assets/cancionero.js:4967
+#: assets/cancionero.js:5022
 msgid "Cómo obtenerlo (5 minutos)"
 msgstr ""
 
 #. %s: enlace «Google Cloud Console → Credenciales»
-#: assets/cancionero.js:4969
+#: assets/cancionero.js:5024
 #, javascript-format
 msgid "Entra en %s con una cuenta de la iglesia."
 msgstr ""
 
-#: assets/cancionero.js:4969
+#: assets/cancionero.js:5024
 msgid "Google Cloud Console → Credenciales"
 msgstr ""
 
-#: assets/cancionero.js:4970
+#: assets/cancionero.js:5025
 msgid "Configura la «Pantalla de consentimiento de OAuth» (tipo Externo, nombre «Cancionero»)."
 msgstr ""
 
-#: assets/cancionero.js:4971
+#: assets/cancionero.js:5026
 msgid "Crear credenciales → ID de cliente de OAuth → Aplicación web."
 msgstr ""
 
 #. %s: dirección web de este sitio
-#: assets/cancionero.js:4972
+#: assets/cancionero.js:5027
 #, javascript-format
 msgid "En «Orígenes de JavaScript autorizados» añade: %s"
 msgstr ""
 
-#: assets/cancionero.js:4973
+#: assets/cancionero.js:5028
 msgid "Copia el ID de cliente y pégalo aquí."
 msgstr ""
 
-#: assets/cancionero.js:4980
+#: assets/cancionero.js:5035
 msgid "Protección de los archivos"
 msgstr ""
 
-#: assets/cancionero.js:4983
+#: assets/cancionero.js:5038
 msgid "Archivos sin usar"
 msgstr ""
 
-#: assets/cancionero.js:4994
+#: assets/cancionero.js:5049
 msgid "Secciones de los ajustes"
 msgstr ""
 
-#: assets/cancionero.js:5035
+#: assets/cancionero.js:5090
 msgid "Hay cambios sin guardar"
 msgstr ""
 
-#: assets/cancionero.js:5087
+#: assets/cancionero.js:5142
 msgid "Hay correos escritos sin añadir. Pulsa «Añadir» o «Cancelar» en el formulario de añadir personas."
 msgstr ""
 
-#: assets/cancionero.js:5095
+#: assets/cancionero.js:5150
 msgid "Espera a que termine de subirse la imagen para guardar."
 msgstr ""
 
-#: assets/cancionero.js:5123
+#: assets/cancionero.js:5178
 msgid "Ajustes guardados"
 msgstr ""
 
 #. %s: número de versión del plugin
-#: assets/cancionero.js:5140
+#: assets/cancionero.js:5195
 #, javascript-format
 msgid "Cancionero · versión %s"
 msgstr ""
 
-#: assets/cancionero.js:5192 assets/cultos.js:68 assets/cultos.js:193
+#: assets/cancionero.js:5247 assets/cultos.js:68 assets/cultos.js:193
 msgctxt "fecha relativa"
 msgid "hoy"
 msgstr ""
 
-#: assets/cancionero.js:5193 assets/cultos.js:69
+#: assets/cancionero.js:5248 assets/cultos.js:69
 msgctxt "fecha relativa"
 msgid "ayer"
 msgstr ""
 
-#: assets/cancionero.js:5194 assets/cultos.js:72
+#: assets/cancionero.js:5249 assets/cultos.js:72
 #, javascript-format
 msgid "hace %d día"
 msgid_plural "hace %d días"
 msgstr[0] ""
 msgstr[1] ""
 
-#: assets/cancionero.js:5195 assets/cultos.js:73
+#: assets/cancionero.js:5250 assets/cultos.js:73
 #, javascript-format
 msgid "hace %d semana"
 msgid_plural "hace %d semanas"
 msgstr[0] ""
 msgstr[1] ""
 
-#: assets/cancionero.js:5196 assets/cultos.js:74
+#: assets/cancionero.js:5251 assets/cultos.js:74
 #, javascript-format
 msgid "hace %d mes"
 msgid_plural "hace %d meses"
 msgstr[0] ""
 msgstr[1] ""
 
-#: assets/cancionero.js:5199
+#: assets/cancionero.js:5254
 #, javascript-format
 msgid "%d persona"
 msgid_plural "%d personas"
 msgstr[0] ""
 msgstr[1] ""
 
-#: assets/cancionero.js:5200
+#: assets/cancionero.js:5255
 #, javascript-format
 msgid "%d inicio"
 msgid_plural "%d inicios"
 msgstr[0] ""
 msgstr[1] ""
 
-#: assets/cancionero.js:5201
+#: assets/cancionero.js:5256
 #, javascript-format
 msgid "%d día de uso"
 msgid_plural "%d días de uso"
 msgstr[0] ""
 msgstr[1] ""
 
-#: assets/cancionero.js:5204
+#: assets/cancionero.js:5259
 msgid "Enlace por correo"
 msgstr ""
 
-#: assets/cancionero.js:5204
+#: assets/cancionero.js:5259
 msgid "Usuario y contraseña"
 msgstr ""
 
-#: assets/cancionero.js:5208
+#: assets/cancionero.js:5263
 msgid "Móvil"
 msgstr ""
 
-#: assets/cancionero.js:5208
+#: assets/cancionero.js:5263
 msgid "Tableta"
 msgstr ""
 
-#: assets/cancionero.js:5208
+#: assets/cancionero.js:5263
 msgid "Ordenador"
 msgstr ""
 
 #. %s: fecha corta del lunes de esa semana («12 oct»)
-#: assets/cancionero.js:5254
+#: assets/cancionero.js:5309
 #, javascript-format
 msgid "Semana del %s"
 msgstr ""
 
 #. 1: tramo («Semana del 12 oct»), 2: número de personas («3 personas»), 3: número de inicios de sesión («5 inicios»)
-#: assets/cancionero.js:5306
+#: assets/cancionero.js:5361
 #, javascript-format
 msgid "%1$s: %2$s · %3$s"
 msgstr ""
 
-#: assets/cancionero.js:5313 assets/cultos.js:2981
+#: assets/cancionero.js:5368 assets/cultos.js:2981
 msgid "Ver como tabla"
 msgstr ""
 
-#: assets/cancionero.js:5315 assets/cancionero.js:5516
+#: assets/cancionero.js:5370 assets/cancionero.js:5571
 msgid "Personas"
 msgstr ""
 
-#: assets/cancionero.js:5315
+#: assets/cancionero.js:5370
 msgid "Inicios"
 msgstr ""
 
-#: assets/cancionero.js:5315 assets/cancionero.js:5395
+#: assets/cancionero.js:5370 assets/cancionero.js:5450
 msgid "Días de uso"
 msgstr ""
 
-#: assets/cancionero.js:5341
+#: assets/cancionero.js:5396
 msgid "Cargando accesos…"
 msgstr ""
 
 #. %s: motivo del error
-#: assets/cancionero.js:5345
+#: assets/cancionero.js:5400
 #, javascript-format
 msgid "No se pudieron cargar los accesos: %s"
 msgstr ""
 
-#: assets/cancionero.js:5346
+#: assets/cancionero.js:5401
 msgid "Reintentar"
 msgstr ""
 
-#: assets/cancionero.js:5353
+#: assets/cancionero.js:5408
 msgid "Se guardan los últimos 12 meses y no se anotan direcciones IP."
 msgstr ""
 
-#: assets/cancionero.js:5359
+#: assets/cancionero.js:5414
 msgid "Todavía no hay accesos registrados"
 msgstr ""
 
-#: assets/cancionero.js:5360
+#: assets/cancionero.js:5415
 msgid "Los inicios de sesión se empiezan a registrar a partir de ahora. Cuando alguien entre en el cancionero, aquí verás quién lo usa, cada cuánto y desde qué dispositivos."
 msgstr ""
 
-#: assets/cancionero.js:5372
+#: assets/cancionero.js:5427
 msgid "7 días"
 msgstr ""
 
-#: assets/cancionero.js:5372
+#: assets/cancionero.js:5427
 msgid "30 días"
 msgstr ""
 
-#: assets/cancionero.js:5372
+#: assets/cancionero.js:5427
 msgid "90 días"
 msgstr ""
 
-#: assets/cancionero.js:5372 assets/cultos.js:2842
+#: assets/cancionero.js:5427 assets/cultos.js:2842
 msgid "12 meses"
 msgstr ""
 
-#: assets/cancionero.js:5373 assets/cultos.js:2994
+#: assets/cancionero.js:5428 assets/cultos.js:2994
 msgid "Periodo"
 msgstr ""
 
 #. %s: fecha (p. ej. 30 oct 2026)
-#: assets/cancionero.js:5376
+#: assets/cancionero.js:5431
 #, javascript-format
 msgid "Se registra desde el %s."
 msgstr ""
 
-#: assets/cancionero.js:5393
+#: assets/cancionero.js:5448
 msgid "Personas activas"
 msgstr ""
 
 #. %d: personas que tienen acceso al cancionero
-#: assets/cancionero.js:5393
+#: assets/cancionero.js:5448
 #, javascript-format
 msgid "de %d con acceso"
 msgstr ""
 
-#: assets/cancionero.js:5394
+#: assets/cancionero.js:5449
 msgid "Inicios de sesión"
 msgstr ""
 
 #. %s: número medio de inicios por persona, con un decimal («2,5»)
-#: assets/cancionero.js:5394
+#: assets/cancionero.js:5449
 #, javascript-format
 msgid "%s de media por persona activa"
 msgstr ""
 
-#: assets/cancionero.js:5395
+#: assets/cancionero.js:5450
 msgid "Suma de días en que se abrió, por persona"
 msgstr ""
 
-#: assets/cancionero.js:5396 assets/cancionero.js:5513
+#: assets/cancionero.js:5451 assets/cancionero.js:5568
 msgid "Nunca han entrado"
 msgstr ""
 
-#: assets/cancionero.js:5396
+#: assets/cancionero.js:5451
 msgid "Personas con acceso que no han entrado jamás"
 msgstr ""
 
-#: assets/cancionero.js:5410
+#: assets/cancionero.js:5465
 msgid "Personas activas por día"
 msgstr ""
 
-#: assets/cancionero.js:5410
+#: assets/cancionero.js:5465
 msgid "Personas activas por semana"
 msgstr ""
 
-#: assets/cancionero.js:5410
+#: assets/cancionero.js:5465
 msgid "Personas activas por mes"
 msgstr ""
 
-#: assets/cancionero.js:5411
+#: assets/cancionero.js:5466
 msgid "Día"
 msgstr ""
 
-#: assets/cancionero.js:5411
+#: assets/cancionero.js:5466
 msgid "Semana"
 msgstr ""
 
-#: assets/cancionero.js:5411 assets/cultos.js:2983
+#: assets/cancionero.js:5466 assets/cultos.js:2983
 msgid "Mes"
 msgstr ""
 
-#: assets/cancionero.js:5412
+#: assets/cancionero.js:5467
 msgid "Personas distintas que abrieron el cancionero"
 msgstr ""
 
-#: assets/cancionero.js:5428 assets/cultos.js:3025 assets/cultos.js:3027
+#: assets/cancionero.js:5483 assets/cultos.js:3025 assets/cultos.js:3027
 msgid "Sin datos en este periodo."
 msgstr ""
 
-#: assets/cancionero.js:5438
+#: assets/cancionero.js:5493
 msgid "Cómo entran"
 msgstr ""
 
-#: assets/cancionero.js:5438
+#: assets/cancionero.js:5493
 msgid "Porcentaje de los inicios de sesión"
 msgstr ""
 
-#: assets/cancionero.js:5439
+#: assets/cancionero.js:5494
 msgid "Desde dónde"
 msgstr ""
 
-#: assets/cancionero.js:5439
+#: assets/cancionero.js:5494
 msgid "Dispositivo de cada inicio de sesión"
 msgstr ""
 
-#: assets/cancionero.js:5440
+#: assets/cancionero.js:5495
 msgid "Qué días se usa"
 msgstr ""
 
-#: assets/cancionero.js:5440
+#: assets/cancionero.js:5495
 msgid "Días de uso de cada día de la semana"
 msgstr ""
 
-#: assets/cancionero.js:5458
+#: assets/cancionero.js:5513
 msgid "No hay nadie en este grupo."
 msgstr ""
 
-#: assets/cancionero.js:5471
+#: assets/cancionero.js:5526
 #, javascript-format
 msgid "%d día de uso en este periodo"
 msgid_plural "%d días de uso en este periodo"
@@ -2786,67 +2816,67 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. %s: fecha desde la que se registran los accesos
-#: assets/cancionero.js:5472
+#: assets/cancionero.js:5527
 #, javascript-format
 msgid "Ya había entrado antes de que empezara el registro (%s)."
 msgstr ""
 
-#: assets/cancionero.js:5473
+#: assets/cancionero.js:5528
 msgid "Últimos inicios de sesión"
 msgstr ""
 
-#: assets/cancionero.js:5478
+#: assets/cancionero.js:5533
 msgid "Sin inicios de sesión registrados."
 msgstr ""
 
-#: assets/cancionero.js:5479
+#: assets/cancionero.js:5534
 msgid "Se muestran los 20 más recientes."
 msgstr ""
 
-#: assets/cancionero.js:5498
+#: assets/cancionero.js:5553
 msgid "Nunca ha entrado"
 msgstr ""
 
-#: assets/cancionero.js:5498
+#: assets/cancionero.js:5553
 msgid "Sin accesos registrados"
 msgstr ""
 
 #. %s: cuándo fue («hace 3 días»)
-#: assets/cancionero.js:5498
+#: assets/cancionero.js:5553
 #, javascript-format
 msgid "Último acceso: %s"
 msgstr ""
 
-#: assets/cancionero.js:5510
+#: assets/cancionero.js:5565
 msgctxt "filtro de las personas en Accesos"
 msgid "Todas"
 msgstr ""
 
-#: assets/cancionero.js:5511
+#: assets/cancionero.js:5566
 msgid "Activas"
 msgstr ""
 
-#: assets/cancionero.js:5512
+#: assets/cancionero.js:5567
 msgid "Sin actividad"
 msgstr ""
 
-#: assets/cancionero.js:5514
+#: assets/cancionero.js:5569
 msgid "Mostrar"
 msgstr ""
 
-#: assets/cancionero.js:5516
+#: assets/cancionero.js:5571
 msgid "Inicios de sesión y días de uso del periodo elegido. Toca una persona para ver su detalle."
 msgstr ""
 
-#: assets/cancionero.js:5525
+#: assets/cancionero.js:5580
 msgid "Se conserva hasta que un administrador la elimine"
 msgstr ""
 
-#: assets/cancionero.js:5526 assets/cancionero.js:5806
+#: assets/cancionero.js:5581 assets/cancionero.js:5861
 msgid "Se eliminará hoy"
 msgstr ""
 
-#: assets/cancionero.js:5527 assets/cancionero.js:5807
+#: assets/cancionero.js:5582 assets/cancionero.js:5862
 #, javascript-format
 msgid "Se eliminará en %d día"
 msgid_plural "Se eliminará en %d días"
@@ -2854,401 +2884,401 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. 1: fecha, 2: nombre de quien la borró
-#: assets/cancionero.js:5532
+#: assets/cancionero.js:5587
 #, javascript-format
 msgid "Borrada el %1$s por %2$s"
 msgstr ""
 
 #. %s: fecha
-#: assets/cancionero.js:5533
+#: assets/cancionero.js:5588
 #, javascript-format
 msgid "Borrada el %s"
 msgstr ""
 
-#: assets/cancionero.js:5540
+#: assets/cancionero.js:5595
 msgid "Esta canción está en la papelera"
 msgstr ""
 
-#: assets/cancionero.js:5543 assets/cancionero.js:5844 assets/cancionero.js:5902
+#: assets/cancionero.js:5598 assets/cancionero.js:5899 assets/cancionero.js:5957
 msgid "Restaurar"
 msgstr ""
 
-#: assets/cancionero.js:5544 assets/cancionero.js:5566 assets/cancionero.js:5846 assets/cancionero.js:5853
+#: assets/cancionero.js:5599 assets/cancionero.js:5621 assets/cancionero.js:5901 assets/cancionero.js:5908
 msgid "Eliminar para siempre"
 msgstr ""
 
-#: assets/cancionero.js:5555 assets/cancionero.js:5840
+#: assets/cancionero.js:5610 assets/cancionero.js:5895
 msgid "Restaurando…"
 msgstr ""
 
 #. %s: título de la canción
-#: assets/cancionero.js:5557
+#: assets/cancionero.js:5612
 #, javascript-format
 msgid "«%s» restaurada"
 msgstr ""
 
 #. %s: título de la canción
-#: assets/cancionero.js:5566
+#: assets/cancionero.js:5621
 #, javascript-format
 msgid "¿Eliminar «%s» para siempre? Se borran también sus partituras y audios y no se puede deshacer."
 msgstr ""
 
-#: assets/cancionero.js:5568 assets/cancionero.js:5848
+#: assets/cancionero.js:5623 assets/cancionero.js:5903
 msgid "Eliminando…"
 msgstr ""
 
 #. %s: título de la canción
-#: assets/cancionero.js:5570
+#: assets/cancionero.js:5625
 #, javascript-format
 msgid "«%s» eliminada para siempre"
 msgstr ""
 
-#: assets/cancionero.js:5605
+#: assets/cancionero.js:5660
 msgid "Nombre de la iglesia nueva"
 msgstr ""
 
-#: assets/cancionero.js:5607
+#: assets/cancionero.js:5662
 msgid "Crear iglesia"
 msgstr ""
 
-#: assets/cancionero.js:5612 assets/cancionero.js:5636
+#: assets/cancionero.js:5667 assets/cancionero.js:5691
 msgid "Escribe el nombre de la iglesia."
 msgstr ""
 
-#: assets/cancionero.js:5618
+#: assets/cancionero.js:5673
 msgid "Iglesia creada"
 msgstr ""
 
-#: assets/cancionero.js:5628
+#: assets/cancionero.js:5683
 msgid "Nombre de la iglesia"
 msgstr ""
 
-#: assets/cancionero.js:5630
+#: assets/cancionero.js:5685
 msgid "Guardar"
 msgstr ""
 
-#: assets/cancionero.js:5641
+#: assets/cancionero.js:5696
 msgid "Nombre guardado"
 msgstr ""
 
-#: assets/cancionero.js:5652
+#: assets/cancionero.js:5707
 msgid "la activa"
 msgstr ""
 
-#: assets/cancionero.js:5653
+#: assets/cancionero.js:5708
 msgid "Iglesia por defecto"
 msgstr ""
 
-#: assets/cancionero.js:5655
+#: assets/cancionero.js:5710
 msgid "Cambiar nombre"
 msgstr ""
 
-#: assets/cancionero.js:5656
+#: assets/cancionero.js:5711
 msgid "Archivar"
 msgstr ""
 
-#: assets/cancionero.js:5660
+#: assets/cancionero.js:5715
 msgid "Cada iglesia tiene sus propios cultos. Las canciones son comunes a todas."
 msgstr ""
 
 #. %s: nombre de la iglesia
-#: assets/cancionero.js:5680
+#: assets/cancionero.js:5735
 #, javascript-format
 msgid "¿Archivar «%s»? Deja de verse y nadie podrá entrar en ella ni ver sus cultos, pero no se borra nada: podrás recuperarla desde «Iglesias archivadas»."
 msgstr ""
 
-#: assets/cancionero.js:5681
+#: assets/cancionero.js:5736
 msgid "Es la iglesia en la que estás: la página se recargará."
 msgstr ""
 
-#: assets/cancionero.js:5682
+#: assets/cancionero.js:5737
 msgid "Archivar iglesia"
 msgstr ""
 
-#: assets/cancionero.js:5686
+#: assets/cancionero.js:5741
 msgid "Iglesia archivada"
 msgstr ""
 
-#: assets/cancionero.js:5692
+#: assets/cancionero.js:5747
 msgid "Vacía"
 msgstr ""
 
-#: assets/cancionero.js:5694 assets/cancionero.js:6144 assets/cancionero.js:6293 assets/cultos.js:64
+#: assets/cancionero.js:5749 assets/cancionero.js:6199 assets/cancionero.js:6348 assets/cultos.js:64
 #, javascript-format
 msgid "%d culto"
 msgid_plural "%d cultos"
 msgstr[0] ""
 msgstr[1] ""
 
-#: assets/cancionero.js:5695
+#: assets/cancionero.js:5750
 #, javascript-format
 msgid "%d etiqueta"
 msgid_plural "%d etiquetas"
 msgstr[0] ""
 msgstr[1] ""
 
-#: assets/cancionero.js:5697
+#: assets/cancionero.js:5752
 #, javascript-format
 msgid "%d dato de canción"
 msgid_plural "%d datos de canciones"
 msgstr[0] ""
 msgstr[1] ""
 
-#: assets/cancionero.js:5708
+#: assets/cancionero.js:5763
 msgid "Iglesia recuperada"
 msgstr ""
 
-#: assets/cancionero.js:5710
+#: assets/cancionero.js:5765
 msgid "Recuperar"
 msgstr ""
 
 #. %s: nombre de la iglesia
-#: assets/cancionero.js:5712
+#: assets/cancionero.js:5767
 #, javascript-format
 msgid "¿Eliminar «%s» del todo? Se borran también su equipo, su escaleta y sus ajustes. No se puede deshacer."
 msgstr ""
 
-#: assets/cancionero.js:5712 assets/cancionero.js:5719
+#: assets/cancionero.js:5767 assets/cancionero.js:5774
 msgid "Eliminar del todo"
 msgstr ""
 
-#: assets/cancionero.js:5716
+#: assets/cancionero.js:5771
 msgid "Iglesia eliminada"
 msgstr ""
 
-#: assets/cancionero.js:5723
+#: assets/cancionero.js:5778
 msgid "No se puede eliminar mientras tenga contenido: vacíala antes, o déjala archivada."
 msgstr ""
 
-#: assets/cancionero.js:5727
+#: assets/cancionero.js:5782
 msgid "Iglesias archivadas"
 msgstr ""
 
-#: assets/cancionero.js:5728
+#: assets/cancionero.js:5783
 msgid "No salen en el selector y nadie puede entrar en ellas. Se pueden recuperar; solo una iglesia vacía se puede eliminar del todo."
 msgstr ""
 
-#: assets/cancionero.js:5733
+#: assets/cancionero.js:5788
 msgid "Cargando las iglesias…"
 msgstr ""
 
-#: assets/cancionero.js:5750
+#: assets/cancionero.js:5805
 msgid "Nombre de la etiqueta universal"
 msgstr ""
 
-#: assets/cancionero.js:5752
+#: assets/cancionero.js:5807
 msgid "Crear etiqueta universal"
 msgstr ""
 
-#: assets/cancionero.js:5761
+#: assets/cancionero.js:5816
 msgid "Etiqueta universal creada"
 msgstr ""
 
 #. %s: nombre de la etiqueta
-#: assets/cancionero.js:5770
+#: assets/cancionero.js:5825
 #, javascript-format
 msgid "¿Que «%s» deje de ser universal? Pasará a ser una etiqueta solo de esta iglesia."
 msgstr ""
 
-#: assets/cancionero.js:5770 assets/cancionero.js:5777
+#: assets/cancionero.js:5825 assets/cancionero.js:5832
 msgid "Dejar de ser universal"
 msgstr ""
 
-#: assets/cancionero.js:5774
+#: assets/cancionero.js:5829
 msgid "La etiqueta ya no es universal"
 msgstr ""
 
-#: assets/cancionero.js:5780
+#: assets/cancionero.js:5835
 msgid "Etiquetas universales"
 msgstr ""
 
-#: assets/cancionero.js:5781
+#: assets/cancionero.js:5836
 msgid "Las ven todas las iglesias. Solo tú puedes ponerlas y quitarlas en las canciones."
 msgstr ""
 
-#: assets/cancionero.js:5784
+#: assets/cancionero.js:5839
 msgid "Si alguna iglesia ya tiene una etiqueta con ese nombre, se unen en la universal."
 msgstr ""
 
-#: assets/cancionero.js:5805
+#: assets/cancionero.js:5860
 msgid "Se conserva hasta que la administración lo elimine"
 msgstr ""
 
 #. 1: fecha, 2: nombre de quien lo borró
-#: assets/cancionero.js:5812
+#: assets/cancionero.js:5867
 #, javascript-format
 msgid "Borrado el %1$s por %2$s"
 msgstr ""
 
 #. %s: fecha
-#: assets/cancionero.js:5813
+#: assets/cancionero.js:5868
 #, javascript-format
 msgid "Borrado el %s"
 msgstr ""
 
 #. %s: nombre de la iglesia
-#: assets/cancionero.js:5820
+#: assets/cancionero.js:5875
 #, javascript-format
 msgid "Cultos borrados de %s"
 msgstr ""
 
-#: assets/cancionero.js:5821
+#: assets/cancionero.js:5876
 msgid "Cultos borrados"
 msgstr ""
 
-#: assets/cancionero.js:5822
+#: assets/cancionero.js:5877
 msgid "Cargando la papelera de cultos…"
 msgstr ""
 
-#: assets/cancionero.js:5826
+#: assets/cancionero.js:5881
 #, javascript-format
 msgid "Los cultos borrados se conservan %d día y después se eliminan solos. Los recupera la administración de la iglesia."
 msgid_plural "Los cultos borrados se conservan %d días y después se eliminan solos. Los recupera la administración de la iglesia."
 msgstr[0] ""
 msgstr[1] ""
 
-#: assets/cancionero.js:5827
+#: assets/cancionero.js:5882
 msgid "Los cultos borrados se conservan hasta que la administración de la iglesia los elimine (el borrado automático está desactivado)."
 msgstr ""
 
-#: assets/cancionero.js:5830
+#: assets/cancionero.js:5885
 msgid "No hay cultos borrados."
 msgstr ""
 
 #. %s: título del culto
-#: assets/cancionero.js:5842
+#: assets/cancionero.js:5897
 #, javascript-format
 msgid "«%s» restaurado"
 msgstr ""
 
 #. %s: título del culto
-#: assets/cancionero.js:5846
+#: assets/cancionero.js:5901
 #, javascript-format
 msgid "¿Eliminar el culto «%s» para siempre? No se puede deshacer."
 msgstr ""
 
 #. %s: título del culto
-#: assets/cancionero.js:5850
+#: assets/cancionero.js:5905
 #, javascript-format
 msgid "«%s» eliminado para siempre"
 msgstr ""
 
-#: assets/cancionero.js:5856 assets/cultos.js:84
+#: assets/cancionero.js:5911 assets/cultos.js:84
 msgid "Solo lo ve quien lo creó"
 msgstr ""
 
-#: assets/cancionero.js:5856 assets/cultos.js:84
+#: assets/cancionero.js:5911 assets/cultos.js:84
 msgid "Privado"
 msgstr ""
 
-#: assets/cancionero.js:5864
+#: assets/cancionero.js:5919
 #, javascript-format
 msgid "¿Vaciar la papelera de cultos? Se elimina para siempre %d culto. No se puede deshacer."
 msgid_plural "¿Vaciar la papelera de cultos? Se eliminan para siempre %d cultos. No se puede deshacer."
 msgstr[0] ""
 msgstr[1] ""
 
-#: assets/cancionero.js:5864 assets/cancionero.js:5872
+#: assets/cancionero.js:5919 assets/cancionero.js:5927
 msgid "Vaciar papelera de cultos"
 msgstr ""
 
-#: assets/cancionero.js:5866
+#: assets/cancionero.js:5921
 msgid "Vaciando…"
 msgstr ""
 
-#: assets/cancionero.js:5869
+#: assets/cancionero.js:5924
 #, javascript-format
 msgid "%d culto eliminado para siempre"
 msgid_plural "%d cultos eliminados para siempre"
 msgstr[0] ""
 msgstr[1] ""
 
-#: assets/cancionero.js:5882 assets/cancionero.js:5886 assets/cancionero.js:5936
+#: assets/cancionero.js:5937 assets/cancionero.js:5941 assets/cancionero.js:5991
 msgid "Canciones borradas"
 msgstr ""
 
-#: assets/cancionero.js:5883
+#: assets/cancionero.js:5938
 msgid "Cargando la papelera…"
 msgstr ""
 
-#: assets/cancionero.js:5888
+#: assets/cancionero.js:5943
 #, javascript-format
 msgid "Las canciones borradas se conservan %d día y después se eliminan solas, con sus partituras y audios."
 msgid_plural "Las canciones borradas se conservan %d días y después se eliminan solas, con sus partituras y audios."
 msgstr[0] ""
 msgstr[1] ""
 
-#: assets/cancionero.js:5889
+#: assets/cancionero.js:5944
 msgid "Las canciones borradas se conservan hasta que un administrador las elimine (el borrado automático está desactivado)."
 msgstr ""
 
-#: assets/cancionero.js:5891
+#: assets/cancionero.js:5946
 msgid "Cambiar el plazo"
 msgstr ""
 
-#: assets/cancionero.js:5893
+#: assets/cancionero.js:5948
 msgid "La papelera está vacía."
 msgstr ""
 
-#: assets/cancionero.js:5899 assets/cancionero.js:6144 assets/cancionero.js:6415
+#: assets/cancionero.js:5954 assets/cancionero.js:6199 assets/cancionero.js:6470
 #, javascript-format
 msgid "%d archivo"
 msgid_plural "%d archivos"
 msgstr[0] ""
 msgstr[1] ""
 
-#: assets/cancionero.js:5901
+#: assets/cancionero.js:5956
 msgid "Ver"
 msgstr ""
 
-#: assets/cancionero.js:5903
+#: assets/cancionero.js:5958
 msgid "Eliminar"
 msgstr ""
 
-#: assets/cancionero.js:5907
+#: assets/cancionero.js:5962
 #, javascript-format
 msgid "¿Vaciar la papelera? Se elimina para siempre %d canción con sus archivos. No se puede deshacer."
 msgid_plural "¿Vaciar la papelera? Se eliminan para siempre %d canciones con sus archivos. No se puede deshacer."
 msgstr[0] ""
 msgstr[1] ""
 
-#: assets/cancionero.js:5907 assets/cancionero.js:5932
+#: assets/cancionero.js:5962 assets/cancionero.js:5987
 msgid "Vaciar la papelera"
 msgstr ""
 
 #. 1: número de la canción que se elimina, 2: total
-#: assets/cancionero.js:5912 assets/cancionero.js:5920
+#: assets/cancionero.js:5967 assets/cancionero.js:5975
 #, javascript-format
 msgid "Eliminando %1$d de %2$d…"
 msgstr ""
 
-#: assets/cancionero.js:5915
+#: assets/cancionero.js:5970
 msgid "Vaciando la papelera"
 msgstr ""
 
-#: assets/cancionero.js:5916
+#: assets/cancionero.js:5971
 msgid "No cierres esta ventana hasta que termine."
 msgstr ""
 
-#: assets/cancionero.js:5928
+#: assets/cancionero.js:5983
 #, javascript-format
 msgid "%d canción eliminada para siempre"
 msgid_plural "%d canciones eliminadas para siempre"
 msgstr[0] ""
 msgstr[1] ""
 
-#: assets/cancionero.js:5928
+#: assets/cancionero.js:5983
 #, javascript-format
 msgid "%d no se pudo eliminar"
 msgid_plural "%d no se pudieron eliminar"
 msgstr[0] ""
 msgstr[1] ""
 
-#: assets/cancionero.js:5953
+#: assets/cancionero.js:6008
 msgid "No se pudo cargar el compresor de copias. Revisa la conexión."
 msgstr ""
 
-#: assets/cancionero.js:5975
+#: assets/cancionero.js:6030
 msgid ""
 "Copia de seguridad del Cancionero (plugin Cancionero).\n"
 "\n"
@@ -3260,305 +3290,305 @@ msgid ""
 msgstr ""
 
 #. 1: nombre del archivo, 2: código de error HTTP
-#: assets/cancionero.js:5992
+#: assets/cancionero.js:6047
 #, javascript-format
 msgid "No se pudo descargar «%1$s» (error %2$d)."
 msgstr ""
 
 #. %s: nombre del archivo
-#: assets/cancionero.js:6001
+#: assets/cancionero.js:6056
 #, javascript-format
 msgid "No se pudo descargar «%s»: se cortó la conexión. Vuelve a intentarlo."
 msgstr ""
 
 #. 1: número de archivo, 2: total de archivos, 3: nombre del archivo
-#: assets/cancionero.js:6041
+#: assets/cancionero.js:6096
 #, javascript-format
 msgid "Descargando archivo %1$d de %2$d: %3$s"
 msgstr ""
 
-#: assets/cancionero.js:6051
+#: assets/cancionero.js:6106
 msgid "Preparando el archivo…"
 msgstr ""
 
-#: assets/cancionero.js:6065
+#: assets/cancionero.js:6120
 msgid "Este archivo no es una copia del cancionero (falta copia.json)."
 msgstr ""
 
-#: assets/cancionero.js:6068
+#: assets/cancionero.js:6123
 msgid "Este archivo no es una copia del cancionero."
 msgstr ""
 
-#: assets/cancionero.js:6076
+#: assets/cancionero.js:6131
 msgid "No se pudo abrir el archivo: ¿es un .zip de copia del cancionero?"
 msgstr ""
 
-#: assets/cancionero.js:6125
+#: assets/cancionero.js:6180
 #, javascript-format
 msgid "%d canción con sus datos, letra, etiquetas y enlaces de YouTube."
 msgid_plural "%d canciones con sus datos, letras, etiquetas y enlaces de YouTube."
 msgstr[0] ""
 msgstr[1] ""
 
-#: assets/cancionero.js:6126
+#: assets/cancionero.js:6181
 msgid "Partituras, audios y editables"
 msgstr ""
 
-#: assets/cancionero.js:6126
+#: assets/cancionero.js:6181
 msgid "Los archivos de cada canción. Sin ellos la copia ocupa muy poco, pero no sirve para empezar en otra web."
 msgstr ""
 
-#: assets/cancionero.js:6127
+#: assets/cancionero.js:6182
 msgid "Todos los cultos con el orden de sus canciones (de ahí salen las estadísticas)."
 msgstr ""
 
-#: assets/cancionero.js:6128 assets/cancionero.js:6249
+#: assets/cancionero.js:6183 assets/cancionero.js:6304
 msgid "Ajustes y lista del equipo"
 msgstr ""
 
-#: assets/cancionero.js:6128
+#: assets/cancionero.js:6183
 msgid "Tema por defecto, acceso con Google y, de cada iglesia, su equipo, bienvenida, escaleta y fondos."
 msgstr ""
 
-#: assets/cancionero.js:6132
+#: assets/cancionero.js:6187
 msgid "Descargar copia"
 msgstr ""
 
-#: assets/cancionero.js:6135
+#: assets/cancionero.js:6190
 msgid "Marca al menos una cosa para copiar."
 msgstr ""
 
-#: assets/cancionero.js:6136
+#: assets/cancionero.js:6191
 msgid "Los cultos se restauran enlazando sus canciones: incluye también las canciones, o asegúrate de que ya estén donde vayas a restaurar."
 msgstr ""
 
 #. 1: lo que contiene la copia (p. ej. «12 canciones, 3 cultos»), 2: tamaño del archivo
-#: assets/cancionero.js:6143
+#: assets/cancionero.js:6198
 #, javascript-format
 msgid "Copia descargada: %1$s · %2$s. Guárdala fuera de este servidor."
 msgstr ""
 
-#: assets/cancionero.js:6145
+#: assets/cancionero.js:6200
 msgid "Copia descargada"
 msgstr ""
 
-#: assets/cancionero.js:6147
+#: assets/cancionero.js:6202
 msgid "No se pudo crear la copia"
 msgstr ""
 
-#: assets/cancionero.js:6154
+#: assets/cancionero.js:6209
 msgid "Elegir copia (.zip)"
 msgstr ""
 
-#: assets/cancionero.js:6154
+#: assets/cancionero.js:6209
 msgid "El archivo que descargaste con «Descargar copia»"
 msgstr ""
 
-#: assets/cancionero.js:6159
+#: assets/cancionero.js:6214
 msgid "Leyendo la copia…"
 msgstr ""
 
-#: assets/cancionero.js:6223
+#: assets/cancionero.js:6278
 msgid "Marcar todas"
 msgstr ""
 
-#: assets/cancionero.js:6230
+#: assets/cancionero.js:6285
 msgid "Ya existe"
 msgstr ""
 
-#: assets/cancionero.js:6230
+#: assets/cancionero.js:6285
 msgctxt "estado de una canción o culto de la copia que aún no existe en esta web"
 msgid "Nueva"
 msgstr ""
 
-#: assets/cancionero.js:6243
+#: assets/cancionero.js:6298
 msgctxt "casilla para marcar todas las filas de la lista"
 msgid "Todas"
 msgstr ""
 
-#: assets/cancionero.js:6250
+#: assets/cancionero.js:6305
 #, javascript-format
 msgid "%d correo: se añade a la lista actual, nadie pierde el acceso."
 msgid_plural "%d correos: se añaden a la lista actual, nadie pierde el acceso."
 msgstr[0] ""
 msgstr[1] ""
 
-#: assets/cancionero.js:6250
+#: assets/cancionero.js:6305
 msgid "Esta copia no los incluye."
 msgstr ""
 
-#: assets/cancionero.js:6253
+#: assets/cancionero.js:6308
 msgid "Si ya existe"
 msgstr ""
 
-#: assets/cancionero.js:6254
+#: assets/cancionero.js:6309
 msgid "Dejar la que ya hay (recomendado)"
 msgstr ""
 
-#: assets/cancionero.js:6254
+#: assets/cancionero.js:6309
 msgid "Sustituirla por la de la copia"
 msgstr ""
 
-#: assets/cancionero.js:6258
+#: assets/cancionero.js:6313
 msgid "Qué mostrar"
 msgstr ""
 
 #. %d: número de elementos de la copia
-#: assets/cancionero.js:6259
+#: assets/cancionero.js:6314
 #, javascript-format
 msgid "Mostrar todas (%d)"
 msgstr ""
 
 #. %d: número de elementos de la copia que aún no existen
-#: assets/cancionero.js:6259
+#: assets/cancionero.js:6314
 #, javascript-format
 msgid "Mostrar solo las que no existen (%d)"
 msgstr ""
 
-#: assets/cancionero.js:6268
+#: assets/cancionero.js:6323
 #, javascript-format
 msgid "La copia trae %d iglesia"
 msgid_plural "La copia trae %d iglesias"
 msgstr[0] ""
 msgstr[1] ""
 
-#: assets/cancionero.js:6268
+#: assets/cancionero.js:6323
 #, javascript-format
 msgid "%d no existe aún en esta web y se creará."
 msgid_plural "%d no existen aún en esta web y se crearán."
 msgstr[0] ""
 msgstr[1] ""
 
-#: assets/cancionero.js:6268
+#: assets/cancionero.js:6323
 msgid "todas existen ya en esta web."
 msgstr ""
 
-#: assets/cancionero.js:6269
+#: assets/cancionero.js:6324
 msgid "Copia antigua: se restaura entera en la iglesia por defecto."
 msgstr ""
 
 #. 1: fecha de la copia, 2: dirección de la web de origen, 3: tamaño del archivo
-#: assets/cancionero.js:6284
+#: assets/cancionero.js:6339
 #, javascript-format
 msgid "Copia del %1$s · %2$s · %3$s · con archivos"
 msgstr ""
 
 #. 1: fecha de la copia, 2: dirección de la web de origen, 3: tamaño del archivo
-#: assets/cancionero.js:6285
+#: assets/cancionero.js:6340
 #, javascript-format
 msgid "Copia del %1$s · %2$s · %3$s · solo datos"
 msgstr ""
 
-#: assets/cancionero.js:6287
+#: assets/cancionero.js:6342
 msgid "Restaurar una copia"
 msgstr ""
 
-#: assets/cancionero.js:6293
+#: assets/cancionero.js:6348
 msgid "los ajustes"
 msgstr ""
 
 #. %s: lo que se va a restaurar (p. ej. «12 canciones, 3 cultos»)
-#: assets/cancionero.js:6294
+#: assets/cancionero.js:6349
 #, javascript-format
 msgid "Restaurar %s"
 msgstr ""
 
-#: assets/cancionero.js:6294
+#: assets/cancionero.js:6349
 msgid "Marca qué restaurar"
 msgstr ""
 
-#: assets/cancionero.js:6297
+#: assets/cancionero.js:6352
 msgid "Lo que ya existe se deja como está; solo se añade lo nuevo."
 msgstr ""
 
-#: assets/cancionero.js:6297
+#: assets/cancionero.js:6352
 msgid "Lo que ya existe se sustituirá por la versión de la copia, incluidas sus partituras y audios."
 msgstr ""
 
-#: assets/cancionero.js:6297
+#: assets/cancionero.js:6352
 msgid "Lo que ya existe se sustituirá por la versión de la copia (sus archivos actuales se conservan)."
 msgstr ""
 
-#: assets/cancionero.js:6298
+#: assets/cancionero.js:6353
 msgid "Nada de la copia existe todavía en esta web: se añadirá todo lo que marques."
 msgstr ""
 
-#: assets/cancionero.js:6314
+#: assets/cancionero.js:6369
 #, javascript-format
 msgid "Restauración terminada con %d aviso"
 msgid_plural "Restauración terminada con %d avisos"
 msgstr[0] ""
 msgstr[1] ""
 
-#: assets/cancionero.js:6314
+#: assets/cancionero.js:6369
 msgid "Copia restaurada"
 msgstr ""
 
 #. 1: elementos añadidos, 2: elementos sustituidos, 3: elementos que ya estaban y no se han tocado
-#: assets/cancionero.js:6320
+#: assets/cancionero.js:6375
 #, javascript-format
 msgid "Añadido: %1$d · sustituido: %2$d · sin cambios: %3$d"
 msgstr ""
 
-#: assets/cancionero.js:6325
+#: assets/cancionero.js:6380
 msgid "Ver el cancionero restaurado"
 msgstr ""
 
 #. 1: iglesias creadas, 2: iglesias emparejadas con las que ya había
-#: assets/cancionero.js:6349
+#: assets/cancionero.js:6404
 #, javascript-format
 msgid "Iglesias: %1$d creadas, %2$d ya existían"
 msgstr ""
 
 #. %s: motivo del error
-#: assets/cancionero.js:6353
+#: assets/cancionero.js:6408
 #, javascript-format
 msgid "Iglesias: %s. Se detiene la restauración para no mezclar iglesias."
 msgstr ""
 
 #. %s: título de la canción
-#: assets/cancionero.js:6359 assets/cancionero.js:6365
+#: assets/cancionero.js:6414 assets/cancionero.js:6420
 #, javascript-format
 msgid "«%s»: ya estaba, sin cambios"
 msgstr ""
 
 #. %s: título de la canción
-#: assets/cancionero.js:6363
+#: assets/cancionero.js:6418
 #, javascript-format
 msgid "«%s»: añadida"
 msgstr ""
 
 #. %s: título de la canción
-#: assets/cancionero.js:6364
+#: assets/cancionero.js:6419
 #, javascript-format
 msgid "«%s»: sustituida"
 msgstr ""
 
 #. 1: título de la canción, 2: motivo del error
-#: assets/cancionero.js:6366
+#: assets/cancionero.js:6421
 #, javascript-format
 msgid "«%1$s»: %2$s"
 msgstr ""
 
 #. 1: título del culto, 2: fecha
-#: assets/cancionero.js:6375
+#: assets/cancionero.js:6430
 #, javascript-format
 msgid "Culto «%1$s» (%2$s): añadido"
 msgstr ""
 
 #. 1: título del culto, 2: fecha
-#: assets/cancionero.js:6376
+#: assets/cancionero.js:6431
 #, javascript-format
 msgid "Culto «%1$s» (%2$s): sustituido"
 msgstr ""
 
 #. 1: título del culto, 2: fecha
-#: assets/cancionero.js:6377
+#: assets/cancionero.js:6432
 #, javascript-format
 msgid "Culto «%1$s» (%2$s): ya estaba, sin cambios"
 msgstr ""
 
-#: assets/cancionero.js:6378
+#: assets/cancionero.js:6433
 #, javascript-format
 msgid "%d canción no está en esta web"
 msgid_plural "%d canciones no están en esta web"
@@ -3566,83 +3596,83 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. 1: título del culto, 2: motivo del error
-#: assets/cancionero.js:6379
+#: assets/cancionero.js:6434
 #, javascript-format
 msgid "Culto «%1$s»: %2$s"
 msgstr ""
 
-#: assets/cancionero.js:6386
+#: assets/cancionero.js:6441
 #, javascript-format
 msgid "Ajustes restaurados · %d correo en la lista del equipo"
 msgid_plural "Ajustes restaurados · %d correos en la lista del equipo"
 msgstr[0] ""
 msgstr[1] ""
 
-#: assets/cancionero.js:6386
+#: assets/cancionero.js:6441
 msgid "Ajustes restaurados"
 msgstr ""
 
 #. %s: motivo del error
-#: assets/cancionero.js:6387
+#: assets/cancionero.js:6442
 #, javascript-format
 msgid "Ajustes: %s"
 msgstr ""
 
 #. 1: paso actual, 2: total de pasos
-#: assets/cancionero.js:6391
+#: assets/cancionero.js:6446
 #, javascript-format
 msgid "Restaurando %1$d de %2$d…"
 msgstr ""
 
-#: assets/cancionero.js:6400
+#: assets/cancionero.js:6455
 msgid "Sí, restaurar"
 msgstr ""
 
-#: assets/cancionero.js:6403
+#: assets/cancionero.js:6458
 msgid "Lo que ya existe se sustituirá por la versión de la copia. ¿Seguimos?"
 msgstr ""
 
-#: assets/cancionero.js:6403
+#: assets/cancionero.js:6458
 msgid "¿Restaurar lo marcado?"
 msgstr ""
 
-#: assets/cancionero.js:6411
+#: assets/cancionero.js:6466
 msgid "Qué ver"
 msgstr ""
 
 #. %d: número de canciones de la copia
-#: assets/cancionero.js:6412
+#: assets/cancionero.js:6467
 #, javascript-format
 msgid "Canciones (%d)"
 msgstr ""
 
 #. %d: número de cultos de la copia
-#: assets/cancionero.js:6417
+#: assets/cancionero.js:6472
 #, javascript-format
 msgid "Cultos (%d)"
 msgstr ""
 
-#: assets/cancionero.js:6420
+#: assets/cancionero.js:6475
 msgid "Si una canción o un culto ya existe"
 msgstr ""
 
-#: assets/cancionero.js:6428
+#: assets/cancionero.js:6483
 msgid "Crear una copia"
 msgstr ""
 
-#: assets/cancionero.js:6429
+#: assets/cancionero.js:6484
 msgid "Se descarga un .zip con todo lo que marques. Con él puedes recuperar el cancionero aquí o continuar en otra web con WordPress y este plugin."
 msgstr ""
 
-#: assets/cancionero.js:6430
+#: assets/cancionero.js:6485
 msgid "La copia incluye todas las iglesias. Los cultos privados de otras personas no se incluyen."
 msgstr ""
 
-#: assets/cancionero.js:6435
+#: assets/cancionero.js:6490
 msgid "Restaurar desde una copia"
 msgstr ""
 
-#: assets/cancionero.js:6436
+#: assets/cancionero.js:6491
 msgid "Abre una copia y elige qué recuperar: todo, o solo algunas canciones o cultos. Antes de cambiar nada verás qué ya existe en esta web."
 msgstr ""
 
@@ -4914,7 +4944,7 @@ msgstr ""
 msgid "Escenario"
 msgstr ""
 
-#: includes/ajustes.php:24 assets/cancionero.js:2477 assets/cancionero.js:2892 assets/cancionero.js:3025 assets/cultos.js:366 assets/visor.js:725
+#: includes/ajustes.php:24 assets/cancionero.js:2477 assets/cancionero.js:2933 assets/cancionero.js:3075 assets/cultos.js:366 assets/visor.js:725
 msgid "Partitura"
 msgstr ""
 
@@ -5177,19 +5207,19 @@ msgid "«%s» no es un PDF ni una imagen JPG/PNG."
 msgstr ""
 
 #. 1: nombre del archivo, 2: código de error de PHP
-#: includes/canciones.php:822 includes/escaleta.php:636 includes/fondos.php:114
+#: includes/canciones.php:903 includes/escaleta.php:636 includes/fondos.php:114
 #, php-format
 msgid "No se pudo subir «%1$s» (error %2$d)."
 msgstr ""
 
 #. 1: nombre del archivo, 2: tamaño del archivo, 3: tamaño máximo permitido
-#: includes/canciones.php:845 includes/escaleta.php:645 includes/fondos.php:123 includes/rest.php:114
+#: includes/canciones.php:926 includes/escaleta.php:645 includes/fondos.php:123 includes/rest.php:114
 #, php-format
 msgid "«%1$s» pesa %2$s; el máximo es %3$s."
 msgstr ""
 
 #. %s: nombre del archivo
-#: includes/canciones.php:939
+#: includes/canciones.php:1020
 #, php-format
 msgid "No se encontró «%s» en el servidor: vuelve a elegir el archivo."
 msgstr ""
@@ -5202,7 +5232,7 @@ msgstr ""
 msgid "Culto"
 msgstr ""
 
-#: includes/cultos.php:28 assets/cancionero.js:6127
+#: includes/cultos.php:28 assets/cancionero.js:6182
 msgid "Cultos y setlists"
 msgstr ""
 
@@ -5218,7 +5248,7 @@ msgstr ""
 msgid "El culto no existe."
 msgstr ""
 
-#: includes/cultos.php:286 includes/rest.php:198 includes/rest.php:236
+#: includes/cultos.php:286 includes/rest.php:301 includes/rest.php:339
 msgid "El título es obligatorio."
 msgstr ""
 
@@ -5360,24 +5390,24 @@ msgid "La imagen supera el límite de subida del servidor."
 msgstr ""
 
 #. %s: nombre del archivo
-#: includes/escaleta.php:657 includes/fondos.php:135 assets/cancionero.js:3806
+#: includes/escaleta.php:657 includes/fondos.php:135 assets/cancionero.js:3861
 #, php-format
 msgid "«%s» no es una imagen JPG o PNG."
 msgstr ""
 
-#: includes/etiquetas.php:362
+#: includes/etiquetas.php:365
 msgid "Las etiquetas universales solo existen con varias iglesias y las gestiona el administrador central."
 msgstr ""
 
-#: includes/etiquetas.php:368 assets/cancionero.js:5757
+#: includes/etiquetas.php:371 assets/cancionero.js:5812
 msgid "Escribe el nombre de la etiqueta."
 msgstr ""
 
-#: includes/etiquetas.php:381
+#: includes/etiquetas.php:384
 msgid "No se pudo crear la etiqueta."
 msgstr ""
 
-#: includes/etiquetas.php:396
+#: includes/etiquetas.php:399
 msgid "No hay ninguna etiqueta universal con ese nombre."
 msgstr ""
 
@@ -5599,43 +5629,43 @@ msgstr ""
 msgid "La canción no existe."
 msgstr ""
 
-#: includes/rest.php:204 includes/rest.php:443
+#: includes/rest.php:307 includes/rest.php:546
 msgid "Toda canción necesita al menos una partitura o una letra."
 msgstr ""
 
-#: includes/rest.php:265
+#: includes/rest.php:368
 msgid "Solo la administración de la iglesia puede cambiar esto."
 msgstr ""
 
-#: includes/rest.php:286
+#: includes/rest.php:389
 msgid "Esa tonalidad no está entre las de la canción."
 msgstr ""
 
-#: includes/rest.php:296
+#: includes/rest.php:399
 msgid "Esa partitura no es de la canción."
 msgstr ""
 
-#: includes/rest.php:313
+#: includes/rest.php:416
 msgid "Solo el administrador central puede publicar un audio en todas las iglesias."
 msgstr ""
 
-#: includes/rest.php:341
+#: includes/rest.php:444
 msgid "La canción no tiene ese audio."
 msgstr ""
 
-#: includes/rest.php:354
+#: includes/rest.php:457
 msgid "Solo quien subió la canción o el administrador central puede borrarla."
 msgstr ""
 
-#: includes/rest.php:355
+#: includes/rest.php:458
 msgid "Solo quien subió la canción o un administrador puede borrarla."
 msgstr ""
 
-#: includes/rest.php:618
+#: includes/rest.php:721
 msgid "Elige canciones y al menos una etiqueta."
 msgstr ""
 
-#: pieb-cancionero.php:72 assets/cancionero.js:1151 assets/cancionero.js:1561 assets/cancionero.js:1647 assets/cancionero.js:1751 assets/cancionero.js:6125 assets/cultos.js:709 assets/cultos.js:2140 assets/cultos.js:2983 assets/visor.js:711 assets/visor.js:865
+#: pieb-cancionero.php:72 assets/cancionero.js:1151 assets/cancionero.js:1561 assets/cancionero.js:1647 assets/cancionero.js:1751 assets/cancionero.js:6180 assets/cultos.js:709 assets/cultos.js:2140 assets/cultos.js:2983 assets/visor.js:711 assets/visor.js:865
 msgid "Canciones"
 msgstr ""
 
@@ -5647,7 +5677,7 @@ msgstr ""
 msgid "Todas las canciones"
 msgstr ""
 
-#: pieb-cancionero.php:76 assets/cancionero.js:2718 assets/cancionero.js:3129 assets/cancionero.js:3131
+#: pieb-cancionero.php:76 assets/cancionero.js:2718 assets/cancionero.js:3184 assets/cancionero.js:3186
 msgid "Editar canción"
 msgstr ""
 
@@ -5667,7 +5697,7 @@ msgstr ""
 msgid "Etiqueta"
 msgstr ""
 
-#: pieb-cancionero.php:109 assets/cancionero.js:1078 assets/cancionero.js:1799 assets/cancionero.js:3043
+#: pieb-cancionero.php:109 assets/cancionero.js:1078 assets/cancionero.js:1799 assets/cancionero.js:3089
 msgid "Etiquetas"
 msgstr ""
 

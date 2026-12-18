@@ -537,9 +537,6 @@ window.PIEB_I18N = {
   "ver": [
    "view"
   ],
-  "Descripción (p. ej. «Original», «En Sol», «Acordes»)": [
-   "Description (e.g. “Original”, “In G”, “Chords”)"
-  ],
   "Descripción de %s": [
    "Description of %s"
   ],
@@ -621,9 +618,6 @@ window.PIEB_I18N = {
   "Autor / compositor": [
    "Author / composer"
   ],
-  "Puedes subir varias: la original, en otra tonalidad, con acordes…": [
-   "You can upload several: the original, in another key, with chords…"
-  ],
   "¿Son varias canciones distintas? %s.": [
    "Are these several different songs? %s."
   ],
@@ -633,14 +627,8 @@ window.PIEB_I18N = {
   "Ensayos, voces por separado, pistas… Ponle a cada uno un nombre y, si quieres, una descripción.": [
    "Rehearsals, separate vocal parts, backing tracks… Give each one a name and, if you like, a description."
   ],
-  "Opcional: el archivo original para quien quiera modificar o transportar la partitura (MuseScore, Sibelius, Finale…). Se descargan; la partitura que se ve sigue siendo el PDF o la imagen.": [
-   "Optional: the original file for anyone who wants to edit or transpose the score (MuseScore, Sibelius, Finale…). They are downloaded; the score shown on screen is still the PDF or image."
-  ],
   "Pulsa Intro o coma para añadir cada etiqueta.": [
    "Press Enter or comma to add each tag."
-  ],
-  "Vídeos de YouTube": [
-   "YouTube videos"
   ],
   "Escribe el título.": [
    "Enter the title."
@@ -3379,6 +3367,39 @@ window.PIEB_I18N = {
   ],
   "Escribe lo que corresponde a cada sección. Los títulos y las etiquetas se cambian ahí mismo; con «Editar secciones» añades, quitas u ordenas secciones y campos. Todo vale solo para este culto.": [
    "Write what goes in each section. Titles and labels can be changed right here; with “Edit sections” you add, remove or reorder sections and fields. Everything applies to this service only."
+  ],
+  "No reconozco esa tonalidad (p. ej. Sol, Mi m, F#).": [
+   "I don't recognise that key (e.g. G, Em, F#)."
+  ],
+  "Original (%s)": [
+   "Original (%s)"
+  ],
+  "Original": [
+   "Original"
+  ],
+  "Descripción": [
+   "Description"
+  ],
+  "p. ej. «Original», «En Sol», «Acordes»": [
+   "e.g. “Original”, “In G”, “Chords”"
+  ],
+  "Necesitas al menos una partitura o la letra. Puedes subir varias: la original, en otra tonalidad, con acordes…": [
+   "You need at least one score or the lyrics. You can upload several: the original, in another key, with chords…"
+  ],
+  "Audios (opcional)": [
+   "Audio (optional)"
+  ],
+  "Partituras editables (opcional)": [
+   "Editable scores (optional)"
+  ],
+  "El archivo original para quien quiera modificar o transportar la partitura (MuseScore, Sibelius, Finale…). Se descargan; la partitura que se ve sigue siendo el PDF o la imagen.": [
+   "The original file for anyone who wants to edit or transpose the score (MuseScore, Sibelius, Finale…). They are downloaded; the score shown is still the PDF or image."
+  ],
+  "Vídeos de YouTube (opcional)": [
+   "YouTube videos (optional)"
+  ],
+  "El tempo va de 20 a 400 BPM.": [
+   "Tempo must be between 20 and 400 BPM."
   ]
  }
 };

@@ -1384,7 +1384,6 @@ a.pcan-set-title:hover { color: var(--pc-accent) !important; }
 .pcan-set-slot-tono { display: flex; align-items: center; min-width: 0; }
 .pcan-set-slot-tono > select { width: 100%; min-width: 0; text-overflow: ellipsis; }
 .pcan-set-slot-part { display: contents; }
-.pcan-file-tono { max-width: 220px; }
 .pcan-tono-selector { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin-bottom: 10px; }
 .pcan-tono-selector .pcan-segment { margin-bottom: 0; }
 .pcan-tono-selector-label { color: var(--pc-muted); font-size: 13px; font-weight: 600; }
@@ -2034,12 +2033,31 @@ a.pcan-barra:hover { background: var(--pc-surface-2); }
 .pcan-form-cancion .pcan-drop { flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 2px 10px; padding: 12px 16px; }
 .pcan-form-cancion .pcan-drop .pcan-help { flex-basis: 100%; }
 .pcan-form-cancion .pcan-drop .pcan-ico { width: 22px; height: 22px; }
-.pcan-file-name > :is(.pcan-file-ver, .pcan-file-new) { flex: 0 0 auto; white-space: nowrap; }
+.pcan-file-name { flex-wrap: wrap; min-width: 0; overflow-wrap: anywhere; }
+.pcan-file-name > :is(.pcan-file-ver, .pcan-file-new, .pcan-file-extra) { flex: 0 0 auto; white-space: nowrap; }
+.pcan-file-extra { flex-wrap: wrap; }
+.pcan-file-extra > * { white-space: nowrap; }
+.pcan-file-campo { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.pcan-file-campo-etiqueta { color: var(--pc-muted); font-size: 12px; font-weight: 600; }
+.pcan-file-campo-tono { max-width: 220px; }
+.pcan-field-nota { font-size: 13px; font-weight: 500; }
+.pcan-field-nota.is-error { color: var(--pc-danger); }
+.pcan-field-nota.is-aviso { color: var(--pc-muted); }
+[data-pcan-theme] .pcan-input[aria-invalid="true"] { border-color: var(--pc-danger); }
+/* Barra fija de guardar: el error se ve siempre, sobre los botones */
+.pcan-form-actions > .pcan-form-error { flex: 1 0 100%; order: -2; margin: 0; padding: 8px 12px; }
+/* Ayudas del formulario de canción: algo más oscuras que el gris general para llegar a 4,5:1 sobre el fondo del panel */
+.pcan-form-cancion .pcan-help { color: color-mix(in srgb, var(--pc-text) 78%, var(--pc-surface)); }
+/* Secciones opcionales plegables (<details>) */
+[data-pcan-theme] details.pcan-plegable { display: block; }
+.pcan-plegable > summary { cursor: pointer; font-size: 14px; font-weight: 700; color: var(--pc-text); padding: 2px 6px; margin: -2px -6px; border-radius: var(--pc-radius-sm); }
+.pcan-plegable > summary:focus-visible { outline: 3px solid var(--pc-focus); outline-offset: 2px; }
+.pcan-plegable[open] > summary { margin-bottom: 10px; }
+.pcan-plegable-cuerpo { display: flex; flex-direction: column; gap: 10px; }
 
 /* Datos: el título y el autor a lo ancho; número, tonalidad y tempo juntos en una fila */
 .pcan-form-datos { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: end; gap: 12px; }
-.pcan-form-datos > .pcan-span-2, .pcan-form-datos > :nth-child(5) { grid-column: 1 / -1; }
-.pcan-form-datos > :nth-child(5) { grid-row: 2; }
+.pcan-form-datos > .pcan-span-2, .pcan-form-datos > .pcan-datos-autor { grid-column: 1 / -1; }
 
 /* Columnas estrechas: cada enlace de YouTube y cada audio, en dos líneas en vez de apretados en una */
 @container det (max-width: 519px) {
@@ -2057,18 +2075,23 @@ a.pcan-barra:hover { background: var(--pc-surface-2); }
   .pcan-audio-campos { grid-template-columns: minmax(0, 1fr); }
 }
 
+/* Estrecho: el editor de la letra crece con su contenido en vez de ser un área con scroll dentro de la página */
+@container det (max-width: 699px) {
+  [data-pcan-theme] .pcan-form-letra .pcan-editor-area { max-height: none; overflow-y: visible; }
+}
+
 /* Con sitio: título y autor en una fila; número, tonalidad y tempo en la siguiente */
 @container det (min-width: 600px) and (max-width: 699px) {
   .pcan-form-datos { grid-template-columns: repeat(6, minmax(0, 1fr)); }
   .pcan-form-datos > .pcan-span-2 { grid-column: 1 / 5; grid-row: 1; }
-  .pcan-form-datos > :nth-child(5) { grid-column: 5 / 7; grid-row: 1; }
-  .pcan-form-datos > :nth-child(n+2):nth-child(-n+4) { grid-column: span 2; }
+  .pcan-form-datos > .pcan-datos-autor { grid-column: 5 / 7; grid-row: 1; }
+  .pcan-form-datos > :not(.pcan-span-2, .pcan-datos-autor) { grid-column: span 2; }
 }
 @container det (min-width: 1100px) {
   .pcan-form-datos { grid-template-columns: repeat(6, minmax(0, 1fr)); }
   .pcan-form-datos > .pcan-span-2 { grid-column: 1 / 5; grid-row: 1; }
-  .pcan-form-datos > :nth-child(5) { grid-column: 5 / 7; grid-row: 1; }
-  .pcan-form-datos > :nth-child(n+2):nth-child(-n+4) { grid-column: span 2; }
+  .pcan-form-datos > .pcan-datos-autor { grid-column: 5 / 7; grid-row: 1; }
+  .pcan-form-datos > :not(.pcan-span-2, .pcan-datos-autor) { grid-column: span 2; }
 }
 
 @container det (min-width: 700px) {
@@ -2079,7 +2102,7 @@ a.pcan-barra:hover { background: var(--pc-surface-2); }
   .pcan-form-letra { flex: 1 1 auto; }
   [data-pcan-theme] .pcan-form-letra .pcan-textarea { flex: 1 1 auto; min-height: 240px; }
   [data-pcan-theme] .pcan-form-letra .pcan-editor { flex: 1 1 auto; }
-  [data-pcan-theme] .pcan-form-letra .pcan-editor-area { flex: 1 1 auto; }
+  [data-pcan-theme] .pcan-form-letra .pcan-editor-area { flex: 1 1 auto; max-height: none; }
   [data-pcan-theme] .pcan-form-cancion .pcan-fieldset { padding: 14px 16px; }
 }
 
