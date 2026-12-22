@@ -2,6 +2,10 @@
 
 Formato: versión · resumen. El detalle está en `git log`. La versión vive en `pieb-cancionero/pieb-cancionero.php`.
 
+## 1.43.1 · 2026-12-22
+
+**Tres arreglos.** En Inicio, los botones «Tocar», «Cantar» y «Editar setlist» ya no tapan el nombre del próximo culto en portátiles (ventanas de unos 1366 a 1400 px): solo van a la derecha del título cuando caben. En tabletas y portátiles pequeños la lista de canciones ya no se corta por la derecha: se quitan las columnas que no caben («Añadida» y, en tableta, «Tocada»), y se puede seguir ordenando por ellas en el desplegable. Al cerrar o recargar la pestaña del navegador con cambios sin guardar, el navegador pregunta antes.
+
 ## 1.43.0 · 2026-12-18
 
 **El formulario de la canción avisa mejor y no pierde cambios.** Los errores al guardar salen en la barra fija de abajo (antes quedaban fuera de la pantalla) y además bajo el campo que falla, que recibe el foco. Quitar una partitura, un audio o una etiqueta, marcar la principal o soltar archivos cuenta como cambio sin guardar: «Cancelar» pide confirmación. Un tempo fuera de 20–400 ya no se guarda en silencio (el servidor lo borraba) y una tonalidad que no se reconoce muestra un aviso. Audios, Partituras editables y YouTube se pliegan cuando están vacíos; la ayuda de varias tonalidades solo sale con dos o más partituras; «Partitura» ya no lleva asterisco (basta con partitura o letra). Cada partitura muestra las etiquetas «Descripción» y «Tonalidad», con «Original (Sol)» como ejemplo. En el móvil los nombres de archivo ya no se parten letra a letra y la letra crece con su contenido. Autor va tras el título también al tabular, y las ayudas del formulario se leen mejor (más contraste).

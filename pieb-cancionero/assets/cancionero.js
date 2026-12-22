@@ -6553,6 +6553,10 @@
   window.addEventListener('popstate', sellarHistorial);
   window.addEventListener('hashchange', ruta);
   window.addEventListener('popstate', ruta);
+  // Cerrar o recargar la pestaña con cambios sin guardar: el navegador pregunta antes (el texto lo pone él).
+  window.addEventListener('beforeunload', function (e) {
+    if (panelSucio && panelModo) { e.preventDefault(); e.returnValue = ''; }
+  });
 
   document.addEventListener('keydown', function (e) {
     if (document.querySelector('.pcan-lector')) { return; }

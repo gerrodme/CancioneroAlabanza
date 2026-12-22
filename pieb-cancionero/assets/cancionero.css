@@ -1717,6 +1717,15 @@ a.pcan-barra:hover { background: var(--pc-surface-2); }
   [data-pcan-theme] .pcan-split-list .pcan-row { border: 0; border-bottom: 1px solid var(--pc-line); border-radius: 0; background: transparent; box-shadow: none; }
   [data-pcan-theme] .pcan-split-list .pcan-row:hover { background: var(--pc-surface-2); }
 }
+/* Tabletas y portátiles pequeños: se quitan las columnas que no caben (se puede seguir ordenando por ellas en el desplegable) */
+@container pcan (min-width: 860px) and (max-width: 1309px) {
+  .pcan-thead, .pcan-split-list .pcan-row { grid-template-columns: 48px minmax(170px, 2.4fr) 92px 56px minmax(96px, 1.5fr) 124px 128px; column-gap: 10px; }
+  .pcan-thead > .pcan-c-fecha, .pcan-split-list .pcan-row > .pcan-c-fecha { display: none; }
+}
+@container pcan (min-width: 860px) and (max-width: 1159px) {
+  .pcan-thead, .pcan-split-list .pcan-row { grid-template-columns: 48px minmax(170px, 2.4fr) 92px 56px minmax(96px, 1.5fr) 124px; }
+  .pcan-thead > .pcan-c-uso, .pcan-split-list .pcan-row > .pcan-c-uso { display: none; }
+}
 
 /* ================================================================== tema «Pulso»: estilo de reproductor de música, en claro
  * Paneles redondeados sobre fondo gris, listas como pistas, cabeceras con degradado y verde de acción.
@@ -1994,7 +2003,10 @@ a.pcan-barra:hover { background: var(--pc-surface-2); }
 @container inicio (min-width: 560px) {
   .pcan-home-cifras { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   [data-pcan-theme] .pcan-hero { gap: 12px; padding: 18px 20px; }
-  /* Los botones del próximo culto, a la derecha del título: una fila menos */
+}
+/* Los botones del próximo culto, a la derecha del título (una fila menos), solo si caben los dos: con dos columnas en Inicio
+   (desde 980 px) la tarjeta vuelve a ser estrecha y taparían el nombre del culto. */
+@container inicio ((min-width: 820px) and (max-width: 979px)) or (min-width: 1400px) {
   .pcan-hero:not(.is-vacio) { grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
   .pcan-hero:not(.is-vacio) > .pcan-hero-acciones { grid-column: 2; grid-row: 1; }
   .pcan-hero:not(.is-vacio) > :is(.pcan-hero-set, .pcan-hero-vacio) { grid-column: 1 / -1; }
