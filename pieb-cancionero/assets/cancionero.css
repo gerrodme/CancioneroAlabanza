@@ -579,6 +579,14 @@ html.pcan-lock, html.pcan-lock body, html.pcan-app-open, html.pcan-app-open body
 
 .pcan-chips { display: flex; gap: 6px; margin: 0 0 10px; padding-bottom: 2px; overflow-x: auto; scrollbar-width: none; }
 .pcan-chips::-webkit-scrollbar { display: none; }
+/* Fila de filtros de Canciones: se difumina por el lado donde quedan más (--f-izq y --f-der los pone el JS). */
+.pcan-filtros {
+  position: relative; margin-bottom: 8px; padding: 4px 2px;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--f-izq, 0px), #000 calc(100% - var(--f-der, 0px)), transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 var(--f-izq, 0px), #000 calc(100% - var(--f-der, 0px)), transparent);
+}
+[data-pcan-theme] .pcan-chip-select { max-width: 220px; padding: 0 8px; cursor: pointer; }
+.pcan-chip-select option { background: var(--pc-surface); color: var(--pc-text); }
 [data-pcan-theme] .pcan-chip {
   display: inline-flex; align-items: center; gap: 6px; flex: 0 0 auto; height: 32px; padding: 0 12px;
   border: 1px solid var(--pc-line); border-radius: 999px; background: var(--pc-surface); color: var(--pc-text); font-size: 13px; font-weight: 600;
@@ -635,10 +643,6 @@ html.pcan-lock, html.pcan-lock body, html.pcan-app-open, html.pcan-app-open body
 .pcan-key.is-lg { font-size: 14px; padding: 2px 10px; }
 [data-pcan-theme="papel"] .pcan-key { border: 1px solid currentColor; border-radius: 3px; font-family: var(--pc-font-head); }
 .pcan-row-badges { display: flex; flex-direction: column; gap: 2px; flex: 0 0 auto; }
-.pcan-dot { display: grid; place-items: center; width: 20px; height: 18px; color: var(--pc-line); }
-.pcan-dot .pcan-ico { width: 14px; height: 14px; }
-.pcan-dot.is-on { color: var(--pc-muted); }
-.pcan-dot.is-on.is-yt { color: #e0453a; }
 .pcan-empty {
   grid-column: 1 / -1; padding: 36px 20px; border: 1px dashed var(--pc-line); border-radius: var(--pc-radius);
   background: var(--pc-surface); text-align: center; color: var(--pc-muted);
@@ -1617,8 +1621,7 @@ a.pcan-barra:hover { background: var(--pc-surface-2); }
 
 /* ================================================================== biblioteca de canciones (tabla) y página de canción */
 
-/* Resumen: cifras que también filtran */
-.pcan-resumen { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin: 0 0 12px; }
+/* Cifras del repertorio (Inicio) */
 [data-pcan-theme] .pcan-resumen-item {
   display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto auto; column-gap: 10px; align-items: center;
   padding: 10px 12px; border: 1px solid var(--pc-line); border-radius: var(--pc-radius); background: var(--pc-surface); color: var(--pc-text); text-align: left;
@@ -1630,43 +1633,41 @@ a.pcan-barra:hover { background: var(--pc-surface-2); }
 .pcan-resumen-t { color: var(--pc-muted); font-size: 12px; font-weight: 600; line-height: 1.25; overflow-wrap: anywhere; }
 
 @container pcan (max-width: 759px) {
-  .pcan-resumen { display: flex; gap: 6px; margin: 0 -12px 10px; padding: 0 12px 2px; overflow-x: auto; scrollbar-width: none; }
-  .pcan-resumen::-webkit-scrollbar { display: none; }
   [data-pcan-theme] .pcan-resumen-item { flex: 0 0 auto; padding: 8px 12px 8px 8px; }
   .pcan-resumen-ico { width: 30px; height: 30px; }
   .pcan-resumen-n { font-size: 18px; }
   .pcan-resumen-t { white-space: nowrap; }
 }
 
-/* Filas: en móvil, compactas (nº · título y tono/etiquetas · recursos) */
-.pcan-thead { display: none; }
+/* Filas: en móvil, compactas (nº · título, autor y tono/etiquetas/lo que falta) */
+.pcan-thead, .pcan-vp { display: none; }
+/* En estrecho la envoltura de barra y filtros no existe: la barra sigue fija como siempre. */
+.pcan-cabeza { display: contents; }
 .pcan-split-list .pcan-row {
-  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "num main rec" "num meta rec";
+  display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "num main" "num meta";
   column-gap: 12px; row-gap: 2px; align-items: center;
+  scroll-margin: calc(var(--pc-top-h) + var(--pc-cabeza, 0px) + 36px) 0 8px;
 }
 .pcan-split-list .pcan-row > .pcan-num { grid-area: num; }
 .pcan-split-list .pcan-row > .pcan-row-main { grid-area: main; }
 .pcan-split-list .pcan-row > .pcan-row-meta { grid-area: meta; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
-.pcan-split-list .pcan-row > .pcan-c-rec { grid-area: rec; }
 .pcan-split-list .pcan-row > .pcan-c-uso, .pcan-split-list .pcan-row > .pcan-c-fecha { display: none; }
-.pcan-c-tono:empty, .pcan-c-tags:empty, .pcan-c-tempo:empty { display: none; }
+.pcan-c-tono:empty, .pcan-c-tags:empty, .pcan-c-tempo:empty, .pcan-row-sub .pcan-c-tags { display: none; }
 .pcan-c-tempo { color: var(--pc-muted); font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .pcan-tempo { color: var(--pc-muted); font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .pcan-c-tags { display: inline-flex; flex-wrap: wrap; gap: 4px; min-width: 0; }
-.pcan-row-autor { color: var(--pc-muted); font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.pcan-c-rec { display: inline-flex; align-items: center; gap: 2px; }
-.pcan-c-rec .pcan-dot { position: relative; width: 22px; height: 22px; }
-.pcan-c-rec .pcan-dot small { position: absolute; right: -3px; top: -4px; min-width: 14px; padding: 0 3px; border-radius: 999px; background: var(--pc-text); color: var(--pc-bg); font-size: 9px; font-weight: 800; line-height: 14px; text-align: center; }
+.pcan-row-sub { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; min-width: 0; }
+.pcan-row-sub:not(:has(.pcan-row-autor)) { display: none; }
+.pcan-row-autor { max-width: 100%; color: var(--pc-muted); font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pcan-c-estado { font-size: 11.5px; line-height: 1.3; }
+.pcan-c-estado.is-falta { color: var(--pc-warn); font-weight: 600; }
+.pcan-c-estado.is-ok { display: none; color: var(--pc-muted); }
 .pcan-c-uso, .pcan-c-fecha { color: var(--pc-muted); font-size: 13px; white-space: nowrap; }
 .pcan-c-uso strong { color: var(--pc-text); font-weight: 650; }
 .pcan-c-uso.is-nunca { font-style: italic; }
 
-/* Filas compactas (sin tabla): solo los recursos que la canción tiene; los apagados no aportan nada */
+/* Pantallas estrechas y tabletas en vertical: zona de toque de 40 px en los filtros */
 @container pcan (max-width: 859px) {
-  .pcan-vista[data-vista="canciones"] .pcan-row .pcan-dot:not(.is-on) { display: none; }
-}
-/* Pantallas estrechas: zona de toque de 40 px en las etiquetas de filtro */
-@container pcan (max-width: 759px) {
   [data-pcan-theme] .pcan-chips .pcan-chip { height: 40px; }
 }
 
@@ -1681,50 +1682,101 @@ a.pcan-barra:hover { background: var(--pc-surface-2); }
 .pcan-vista.is-pagina .pcan-panel { min-height: 0; }
 .pcan-vista.is-pagina .pcan-panel-head { top: var(--pc-top-h); }
 
-/* Pantallas anchas: tabla con columnas */
+/* Pantallas anchas: barra y filtros fijos, tabla a la izquierda y vista previa a la derecha */
 @container pcan (min-width: 860px) {
-  .pcan-vista[data-vista="canciones"] .pcan-split-list { padding: 20px 28px 48px; }
-  .pcan-vista[data-vista="canciones"] .pcan-toolbar { margin: 0 -28px 8px; padding: 10px 28px; }
+  .pcan-vista[data-vista="canciones"] .pcan-split-list { padding: 0 20px 16px; }
+  .pcan-cabeza { display: block; position: sticky; top: var(--pc-top-h); z-index: 20; margin: 0 -20px; padding: 12px 20px 0; background: var(--pc-bg); }
+  .pcan-cabeza .pcan-toolbar { position: static; margin: 0 0 4px; padding: 0; background: none; }
   .pcan-vista.is-pagina .pcan-panel-body { width: 100%; max-width: 1240px; margin: 0 auto; padding: 22px 28px 56px; }
   .pcan-vista.is-pagina .pcan-panel-head { padding-left: 20px; }
+  .pcan-biblio { display: grid; grid-template-columns: minmax(0, 58fr) minmax(330px, 42fr); column-gap: 20px; align-items: start; }
+  .pcan-biblio.sin-previa { grid-template-columns: minmax(0, 1fr); }
+  .pcan-biblio-lista { container: biblio / inline-size; }
+  .pcan-vp {
+    position: sticky; top: calc(var(--pc-top-h) + var(--pc-cabeza, 110px)); display: flex; flex-direction: column; gap: 8px; min-width: 0;
+    height: calc(100dvh - var(--pc-admin) - var(--pc-top-h) - var(--pc-cabeza, 110px) - 24px); overflow-y: auto;
+  }
+  .pcan:not(.is-app) .pcan-vp { height: 70vh; }
   .pcan-split-list .pcan-list { display: flex !important; flex-direction: column; gap: 0 !important; }
   .pcan-thead, .pcan-split-list .pcan-row {
-    display: grid; grid-template-areas: none;
-    grid-template-columns: 48px minmax(200px, 2.4fr) 104px 64px minmax(110px, 1.5fr) 124px 128px 76px;
-    column-gap: 14px; align-items: center;
+    display: grid; grid-template-areas: none; grid-template-columns: 40px minmax(0, 1fr) 76px 46px 104px; column-gap: 10px; align-items: center;
   }
   .pcan-thead {
-    position: sticky; top: calc(var(--pc-top-h) + 66px); z-index: 10; padding: 6px 12px; margin-bottom: 2px;
+    position: sticky; top: calc(var(--pc-top-h) + var(--pc-cabeza, 110px)); z-index: 10; padding: 6px 8px; margin-bottom: 2px;
     border-bottom: 1px solid var(--pc-line); background: var(--pc-bg); color: var(--pc-muted); font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase;
   }
+  [data-pcan-theme] .pcan-thead > :is(.pcan-c-uso, .pcan-c-fecha) { display: none; }
   :is([data-pcan-theme="pulso"], [data-pcan-theme="sitio"]) .pcan-thead { background: var(--pc-surface); }
   [data-pcan-theme] .pcan-th {
     display: inline-flex; align-items: center; gap: 4px; padding: 4px 0; border: 0; background: none; color: inherit;
     font: inherit; letter-spacing: inherit; text-transform: inherit; text-align: left; cursor: pointer;
   }
   [data-pcan-theme] .pcan-th:hover, [data-pcan-theme] .pcan-th.is-active { color: var(--pc-text); }
-  .pcan-thead .pcan-c-rec { gap: 2px; }
-  .pcan-thead .pcan-c-rec > span { display: grid; place-items: center; width: 22px; }
-  .pcan-thead .pcan-c-rec .pcan-ico { width: 15px; height: 15px; }
-  .pcan-split-list .pcan-row { min-height: 54px; padding: 6px 12px; row-gap: 0; }
-  .pcan-split-list .pcan-row > :is(.pcan-num, .pcan-row-main, .pcan-row-meta, .pcan-c-rec), .pcan-split-list .pcan-row > .pcan-row-meta > * { grid-area: auto; }
+  .pcan-split-list .pcan-row { min-height: 54px; padding: 6px 8px; row-gap: 0; }
+  .pcan-split-list .pcan-row > :is(.pcan-num, .pcan-row-main, .pcan-row-meta), .pcan-split-list .pcan-row > .pcan-row-meta > * { grid-area: auto; }
   .pcan-split-list .pcan-row > .pcan-row-meta { display: contents; }
-  .pcan-split-list .pcan-row > .pcan-c-uso, .pcan-split-list .pcan-row > .pcan-c-fecha { display: block; }
-  .pcan-split-list .pcan-row .pcan-c-tono:empty, .pcan-split-list .pcan-row .pcan-c-tags:empty, .pcan-split-list .pcan-row .pcan-c-tempo:empty { display: block; }
+  .pcan-split-list .pcan-row > .pcan-row-meta > .pcan-c-tags { display: none; }
+  .pcan-split-list .pcan-row .pcan-row-sub { display: flex; }
+  .pcan-split-list .pcan-row .pcan-row-sub .pcan-c-tags { display: inline-flex; }
+  .pcan-row-sub .pcan-tag { font-size: 11px; }
+  .pcan-split-list .pcan-row .pcan-c-tono:empty, .pcan-split-list .pcan-row .pcan-c-tempo:empty { display: block; }
+  .pcan-split-list .pcan-row .pcan-c-estado.is-ok { display: block; }
   .pcan-split-list .pcan-row .pcan-num { width: 40px; height: 40px; font-size: 14px; }
-  .pcan-split-list .pcan-row .pcan-row-title { white-space: nowrap; }
-  /* En tabla, filas finas con línea divisoria en todos los temas */
+  .pcan-split-list .pcan-row .pcan-row-title { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+  /* En tabla, filas finas con línea divisoria en todos los temas; la elegida se marca en todos */
   [data-pcan-theme] .pcan-split-list .pcan-row { border: 0; border-bottom: 1px solid var(--pc-line); border-radius: 0; background: transparent; box-shadow: none; }
   [data-pcan-theme] .pcan-split-list .pcan-row:hover { background: var(--pc-surface-2); }
+  [data-pcan-theme] .pcan-split-list .pcan-row.is-selected { background: var(--pc-accent-soft); box-shadow: inset 3px 0 0 var(--pc-accent); }
+  .pcan-vp-titulo { font-size: 20px; overflow-wrap: anywhere; }
+  .pcan-vp-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; color: var(--pc-muted); font-size: 13px; }
+  .pcan-vp-acciones { display: flex; flex-wrap: wrap; gap: 4px; }
+  [data-pcan-theme] .pcan-vp-acciones .pcan-btn { flex: 1 0 auto; justify-content: center; gap: 4px; min-height: 40px; padding-inline: 8px; }
+  .pcan-vp > * { flex: 0 0 auto; }
+  .pcan-vp > .pcan-previa-zona { flex: 1 0 190px; }
+  .pcan-vp .pcan-previa-zona .pcan-visor-full { display: inline-flex; }
+  .pcan-vp .pcan-visor-controles { gap: 2px; padding-inline: 4px; }
+  .pcan-vp .pcan-visor-info { min-width: 0; padding-inline: 2px; white-space: nowrap; }
+  [data-pcan-theme] .pcan-vp .pcan-visor-full { gap: 4px; padding-inline: 8px; font-size: 12px; white-space: nowrap; }
+  .pcan-vp-letra { flex: 1; min-height: 0; overflow-y: auto; }
+  .pcan-previa-zona > p.is-error { align-content: center; gap: 10px; color: var(--pc-danger); }
+  /* El bloque de cultos (veces tocada y «Añadir a un culto»), en compacto */
+  .pcan-vp .pcan-ficha-extra { margin: 0; }
+  .pcan-vp .pcan-uso { gap: 6px 12px; padding: 6px 10px; }
+  .pcan-vp .pcan-uso-stats { gap: 8px; }
+  .pcan-vp .pcan-uso-cifra { font-size: 22px; }
+  .pcan-vp .pcan-uso-stats > span:last-child { flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 0 8px; font-size: 13px; }
+  .pcan-vp .pcan-uso-add > label { display: none; }
 }
-/* Tabletas y portátiles pequeños: se quitan las columnas que no caben (se puede seguir ordenando por ellas en el desplegable) */
-@container pcan (min-width: 860px) and (max-width: 1309px) {
-  .pcan-thead, .pcan-split-list .pcan-row { grid-template-columns: 48px minmax(170px, 2.4fr) 92px 56px minmax(96px, 1.5fr) 124px 128px; column-gap: 10px; }
-  .pcan-thead > .pcan-c-fecha, .pcan-split-list .pcan-row > .pcan-c-fecha { display: none; }
+/* Columnas según el ancho de la lista: «Tocada» y «Añadida» solo si sobra sitio para el título */
+@container biblio (max-width: 479px) {
+  .pcan-thead, .pcan-split-list .pcan-row { grid-template-columns: 30px minmax(0, 1fr) 46px 42px 76px; column-gap: 6px; }
+  .pcan-thead { font-size: 11px; letter-spacing: 0; }
+  .pcan-split-list .pcan-row { padding-inline: 4px; }
+  .pcan-split-list .pcan-row .pcan-num { width: 30px; }
+  .pcan-split-list .pcan-row .pcan-c-estado { font-size: 11px; }
 }
-@container pcan (min-width: 860px) and (max-width: 1159px) {
-  .pcan-thead, .pcan-split-list .pcan-row { grid-template-columns: 48px minmax(170px, 2.4fr) 92px 56px minmax(96px, 1.5fr) 124px; }
-  .pcan-thead > .pcan-c-uso, .pcan-split-list .pcan-row > .pcan-c-uso { display: none; }
+@container biblio (min-width: 600px) {
+  .pcan-thead, .pcan-split-list .pcan-row { grid-template-columns: 44px minmax(0, 1fr) 76px 54px 132px; column-gap: 12px; }
+}
+@container biblio (min-width: 860px) {
+  .pcan-thead, .pcan-split-list .pcan-row { grid-template-columns: 44px minmax(0, 1fr) 80px 54px 150px 124px 72px; }
+  [data-pcan-theme] .pcan-thead > :is(.pcan-c-uso, .pcan-c-fecha) { display: inline-flex; }
+  .pcan-split-list .pcan-row > .pcan-c-uso, .pcan-split-list .pcan-row > .pcan-c-fecha { display: block; }
+}
+/* Con la vista previa en su mínimo, márgenes más finos para no ahogar el título */
+@container pcan (min-width: 860px) and (max-width: 1199px) {
+  .pcan-vista[data-vista="canciones"] .pcan-split-list { padding-inline: 12px; }
+  .pcan-cabeza { margin-inline: -12px; padding-inline: 12px; }
+  .pcan-biblio { column-gap: 12px; }
+  [data-pcan-theme] .pcan-vp-acciones .pcan-btn { gap: 3px; padding-inline: 6px; font-size: 12.5px; }
+  .pcan-vp-acciones .pcan-ico { width: 15px; height: 15px; }
+}
+/* Entre tableta y escritorio sigue la barra inferior: la vista previa acaba encima y «Nueva canción» sube a la cabecera */
+@container pcan (min-width: 860px) and (max-width: 999px) {
+  .pcan-main:has(> .pcan-vista[data-vista="canciones"]:not([hidden]):not(.is-pagina)) { padding: 0 0 84px; }
+  .pcan-vista[data-vista="canciones"] .pcan-vp { height: calc(100dvh - var(--pc-admin) - var(--pc-top-h) - var(--pc-cabeza, 110px) - 104px); }
+  .pcan[data-vista="canciones"] .pcan-fab { display: none; }
+  .pcan[data-vista="canciones"] .pcan-top-nuevo { display: inline-flex !important; }
 }
 
 /* ================================================================== tema «Pulso»: estilo de reproductor de música, en claro
@@ -1812,7 +1864,7 @@ a.pcan-barra:hover { background: var(--pc-surface-2); }
 :is([data-pcan-theme="pulso"], [data-pcan-theme="sitio"]) :is(.pcan-search, .pcan-top-search):hover { background: #ebebeb; }
 :is([data-pcan-theme="pulso"], [data-pcan-theme="sitio"]) .pcan-search:focus-within { box-shadow: 0 0 0 2px var(--pc-ink); }
 :is([data-pcan-theme="pulso"], [data-pcan-theme="sitio"]) .pcan-select { border: 0; border-radius: 999px; background: var(--pc-surface-2); }
-:is([data-pcan-theme="pulso"], [data-pcan-theme="sitio"]) .pcan-toolbar { background: var(--pc-surface); }
+:is([data-pcan-theme="pulso"], [data-pcan-theme="sitio"]) :is(.pcan-toolbar, .pcan-cabeza) { background: var(--pc-surface); }
 :is([data-pcan-theme="pulso"], [data-pcan-theme="sitio"]) .pcan-chip { border: 0; background: var(--pc-surface-2); }
 :is([data-pcan-theme="pulso"], [data-pcan-theme="sitio"]) .pcan-chip:hover { background: #e4e4e4; }
 :is([data-pcan-theme="pulso"], [data-pcan-theme="sitio"]) .pcan-chip.is-active { background: var(--pc-accent); color: var(--pc-accent-ink); }
@@ -1835,8 +1887,6 @@ a.pcan-barra:hover { background: var(--pc-surface-2); }
 :is([data-pcan-theme="pulso"], [data-pcan-theme="sitio"]) .pcan-row-title { font-size: 16px; font-weight: 600; letter-spacing: -0.01em; }
 :is([data-pcan-theme="pulso"], [data-pcan-theme="sitio"]) .pcan-row-meta { font-size: 13px; }
 :is([data-pcan-theme="pulso"], [data-pcan-theme="sitio"]) .pcan-key { border-radius: 3px; font-size: 11px; line-height: 1.6; padding: 0 5px; }
-:is([data-pcan-theme="pulso"], [data-pcan-theme="sitio"]) .pcan-dot.is-on { color: var(--pc-text); }
-:is([data-pcan-theme="pulso"], [data-pcan-theme="sitio"]) .pcan-dot.is-on.is-yt { color: var(--pc-text); }
 
 /* ---- fechas de culto como carátulas */
 :is([data-pcan-theme="pulso"], [data-pcan-theme="sitio"]) .pcan-culto-date { border-radius: 4px; background: var(--pc-ink); color: var(--pc-on-ink); }
@@ -1982,7 +2032,6 @@ a.pcan-barra:hover { background: var(--pc-surface-2); }
 /* Cifras del repertorio: cada una abre Canciones con ese filtro */
 .pcan-home-cifras { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 .pcan-home-cifras:empty { display: none; }
-/* (Las cifras usan las mismas tarjetas .pcan-resumen-item que el resumen de Canciones.) */
 
 /* Móvil: tres accesos en una fila y el próximo culto más compacto */
 @container inicio (max-width: 559px) {
@@ -2430,13 +2479,6 @@ a.pcan-barra:hover { background: var(--pc-surface-2); }
 [data-pcan-theme] .pcan-chip[style*="--tag"]:hover { border-color: var(--tag); }
 [data-pcan-theme] .pcan-chip.is-active[style*="--tag"] { border-color: var(--tag); background: var(--tag); color: #fff; }
 [data-pcan-theme] .pcan-chip.is-active[style*="--tag"]::before { background: #fff; }
-
-/* ================================================================== cabecera de la tabla: los iconos de recursos también ordenan */
-@container pcan (min-width: 860px) {
-  [data-pcan-theme] .pcan-thead .pcan-c-rec > .pcan-th-rec { position: relative; display: grid; place-items: center; width: 22px; height: 26px; padding: 0; border-radius: 6px; }
-  [data-pcan-theme] .pcan-thead .pcan-th-rec:hover, [data-pcan-theme] .pcan-thead .pcan-th-rec.is-active { background: var(--pc-surface-2); color: var(--pc-text); }
-  .pcan-th-rec .pcan-th-flecha { position: absolute; right: -3px; bottom: -3px; font-size: 10px; line-height: 1; }
-}
 
 /* ================================================================== editor del culto
  * Con sitio (PC y tableta), los datos en una fila y cada canción del setlist en una sola línea: cabe sin desplazarse.

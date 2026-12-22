@@ -962,7 +962,7 @@
     return Promise.all([api('etiquetas').then(function (colores) {
       state.coloresEtiquetas = colores && typeof colores === 'object' ? colores : {};
     }).catch(function () {}), cargarUniversales()]).then(function () {
-      if (ui.lista) { pintarChips(); pintarLista(); }
+      if (ui.lista) { pintarLista(); }
     });
   }
 
@@ -973,7 +973,7 @@
       state.coloresEtiquetas = colores && typeof colores === 'object' ? colores : {};
       return cargarUniversales();
     }).then(function () {
-      if (ui.lista) { pintarChips(); pintarLista(); }
+      if (ui.lista) { pintarLista(); }
     }).catch(function () {});
     return api('canciones').then(function (lista) {
       state.canciones = lista;
@@ -1083,7 +1083,8 @@
     titulo: { texto: __('A–Z'), asc: true }, numero: { texto: __('Nº himnario'), asc: true }, tono: { texto: _x('Tono', 'tonalidad de la canción'), asc: true },
     tempo: { texto: __('Tempo'), asc: true }, etiquetas: { texto: __('Etiquetas'), asc: true }, recientes: { texto: __('Recientes'), asc: false },
     uso: { texto: __('Más tocadas'), asc: false }, partituras: { texto: __('Partituras'), asc: false }, letra: { texto: __('Con letra'), asc: false },
-    audios: { texto: __('Audios'), asc: false }, editables: { texto: __('Editables'), asc: false }, youtube: { texto: 'YouTube', asc: false }
+    audios: { texto: __('Audios'), asc: false }, editables: { texto: __('Editables'), asc: false }, youtube: { texto: 'YouTube', asc: false },
+    estado: { texto: __('Estado'), asc: false }
   };
 
   /** Valor por el que se ordena cada columna; null si la canción no tiene ese dato (va siempre al final). */
@@ -1097,6 +1098,7 @@
       case 'recientes': return c.creada;
       case 'uso': n = state.uso[c.id]; return n ? n.n * 1e9 + Number(String(n.ultima).replace(/\D/g, '').slice(0, 8)) : 0;
       case 'letra': return c.letra ? 1 : 0;
+      case 'estado': return datosQueFaltan(c).length;
       case 'partituras': case 'audios': case 'editables': case 'youtube': return c[orden] || 0;
       default: return c.titulo;
     }
@@ -1169,14 +1171,28 @@
     ui.buscador = h('input', {
       type: 'search', class: 'pcan-search-input', placeholder: __('Filtrar por título, número, letra o etiqueta'),
       autocomplete: 'off', 'aria-label': __('Filtrar canciones'), enterkeyhint: 'search',
-      oninput: function (e) { state.query = e.target.value; pintarLista(); }
+      oninput: function (e) { state.query = e.target.value; pintarLista(); },
+      onkeydown: function (e) {
+        var fila = (e.key === 'Enter' || e.key === 'ArrowDown') && ui.lista.querySelector('.pcan-row');
+        if (fila) { e.preventDefault(); fila.focus(); }
+      }
     });
     ui.contador = h('span', { class: 'pcan-count' });
     ui.orden = h('select', {
       class: 'pcan-select', 'aria-label': __('Ordenar'),
       onchange: function (e) { state.orden = e.target.value; state.ordenInverso = false; pintarLista(); }
     }, Object.keys(ORDENES).map(function (k) { return h('option', { value: k, text: ORDENES[k].texto }); }));
-    ui.chips = h('div', { class: 'pcan-chips', role: 'toolbar', 'aria-label': __('Filtrar por etiqueta') });
+    // Una sola fila de filtros: se desplaza en horizontal (la rueda también la mueve) y se difumina por donde sigue.
+    ui.chips = h('div', {
+      class: 'pcan-chips pcan-filtros', role: 'toolbar', 'aria-label': __('Filtrar canciones'),
+      onscroll: function () { scrollFiltros = ui.chips.scrollLeft; difuminarFiltros(); },
+      onwheel: function (e) {
+        if (Math.abs(e.deltaY) <= Math.abs(e.deltaX)) { return; }
+        var antes = ui.chips.scrollLeft;
+        ui.chips.scrollLeft += e.deltaY;
+        if (ui.chips.scrollLeft !== antes) { e.preventDefault(); }
+      }
+    });
     ui.lista = h('div', { class: 'pcan-list', role: 'list' });
     ui.panel = h('div', { class: 'pcan-panel-wrap', hidden: true });
 
@@ -1276,21 +1292,30 @@
     ui.detalle.cultos = h('div', { class: 'pcan-split-detail', 'aria-live': 'polite' });
     ui.listaCultos = h('div', { class: 'pcan-split-list' });
 
-    ui.resumen = h('div', { class: 'pcan-resumen', role: 'toolbar', 'aria-label': __('Filtrar por recursos') });
     ui.thead = h('div', { class: 'pcan-thead' });
-    append(ui.vistaCanciones, h('div', { class: 'pcan-split' },
-      h('div', { class: 'pcan-split-list' },
-        ui.resumen,
-        h('div', { class: 'pcan-toolbar' },
-          h('label', { class: 'pcan-search' }, icono('filtro'), ui.buscador, ui.contador),
-          ui.orden,
-          h('a', { class: 'pcan-btn pcan-btn-sec pcan-lote-btn', href: '#/subir', title: __('Subir varias canciones de golpe'), 'aria-label': __('Subida múltiple') }, icono('subir'), h('span', { class: 'pcan-lote-btn-txt', text: __('Subida múltiple') })),
-          (ui.btnSeleccionar = h('button', { type: 'button', class: 'pcan-btn pcan-btn-sec pcan-lote-btn', title: __('Seleccionar'), 'aria-label': __('Seleccionar'), 'aria-pressed': 'false', onclick: function () { alternarMarcado(); } }, icono('check'), h('span', { class: 'pcan-lote-btn-txt', text: __('Seleccionar') })))),
-        ui.chips,
+    ui.vp = h('aside', { class: 'pcan-vp', role: 'region', 'aria-label': __('Vista previa de la canción'), hidden: true });
+    var cabeza = h('div', { class: 'pcan-cabeza' },
+      h('div', { class: 'pcan-toolbar' },
+        h('label', { class: 'pcan-search' }, icono('filtro'), ui.buscador, ui.contador),
+        ui.orden,
+        h('a', { class: 'pcan-btn pcan-btn-sec pcan-lote-btn', href: '#/subir', title: __('Subir varias canciones de golpe'), 'aria-label': __('Subida múltiple') }, icono('subir'), h('span', { class: 'pcan-lote-btn-txt', text: __('Subida múltiple') })),
+        (ui.btnSeleccionar = h('button', { type: 'button', class: 'pcan-btn pcan-btn-sec pcan-lote-btn', title: __('Seleccionar'), 'aria-label': __('Seleccionar'), 'aria-pressed': 'false', onclick: function () { alternarMarcado(); } }, icono('check'), h('span', { class: 'pcan-lote-btn-txt', text: __('Seleccionar') })))),
+      ui.chips);
+    ui.biblio = h('div', { class: 'pcan-biblio' },
+      h('div', { class: 'pcan-biblio-lista' },
         ui.thead,
         ui.lista,
         ui.barraMarcado = h('div', { class: 'pcan-barra-marcado', role: 'toolbar', 'aria-label': __('Canciones seleccionadas'), hidden: true })),
+      ui.vp);
+    append(ui.vistaCanciones, h('div', { class: 'pcan-split' },
+      h('div', { class: 'pcan-split-list' }, cabeza, ui.biblio),
       ui.detalle.canciones));
+    if (window.ResizeObserver) {
+      // La vista previa carga o suelta su visor según se vea (ancho, ficha abierta, otra sección, modo selección).
+      new ResizeObserver(function () { sincronizarPrevia(); }).observe(ui.vp);
+      new ResizeObserver(function () { ui.vistaCanciones.style.setProperty('--pc-cabeza', cabeza.offsetHeight + 'px'); }).observe(cabeza);
+      new ResizeObserver(function () { ajustarFiltros(); }).observe(ui.chips);
+    }
     ui.splitCultos = h('div', { class: 'pcan-split' }, ui.listaCultos, ui.detalle.cultos);
     append(ui.vistaCultos, ui.splitCultos);
     Object.keys(ui.detalle).forEach(vaciarDetalle);
@@ -1698,21 +1723,78 @@
 
   // ---------------------------------------------------------------- vista: canciones
 
-  function pintarChips() {
-    ui.chips.innerHTML = '';
-    var todas = etiquetasTodas();
-    if (!todas.length) { ui.chips.hidden = true; return; }
-    ui.chips.hidden = false;
-    var chip = function (nombre, etiqueta, n) {
-      var activo = state.etiqueta === etiqueta;
-      return h('button', {
-        type: 'button', class: 'pcan-chip' + (activo ? ' is-active' : ''), 'aria-pressed': activo ? 'true' : 'false',
-        style: etiqueta ? estiloEtiqueta(etiqueta) : null,
-        onclick: function () { state.etiqueta = activo && etiqueta ? '' : etiqueta; pintarChips(); pintarLista(); }
-      }, etiqueta ? marcaEtiquetaUniversal(etiqueta) : null, nombre, n !== undefined ? h('span', { class: 'pcan-chip-n', text: String(n) }) : null);
+  var scrollFiltros = 0;
+
+  /** La fila única de filtros: estado, contenido y etiquetas, con sus recuentos. */
+  function pintarFiltros() {
+    var fila = ui.chips, scroll = scrollFiltros;
+    var foco = fila.contains(document.activeElement) ? document.activeElement.getAttribute('data-f') : null;
+    fila.innerHTML = '';
+    fila.hidden = !state.canciones.length;
+    var cuenta = function (fn) { return state.canciones.filter(fn).length; };
+    var chip = function (clave, texto, n, activo, alPulsar, estilo, marca) {
+      append(fila, h('button', {
+        type: 'button', class: 'pcan-chip' + (activo ? ' is-active' : ''), 'aria-pressed': activo ? 'true' : 'false', 'data-f': clave, style: estilo,
+        onclick: function () { alPulsar(); pintarLista(); }
+      }, marca, texto, h('span', { class: 'pcan-chip-n', text: String(n) })));
     };
-    append(ui.chips, chip(_x('Todas', 'filtro de etiquetas: todas las canciones'), '', state.canciones.length));
-    todas.forEach(function (e) { append(ui.chips, chip(e.nombre, e.nombre, e.n)); });
+    var alternar = function (id) { return function () { state.filtro = state.filtro === id ? '' : id; }; };
+
+    chip('todas', _x('Todas', 'filtro de etiquetas: todas las canciones'), state.canciones.length, !state.filtro && !state.etiqueta,
+      function () { state.filtro = ''; state.etiqueta = ''; });
+    chip('completar', __('Por completar'), cuenta(function (c) { return datosQueFaltan(c).length; }), state.filtro === 'completar', alternar('completar'));
+    if (state.usoCargado) { chip('nunca', __('Nunca tocadas'), cuenta(function (c) { return !state.uso[c.id]; }), state.filtro === 'nunca', alternar('nunca')); }
+
+    var contenido = [
+      ['letra', __('Con letra'), function (c) { return c.letra; }],
+      ['audio', __('Con audio'), function (c) { return c.audios; }],
+      ['editable', __('Con editable'), function (c) { return c.editables; }],
+      ['youtube', __('Con YouTube'), function (c) { return c.youtube; }],
+      ['tonos', __('Varias tonalidades'), function (c) { return tonosDeCancion(c).length > 1; }]
+    ];
+    var sel = contenido.filter(function (t) { return t[0] === state.filtro; }).length ? state.filtro : '';
+    var select = h('select', {
+      class: 'pcan-chip pcan-chip-select' + (sel ? ' is-active' : ''), 'aria-label': __('Contenido'), 'data-f': 'contenido',
+      onchange: function (e) { state.filtro = e.target.value; pintarLista(); }
+    }, h('option', { value: '', text: __('Contenido') }), contenido.map(function (t) {
+      return h('option', { value: t[0], text: t[1] + ' (' + cuenta(t[2]) + ')' });
+    }));
+    select.value = sel;
+    append(fila, select);
+
+    etiquetasTodas().forEach(function (e) {
+      chip('e:' + e.nombre, e.nombre, e.n, state.etiqueta === e.nombre,
+        function () { state.etiqueta = state.etiqueta === e.nombre ? '' : e.nombre; }, estiloEtiqueta(e.nombre), marcaEtiquetaUniversal(e.nombre));
+    });
+
+    // Repintar no debe perder ni la posición de la fila ni el foco del teclado.
+    fila.scrollLeft = scroll;
+    if (foco !== null) {
+      Array.prototype.forEach.call(fila.children, function (b) { if (b.getAttribute('data-f') === foco) { b.focus({ preventScroll: true }); } });
+    }
+    ajustarFiltros();
+  }
+
+  /** Deja a la vista el filtro activo (con la fila visible) y actualiza el difuminado. */
+  function ajustarFiltros() {
+    var fila = ui.chips;
+    if (!fila.clientWidth) { return; }
+    fila.scrollLeft = scrollFiltros;
+    var activo = fila.querySelector('.is-active');
+    if (activo) {
+      var izq = activo.getBoundingClientRect().left - fila.getBoundingClientRect().left;
+      var der = izq + activo.offsetWidth;
+      if (izq < 0) { fila.scrollLeft += izq - 32; }
+      else if (der > fila.clientWidth) { fila.scrollLeft += der - fila.clientWidth + 32; }
+    }
+    scrollFiltros = fila.scrollLeft;
+    difuminarFiltros();
+  }
+
+  function difuminarFiltros() {
+    var fila = ui.chips;
+    fila.style.setProperty('--f-izq', fila.scrollLeft > 1 ? '32px' : '0px');
+    fila.style.setProperty('--f-der', fila.scrollLeft + fila.clientWidth < fila.scrollWidth - 1 ? '32px' : '0px');
   }
 
   function pasaFiltro(c) {
@@ -1721,6 +1803,7 @@
     if (state.filtro === 'editable') { return !!c.editables; }
     if (state.filtro === 'youtube') { return !!c.youtube; }
     if (state.filtro === 'nunca') { return !state.uso[c.id]; }
+    if (state.filtro === 'completar') { return datosQueFaltan(c).length > 0; }
     if (state.filtro === 'tonos') { return tonosDeCancion(c).length > 1; }
     return true;
   }
@@ -1748,35 +1831,6 @@
     return sinPunto(new Date(segundos * 1000).toLocaleDateString(LOCALE, { day: 'numeric', month: 'short', year: 'numeric' }));
   }
 
-  /** Resumen de la biblioteca: cada cifra es también un filtro. */
-  function pintarResumen() {
-    ui.resumen.innerHTML = '';
-    var total = state.canciones.length;
-    var cuenta = function (fn) { return state.canciones.filter(fn).length; };
-    var tarjetas = [
-      { id: '', texto: __('Canciones'), n: total, icono: 'nota' },
-      { id: 'letra', texto: __('Con letra'), n: cuenta(function (c) { return c.letra; }), icono: 'letra' },
-      { id: 'audio', texto: __('Con audio'), n: cuenta(function (c) { return c.audios; }), icono: 'audio' },
-      { id: 'editable', texto: __('Con editable'), n: cuenta(function (c) { return c.editables; }), icono: 'editable' },
-      { id: 'youtube', texto: __('Con YouTube'), n: cuenta(function (c) { return c.youtube; }), icono: 'youtube' },
-      { id: 'tonos', texto: __('Varias tonalidades'), n: cuenta(function (c) { return tonosDeCancion(c).length > 1; }), icono: 'nota' }
-    ];
-    if (state.usoCargado) {
-      tarjetas.push({ id: 'nunca', texto: __('Nunca tocadas'), n: cuenta(function (c) { return !state.uso[c.id]; }), icono: 'calendario' });
-    }
-    tarjetas.forEach(function (t) {
-      var activo = state.filtro === t.id;
-      append(ui.resumen, h('button', {
-        type: 'button', class: 'pcan-resumen-item' + (activo ? ' is-active' : ''), 'aria-pressed': activo ? 'true' : 'false',
-        title: t.id ? sprintf(/* translators: %s: nombre del filtro en minúsculas (con letra, con audio…) */ __('Mostrar solo: %s'), t.texto.toLowerCase()) : __('Mostrar todas'),
-        onclick: function () { state.filtro = activo ? '' : t.id; pintarLista(); }
-      },
-        h('span', { class: 'pcan-resumen-ico', 'aria-hidden': 'true' }, icono(t.icono)),
-        h('span', { class: 'pcan-resumen-n', text: String(t.n) }),
-        h('span', { class: 'pcan-resumen-t', text: t.texto + (t.id && total ? ' · ' + Math.round(t.n / total * 100) + '%' : '') })));
-    });
-  }
-
   /** Cabecera de la tabla (pantallas anchas): cada columna ordena; pulsarla otra vez invierte el sentido. */
   function pintarCabecera() {
     ui.thead.innerHTML = '';
@@ -1785,36 +1839,24 @@
       var asc = ORDENES[orden].asc !== state.ordenInverso;
       return h('span', { class: 'pcan-th-flecha', 'aria-hidden': 'true', text: asc ? '▴' : '▾' });
     }
-    function boton(clase, orden, titulo, contenido) {
+    function col(clase, contenido, orden) {
+      var titulo = contenido.toLowerCase();
       var activo = state.orden === orden;
       return h('button', {
         type: 'button', class: clase + ' pcan-th' + (activo ? ' is-active' : ''), 'aria-pressed': activo ? 'true' : 'false',
         title: activo ? sprintf(/* translators: %s: nombre de la columna */ __('Ordenar por %s (pulsa otra vez para invertir)'), titulo) : sprintf(/* translators: %s: nombre de la columna */ __('Ordenar por %s'), titulo),
-        // Las columnas de solo icono necesitan nombre accesible (title no basta con lectores de pantalla).
-        'aria-label': typeof contenido === 'string' ? null : sprintf(/* translators: %s: nombre de la columna */ __('Ordenar por %s'), titulo),
         onclick: function () { ordenarPor(orden); }
       }, contenido, flecha(orden));
     }
-    var col = function (clase, texto, orden) { return boton(clase, orden, texto.toLowerCase(), texto); };
-    var rec = function (orden, nombre, ico) { return boton('pcan-th-rec', orden, nombre, icono(ico)); };
     append(ui.thead, [
       col('pcan-c-num', __('Nº'), 'numero'),
       col('pcan-c-titulo', __('Título'), 'titulo'),
       col('pcan-c-tono', _x('Tono', 'tonalidad de la canción'), 'tono'),
       col('pcan-c-tempo', __('Tempo'), 'tempo'),
-      col('pcan-c-tags', __('Etiquetas'), 'etiquetas'),
-      h('span', { class: 'pcan-c-rec' },
-        rec('partituras', __('partituras'), 'partitura'), rec('letra', __('letra'), 'letra'), rec('audios', __('audios'), 'audio'),
-        rec('editables', __('partituras editables'), 'editable'), rec('youtube', __('vídeos de YouTube'), 'youtube')),
+      col('pcan-c-estado', __('Estado'), 'estado'),
       col('pcan-c-uso', __('Tocada'), 'uso'),
       col('pcan-c-fecha', __('Añadida'), 'recientes')
     ]);
-  }
-
-  /** Punto de un recurso (partitura, letra, audio…); `titulo` ya lleva el recuento o «Sin …». */
-  function puntoRecurso(n, nombre, titulo, extra) {
-    return h('span', { class: 'pcan-dot' + (n ? ' is-on' : '') + (extra || ''), title: titulo, role: 'img', 'aria-label': titulo },
-      icono(nombre), n > 1 ? h('small', { text: String(n) }) : null);
   }
 
   // ---------------------------------------------------------------- selección múltiple: etiquetar y borrar (administradores)
@@ -1947,7 +1989,6 @@
           : /* translators: 1: número de canciones, 2: etiqueta */ _n('Etiqueta «%2$s» quitada de %1$d canción', 'Etiqueta «%2$s» quitada de %1$d canciones', hechas), hechas, etiqueta),
       fallo ? 'error' : undefined);
       textoEtiqueta = '';
-      pintarChips();
       pintarLista();
     });
   }
@@ -1963,14 +2004,20 @@
       var ok = ids.length - fallos;
       aviso(sprintf(_n('%d canción movida a la papelera', '%d canciones movidas a la papelera', ok), ok) + (fallos ? ' · ' + sprintf(_n('%d no se pudo borrar', '%d no se pudieron borrar', fallos), fallos) : ''), fallos ? 'error' : undefined);
       alternarMarcado(false);
-      return cargar().then(function () { pintarChips(); pintarLista(); });
+      return cargar().then(function () { pintarLista(); });
     });
   }
 
   function pintarLista() {
+    ui.ids = [];
+    pintarFiltros();
+    pintarFilas();
+    sincronizarPrevia();
+  }
+
+  function pintarFilas() {
     ui.lista.innerHTML = '';
     pintarBarraMarcado([]);
-    pintarResumen();
     pintarCabecera();
 
     if (!state.cargado) { append(ui.lista, h('div', { class: 'pcan-empty', text: __('Cargando canciones…') })); return; }
@@ -1992,17 +2039,21 @@
       append(ui.lista, h('div', { class: 'pcan-empty' },
         h('p', { text: state.query ? sprintf(/* translators: %s: lo que se ha escrito en el buscador */ __('Ninguna canción coincide con «%s».'), state.query) : __('Ninguna canción cumple este filtro.') }),
         state.filtro || state.etiqueta
-          ? h('button', { type: 'button', class: 'pcan-btn', onclick: function () { state.filtro = ''; state.etiqueta = ''; pintarChips(); pintarLista(); } }, __('Quitar filtros'))
+          ? h('button', { type: 'button', class: 'pcan-btn', onclick: function () { state.filtro = ''; state.etiqueta = ''; pintarLista(); } }, __('Quitar filtros'))
           : h('a', { class: 'pcan-btn', href: '#/nueva' }, icono('mas'), __('Añadirla al cancionero'))));
       return;
     }
 
     var frag = document.createDocumentFragment();
-    var visibles = res.map(function (r) { return r.c.id; });
+    var visibles = ui.ids = res.map(function (r) { return r.c.id; });
+    var etiquetas = function (c) {
+      return h('span', { class: 'pcan-c-tags' }, c.etiquetas.map(function (e) { return h('span', { class: 'pcan-tag', style: estiloEtiqueta(e) }, marcaEtiquetaUniversal(e), e); }));
+    };
     res.forEach(function (r) {
       var c = r.c;
       var snippet = r.enLetra ? fragmentoLetra(c.letra, state.query) : '';
       var uso = state.uso[c.id];
+      var faltan = datosQueFaltan(c);
 
       // En modo selección la fila no abre la canción: marca o desmarca su casilla.
       var marcar = function (e) {
@@ -2031,25 +2082,25 @@
         class: 'pcan-row' + (marcadas ? ' is-marcando' + (marcadas[c.id] ? ' is-marcada' : '') : ''),
         role: marcadas ? 'checkbox' : 'listitem', 'aria-checked': marcadas ? String(!!marcadas[c.id]) : null, tabindex: marcadas ? '0' : null,
         href: marcadas ? null : '#/cancion/' + c.id, 'data-id': String(c.id),
-        onclick: marcadas ? marcar : null, onkeydown: marcadas ? marcar : null
+        onclick: marcadas ? marcar : function (e) { pulsarFila(e, c.id); },
+        ondblclick: marcadas ? null : function () { if (ui.vp.offsetWidth) { location.hash = '#/cancion/' + c.id; } },
+        onkeydown: marcadas ? marcar : moverEnLista
       },
         marcadas ? h('span', { class: 'pcan-num pcan-casilla', 'aria-hidden': 'true' }, marcadas[c.id] ? icono('check') : null)
           : h('span', { class: 'pcan-num' + (c.numero ? '' : ' is-empty'), 'aria-label': c.numero ? sprintf(/* translators: %s: número de himnario */ __('Número %s'), c.numero) : null },
             c.numero ? c.numero : icono('nota')),
         h('span', { class: 'pcan-row-main' },
           h('span', { class: 'pcan-row-title' }, resaltar(c.titulo, state.query)),
-          c.autor ? h('span', { class: 'pcan-row-autor', text: c.autor }) : null,
+          // Las etiquetas van dos veces: bajo el título en la tabla y junto al tono en estrecho (el CSS enseña una).
+          h('span', { class: 'pcan-row-sub' }, c.autor ? h('span', { class: 'pcan-row-autor', text: c.autor }) : null, etiquetas(c)),
           snippet ? h('span', { class: 'pcan-row-snippet' }, '«', resaltar(snippet, state.query), '»') : null),
         h('span', { class: 'pcan-row-meta' },
           h('span', { class: 'pcan-c-tono' + (tonosDeCancion(c).length > 1 ? ' is-varios' : ''), title: tonosDeCancion(c).length > 1 ? __('Partituras en varias tonalidades') : null }, tonosDeCancion(c).map(function (t) { return pastillaTono(t); })),
           h('span', { class: 'pcan-c-tempo', title: c.tempo ? sprintf(/* translators: %s: tempo en pulsaciones por minuto */ __('%s pulsaciones por minuto'), c.tempo) : null, text: c.tempo ? '♩ ' + c.tempo : '' }),
-          h('span', { class: 'pcan-c-tags' }, c.etiquetas.map(function (e) { return h('span', { class: 'pcan-tag', style: estiloEtiqueta(e) }, marcaEtiquetaUniversal(e), e); }))),
-        h('span', { class: 'pcan-c-rec' },
-          puntoRecurso(c.partituras, 'partitura', c.partituras ? sprintf(_n('%d partitura', '%d partituras', c.partituras), c.partituras) : __('Sin partitura')),
-          puntoRecurso(c.letra ? 1 : 0, 'letra', c.letra ? __('1 letra') : __('Sin letra')),
-          puntoRecurso(c.audios, 'audio', c.audios ? sprintf(_n('%d audio', '%d audios', c.audios), c.audios) : __('Sin audio')),
-          puntoRecurso(c.editables, 'editable', c.editables ? sprintf(_n('%d partitura editable', '%d partituras editables', c.editables), c.editables) : __('Sin partitura editable')),
-          puntoRecurso(c.youtube, 'youtube', c.youtube ? sprintf(_n('%d vídeo', '%d vídeos', c.youtube), c.youtube) : __('Sin vídeo'), c.youtube ? ' is-yt' : '')),
+          etiquetas(c),
+          h('span', { class: 'pcan-c-estado ' + (faltan.length ? 'is-falta' : 'is-ok'), text: faltan.length
+            ? sprintf(/* translators: %s: datos que le faltan a la canción, en minúsculas y separados por comas (p. ej. «tempo, letra») */ __('Falta %s'), faltan.join(', ').toLocaleLowerCase(LOCALE))
+            : __('Completa') })),
         h('span', { class: 'pcan-c-uso' + (uso ? '' : ' is-nunca') },
           !state.usoCargado ? '' : uso ? [h('strong', { text: sprintf(_n('%d vez', '%d veces', uso.n), uso.n) }), ' · ' + fechaCorta(uso.ultima)] : __('Nunca')),
         h('span', { class: 'pcan-c-fecha', text: fechaCorta(c.creada) })));
@@ -2057,6 +2108,106 @@
     append(ui.lista, frag);
     marcarSeleccion('canciones');
     pintarBarraMarcado(visibles);
+  }
+
+  // ---------------------------------------------------------------- vista previa junto a la lista (pantallas anchas)
+
+  // id: la canción elegida (sobrevive a la ficha y al editor); clave: lo pintado; turno: descarta respuestas que llegan tarde.
+  var previa = { id: 0, clave: '', turno: 0, espera: null, visor: null };
+
+  function soltarPrevia() {
+    clearTimeout(previa.espera);
+    previa.turno++;
+    previa.clave = '';
+    if (previa.visor) { previa.visor.destruir(); previa.visor = null; }
+    ui.vp.innerHTML = '';
+  }
+
+  function sincronizarPrevia() {
+    var sin = !state.cargado || !!state.error || !state.canciones.length || !!marcadas;
+    ui.vp.hidden = sin;
+    ui.biblio.classList.toggle('sin-previa', sin);
+    var visible = !!ui.vp.offsetWidth;
+    var ids = ui.ids || [];
+    var id = !visible ? 0 : ids.indexOf(previa.id) !== -1 ? previa.id : ids[0] || 0;
+    state.seleccion.canciones = id;
+    marcarSeleccion('canciones');
+    if (!id) { soltarPrevia(); return; }
+    previa.id = id;
+    var c = P.cancion(id);
+    var clave = JSON.stringify(c);
+    if (clave === previa.clave) { return; }
+    soltarPrevia();
+    previa.clave = clave;
+    pintarPrevia(c, h('p', { text: __('Cargando canción…') }));
+    var turno = previa.turno;
+    // El retardo evita pedir una canción por cada pulsación de flecha.
+    previa.espera = setTimeout(function () {
+      api('canciones/' + id).then(function (detalle) {
+        if (turno === previa.turno) { pintarPrevia(detalle); }
+      }, function (e) {
+        if (turno !== previa.turno) { return; }
+        pintarPrevia(c, h('p', { class: 'is-error', role: 'alert' },
+          h('span', { text: e.message }),
+          h('button', { type: 'button', class: 'pcan-btn', onclick: function () { previa.clave = ''; sincronizarPrevia(); } }, __('Reintentar'))));
+      });
+    }, 150);
+  }
+
+  /** Con `estado` (cargando o error) `c` es el resumen de la lista; sin él, la canción completa. */
+  function pintarPrevia(c, estado) {
+    var tono = estado ? c.tonalidad : tonoDeFicha(c) || c.tonalidad;
+    var partitura = null, cuerpo = estado;
+    if (!estado) {
+      var lista = tonoDeFicha(c) ? partiturasDeTono(c.partituras, c, tonoDeFicha(c)) : c.partituras;
+      partitura = (lista.length ? lista : c.partituras)[0];
+    }
+    var extra = h('div', { class: 'pcan-ficha-extra' });
+    var zona = h('div', { class: 'pcan-previa-zona' });
+    ui.vp.innerHTML = '';
+    append(ui.vp, [
+      h('h2', { class: 'pcan-vp-titulo', text: c.titulo }),
+      h('p', { class: 'pcan-vp-meta' },
+        tono ? pastillaTono(tono, { title: __('Tonalidad') }) : null,
+        c.tempo ? h('span', { class: 'pcan-tempo', text: '♩ = ' + c.tempo }) : null,
+        c.autor ? h('span', { text: c.autor }) : null),
+      h('div', { class: 'pcan-vp-acciones' },
+        partitura ? h('button', { type: 'button', class: 'pcan-btn pcan-btn-sm pcan-btn-primary', onclick: function () { lectorDeCancion(c); } }, icono('play'), __('Tocar')) : null,
+        !estado && c.letra ? h('button', { type: 'button', class: 'pcan-btn pcan-btn-sm', onclick: function () { cantorDeCancion(c); } }, icono('micro'), __('Cantar')) : null,
+        h('a', { class: 'pcan-btn pcan-btn-sm pcan-btn-sec', href: '#/editar/' + c.id }, icono('editar'), __('Editar')),
+        h('a', { class: 'pcan-btn pcan-btn-sm pcan-btn-sec', href: '#/cancion/' + c.id }, icono('abrir'), __('Ver ficha'))),
+      extra,
+      zona]);
+    if (partitura && P.Visor) {
+      previa.visor = P.Visor.visorCompacto(c, partitura, function () { lectorDeCancion(c, partitura); });
+      cuerpo = previa.visor.el;
+    } else if (!estado) {
+      cuerpo = c.letra ? h('div', { class: 'pcan-vp-letra', tabindex: '0' }, vistaLetra(c)) : h('p', { text: __('Esta canción todavía no tiene partitura ni letra.') });
+    }
+    append(zona, cuerpo);
+    if (!estado) { ganchos.fichaCancion.forEach(function (fn) { fn(c, extra); }); }
+  }
+
+  /** Con la vista previa a la vista, un clic normal elige la canción; con teclas o el botón central sigue siendo un enlace. */
+  function pulsarFila(e, id) {
+    if (!ui.vp.offsetWidth || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) { return; }
+    e.preventDefault();
+    elegir(id);
+  }
+
+  function elegir(id) {
+    previa.id = id;
+    sincronizarPrevia();
+  }
+
+  function moverEnLista(e) {
+    if (!ui.vp.offsetWidth || (e.key !== 'ArrowDown' && e.key !== 'ArrowUp')) { return; }
+    e.preventDefault();
+    var fila = e.key === 'ArrowDown' ? e.currentTarget.nextElementSibling : e.currentTarget.previousElementSibling;
+    if (!fila) { return; }
+    fila.focus({ preventScroll: true });
+    fila.scrollIntoView({ block: 'nearest' });
+    elegir(+fila.getAttribute('data-id'));
   }
 
   // ---------------------------------------------------------------- detalle: vista dividida, hoja o diálogo
@@ -2129,6 +2280,8 @@
     }
     if (opciones.vista && opciones.id !== undefined) {
       state.seleccion[opciones.vista] = +opciones.id || 0;
+      // La canción abierta o editada queda elegida en la vista previa al volver.
+      if (opciones.vista === 'canciones' && +opciones.id) { previa.id = +opciones.id; }
       marcarSeleccion(opciones.vista);
     }
     panel.focus({ preventScroll: true });
@@ -2453,7 +2606,7 @@
         c.etiquetas.map(function (e) {
           return h('button', {
             type: 'button', class: 'pcan-tag is-link', style: estiloEtiqueta(e), title: __('Ver canciones con esta etiqueta'),
-            onclick: function () { state.etiqueta = e; state.query = ''; ui.buscador.value = ''; pintarChips(); pintarLista(); cerrarPanel(); mostrarVista('canciones'); }
+            onclick: function () { state.etiqueta = e; state.query = ''; ui.buscador.value = ''; pintarLista(); cerrarPanel(); mostrarVista('canciones'); }
           }, marcaEtiquetaUniversal(e), e);
         })),
       h('h2', { class: 'pcan-det-titulo', text: c.titulo }),
@@ -2712,7 +2865,7 @@
       api('canciones/' + c.id, { method: 'DELETE' }).then(function () {
         aviso(__('Canción borrada'));
         cerrarPanel();
-        cargar().then(function () { pintarChips(); pintarLista(); });
+        cargar().then(function () { pintarLista(); });
       }).catch(function (e) { aviso(e.message, 'error'); });
     });
   }
@@ -3249,7 +3402,7 @@
         panelSucio = false;
         if (!irASiguiente) { aviso(editando ? __('Cambios guardados') : __('Canción añadida')); }
         return cargar().then(function () {
-          pintarChips(); pintarLista();
+          pintarLista();
           var sig = irASiguiente && siguienteIncompleta(guardada.id);
           if (sig) {
             aviso(sprintf(/* translators: 1: título de la siguiente canción, 2: datos que le faltan, p. ej. «Tempo, Autor» */ __('Cambios guardados. Siguiente: «%1$s» (falta: %2$s)'), sig.titulo, datosQueFaltan(sig).join(', ')), null, 6000);
@@ -3505,7 +3658,7 @@
           panelSucio = false;
           var fallos = items.filter(function (x) { return x.estado === 'error'; }).length;
           aviso(fallos ? sprintf(_n('%d canción no se pudo subir', '%d canciones no se pudieron subir', fallos), fallos) : __('Canciones subidas'), fallos ? 'error' : undefined);
-          cargar().then(function () { pintarChips(); pintarLista(); pintar(); });
+          cargar().then(function () { pintarLista(); pintar(); });
           return;
         }
         it.estado = 'subiendo';
@@ -5736,7 +5889,7 @@
     return api('papelera/' + id + '/restaurar', { json: {} }).then(function () {
       aviso(sprintf(/* translators: %s: título de la canción */ __('«%s» restaurada'), titulo));
       return cargar().then(function () {
-        pintarChips(); pintarLista();
+        pintarLista();
         if (desdeFicha) { verCancion(id); } else { refrescarPapelera(); }
       });
     }).catch(function (e) { aviso(e.message, 'error'); if (btn) { refrescarPapelera(); } });
@@ -5920,7 +6073,7 @@
     // Tras cada cambio se recargan las etiquetas y las canciones para que el listado quede coherente.
     function tras(mensaje) {
       return Promise.all([recargarEtiquetas(), cargar()]).then(function () {
-        if (ui.lista) { pintarChips(); pintarLista(); }
+        if (ui.lista) { pintarLista(); }
         aviso(mensaje);
         pintar();
       });
@@ -6767,7 +6920,6 @@
   // Se espera al final del documento para que los demás módulos registren sus rutas antes de la primera.
   function iniciar() {
     P.listo.then(function () {
-      pintarChips();
       pintarLista();
       ruta();
       if (state.vista === 'inicio') { pintarInicio(); }

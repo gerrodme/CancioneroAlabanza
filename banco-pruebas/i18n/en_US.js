@@ -76,9 +76,6 @@ window.PIEB_I18N = {
   "Ordenar": [
    "Sort"
   ],
-  "Filtrar por etiqueta": [
-   "Filter by tag"
-  ],
   "Tema y ajustes": [
    "Theme and settings"
   ],
@@ -126,9 +123,6 @@ window.PIEB_I18N = {
   ],
   "Cerrar sesión": [
    "Log out"
-  ],
-  "Filtrar por recursos": [
-   "Filter by resources"
   ],
   "Subir varias canciones de golpe": [
    "Upload several songs at once"
@@ -244,12 +238,6 @@ window.PIEB_I18N = {
   "Con editable": [
    "With editable"
   ],
-  "Mostrar solo: %s": [
-   "Show only: %s"
-  ],
-  "Mostrar todas": [
-   "Show all"
-  ],
   "Ordenar por %s (pulsa otra vez para invertir)": [
    "Sort by %s (press again to reverse)"
   ],
@@ -261,21 +249,6 @@ window.PIEB_I18N = {
   ],
   "Título": [
    "Title"
-  ],
-  "partituras": [
-   "scores"
-  ],
-  "letra": [
-   "lyrics"
-  ],
-  "audios": [
-   "audio"
-  ],
-  "partituras editables": [
-   "editable scores"
-  ],
-  "vídeos de YouTube": [
-   "YouTube videos"
   ],
   "Tocada": [
    "Played"
@@ -356,35 +329,9 @@ window.PIEB_I18N = {
    "%d score",
    "%d scores"
   ],
-  "Sin partitura": [
-   "No score"
-  ],
-  "1 letra": [
-   "Has lyrics"
-  ],
-  "Sin letra": [
-   "No lyrics"
-  ],
   "%d audio": [
    "%d audio file",
    "%d audio files"
-  ],
-  "Sin audio": [
-   "No audio"
-  ],
-  "%d partitura editable": [
-   "%d editable score",
-   "%d editable scores"
-  ],
-  "Sin partitura editable": [
-   "No editable score"
-  ],
-  "%d vídeo": [
-   "%d video",
-   "%d videos"
-  ],
-  "Sin vídeo": [
-   "No video"
   ],
   "%d vez": [
    "%d time",
@@ -3409,6 +3356,30 @@ window.PIEB_I18N = {
   ],
   "Cambios guardados. No quedan más canciones incompletas.": [
    "Changes saved. There are no more incomplete songs."
+  ],
+  "Estado": [
+   "Status"
+  ],
+  "Vista previa de la canción": [
+   "Song preview"
+  ],
+  "Por completar": [
+   "To complete"
+  ],
+  "Contenido": [
+   "Content"
+  ],
+  "Falta %s": [
+   "Missing %s"
+  ],
+  "Completa": [
+   "Complete"
+  ],
+  "Ver ficha": [
+   "View song"
+  ],
+  "Esta canción todavía no tiene partitura ni letra.": [
+   "This song has no score or lyrics yet."
   ]
  }
 };

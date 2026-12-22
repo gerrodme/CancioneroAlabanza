@@ -2,6 +2,10 @@
 
 Formato: versión · resumen. El detalle está en `git log`. La versión vive en `pieb-cancionero/pieb-cancionero.php`.
 
+## 1.45.0 · 2026-12-22
+
+**La lista de canciones enseña la partitura al lado.** En ordenador y tableta, al pulsar una canción se ve a la derecha su partitura (o la letra si no tiene), con «Tocar», «Cantar», «Editar», «Ver ficha» y «Añadir a un culto», sin salir de la lista; con las flechas se pasa de una a otra y con doble clic se abre la ficha. En el móvil, tocar una canción abre su ficha como siempre. Las tarjetas de cifras pasan a una sola línea de filtros junto a las etiquetas, así que la lista empieza mucho más arriba, y hay un filtro nuevo, **«Por completar»**. La columna **«Estado»** dice con palabras lo que falta («Falta tempo, letra») en lugar de los iconos sin nombre; el autor y las etiquetas van bajo el título. «Tocada» y «Añadida» solo salen en pantallas muy anchas, pero se puede seguir ordenando por ellas.
+
 ## 1.44.0 · 2026-12-22
 
 **Editar una canción cabe en una pantalla.** El título, el autor, el número, la tonalidad, el tempo y las etiquetas van en una franja arriba; las partituras, la letra, los audios, los editables, los vídeos y las notas, en pestañas que dicen cuántos hay; y la partitura se queda al lado mientras se rellenan los datos o se copia la letra (también una recién elegida, antes de subirla). Solo se desplaza por dentro lo que es largo, y los botones de guardar están siempre a la vista. En el móvil la página sigue desplazándose, pero mucho menos. Con la partitura al lado, tocar la letra ya no la maximiza: hay un botón «Ampliar», y las secciones rápidas (+ Verso, + Coro…) se ven siempre. «Quitar» es ahora un botón con texto. Nuevo botón **«Guardar y siguiente»**: guarda y abre la siguiente canción a la que le falta tonalidad, tempo, autor o letra, diciendo qué le falta.

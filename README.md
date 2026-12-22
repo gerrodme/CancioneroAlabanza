@@ -27,6 +27,8 @@ la herramienta: **no incluye ninguna canción ni partitura**; cada instalación 
 - **Ficha de cada canción:** una o varias partituras (PDF o imagen), letra, notas para el equipo, audios, partituras
   editables (MuseScore, MusicXML…), etiquetas de color, tonalidad, tempo (BPM), número de himnario y vídeos de YouTube.
   La ficha avisa de lo que le falta («Completa la ficha»).
+- **Lista con vista previa:** en pantallas anchas se ve la partitura de la canción elegida sin salir de la lista, y el
+  filtro «Por completar» reúne las que tienen datos pendientes.
 - **Editor en una pantalla:** los datos arriba, los archivos y la letra en pestañas y la partitura al lado mientras se
   copian. «Guardar y siguiente» lleva a la próxima canción con datos por completar.
 - **Tonalidad por partitura:** cada partitura puede llevar su tonalidad. En la ficha y al tocar se elige la tonalidad y
