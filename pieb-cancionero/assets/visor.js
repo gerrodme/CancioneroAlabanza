@@ -3,6 +3,7 @@
  * - Pinta cada página con PDF.js (o la imagen) y recorta el margen en blanco para aprovechar la pantalla.
  * - Las páginas se pasan en horizontal: deslizar, tocar los laterales, flechas, AvPág/RePág o pedal Bluetooth.
  * - En horizontal (tableta apaisada) muestra dos páginas a la vez de la misma canción.
+ * - En «Tocar» se elige la vista: página entera, media página (cambia primero una mitad) o a lo ancho (por tramos).
  */
 (function () {
   'use strict';
@@ -133,13 +134,16 @@
     return { x: x0 / w, y: y0 / alto, w: (x1 - x0) / w, h: (y1 - y0) / alto };
   }
 
-  /** Pinta la página recortada para que quepa en W×H (px CSS). */
-  function pintarPagina(fuente, n, W, H) {
+  var ANCHO_MAX = 1100;
+
+  /** Pinta la página recortada para que quepa en W×H (px CSS); `ancho`: que ocupe W (con tope), nunca menor que entera. */
+  function pintarPagina(fuente, n, W, H, ancho) {
     return abrirDocumento(fuente).then(function (doc) {
       return Promise.all([doc.base(n), recorte(fuente, doc, n)]).then(function (r) {
         var base = r[0], bb = r[1];
         var cw = bb.w * base.w, ch = bb.h * base.h;
         var ajuste = Math.min(W / cw, H / ch);
+        if (ancho) { ajuste = Math.max(Math.min(W, ANCHO_MAX) / cw, ajuste); }
         var dpr = Math.min(window.devicePixelRatio || 1, 2);
         var escala = ajuste * dpr;
         var lienzo = document.createElement('canvas');
@@ -159,7 +163,8 @@
   // ---------------------------------------------------------------- escenario (páginas en horizontal)
 
   /**
-   * opciones: { canciones: [{ titulo, partitura: {url, tipo} }], dosPaginas: true, alCambiar(estado), alTocarCentro() }
+   * opciones: { canciones: [{ titulo, partitura: {url, tipo} }], dosPaginas: true, vista: 'pagina'|'media'|'ancho',
+   *             alCambiar(estado), alTocarCentro() }
    */
   function crearEscenario(opciones) {
     var canciones = opciones.canciones;
@@ -175,9 +180,15 @@
     var turno = 0;
     var destruido = false;
     var listo = false;
+    var vista = opciones.vista || 'pagina';
+    var cache = [];       // lienzos ya pintados (como mucho 4, para no agotar la memoria de una tableta)
+    var tam = '';         // tamaño con el que se pintó
+    var hojaCancion = -1;
+    // Vista «ancho»: desplazamiento y alto de la página, alto del escenario, por dónde entrar y pulsaciones en espera.
+    var y = 0, alto = 0, altoEsc = 0, entrada = 0, pintada = false, espera = 0;
 
     function dosALaVez() {
-      if (opciones.dosPaginas === false) { return false; }
+      if (opciones.dosPaginas === false || vista === 'ancho') { return false; }
       return el.clientWidth / Math.max(1, el.clientHeight) > 1.15;
     }
 
@@ -186,11 +197,50 @@
       pliegos = [];
       var porCancion = {};
       paginas.forEach(function (p, i) { (porCancion[p.c] = porCancion[p.c] || []).push(i); });
+      var por = dos ? 2 : 1;
       canciones.forEach(function (c, ci) {
         var lista = porCancion[ci] || [];
-        for (var k = 0; k < lista.length; k += dos ? 2 : 1) { pliegos.push(lista.slice(k, k + (dos ? 2 : 1))); }
+        for (var k = 0; k < lista.length; k += por) {
+          pliegos.push(lista.slice(k, k + por));
+          if (vista !== 'media' || k + por >= lista.length) { continue; }
+          // Paso intermedio. A dos páginas, la nueva ya ocupa su lado; a una, va su mitad de arriba sobre la de abajo de la actual.
+          var medio = [lista[k + por], lista[k + por - 1]];
+          medio.medio = true;
+          medio.mitad = !dos;
+          pliegos.push(medio);
+        }
       });
     }
+
+    function ranura(pl, W) { var n = pl.mitad ? 1 : pl.length; return (W - 10 * (n - 1)) / n; }
+
+    function lienzoDe(pi, W, H) {
+      var p = paginas[pi], fuente = canciones[p.c].partitura;
+      var clave = [fuente.url, p.n, W, H, vista === 'ancho'].join('|');
+      for (var i = 0; i < cache.length; i++) {
+        if (cache[i].clave === clave) { var usada = cache.splice(i, 1)[0]; cache.push(usada); return usada.promesa; }
+      }
+      var nueva = { clave: clave, promesa: pintarPagina(fuente, p.n, W, H, vista === 'ancho') };
+      nueva.promesa.catch(function () { var k = cache.indexOf(nueva); if (k !== -1) { cache.splice(k, 1); } });
+      cache.push(nueva);
+      if (cache.length > 4) { cache.shift(); }
+      return nueva.promesa;
+    }
+
+    // Se muestra una copia: la misma página puede estar a la vez en la hoja que se va y en la que entra.
+    function copia(lienzo) { var c = lienzo.cloneNode(); c.getContext('2d').drawImage(lienzo, 0, 0); return c; }
+
+    function maximo() { return Math.max(0, alto - altoEsc); }
+
+    function mover(destino, suave) {
+      var lienzo = hoja && hoja.querySelector('.pcan-pagina');
+      y = Math.max(0, Math.min(maximo(), destino));
+      if (!lienzo) { return; }
+      lienzo.style.transition = suave ? '' : 'none';
+      lienzo.style.transform = 'translateY(' + -Math.round(y) + 'px)';
+    }
+
+    function avisar() { if (opciones.alCambiar) { opciones.alCambiar(estado()); } }
 
     function cargar() {
       paginas = [];
@@ -213,55 +263,107 @@
       var p = paginas[pl[0]];
       if (!p) { return { cancion: 0, pagina: 0, paginas: 0, pliego: actual, pliegos: pliegos.length }; }
       var total = paginas.filter(function (q) { return q.c === p.c; }).length;
-      var ultima = paginas[pl[pl.length - 1]].n;
-      return { cancion: p.c, pagina: p.n, hasta: ultima, paginas: total, pliego: actual, pliegos: pliegos.length };
+      var nums = pl.map(function (i) { return paginas[i].n; });
+      var ancho = vista === 'ancho';
+      return {
+        cancion: p.c, pagina: Math.min.apply(null, nums), hasta: Math.max.apply(null, nums), paginas: total, pliego: actual, pliegos: pliegos.length,
+        alInicio: actual === 0 && (!ancho || (pintada && y <= 1)),
+        alFin: actual >= pliegos.length - 1 && (!ancho || (pintada && y >= maximo() - 1))
+      };
     }
 
-    function mostrar(indice, direccion) {
+    /** `donde` (vista «ancho»): 0 arriba, 'fin' por el último tramo o { frac } a la altura por la que se iba. */
+    function mostrar(indice, direccion, donde) {
       if (!listo || !pliegos.length) { return Promise.resolve(); }
       actual = Math.max(0, Math.min(indice, pliegos.length - 1));
       var mio = ++turno;
       var pl = pliegos[actual];
+      entrada = donde || 0;
+      pintada = false;
       var W = el.clientWidth, H = el.clientHeight;
       // Aún sin tamaño (no está en pantalla): el observador de tamaño lo pintará cuando lo tenga.
       if (W < 10 || H < 10) { if (opciones.alCambiar) { opciones.alCambiar(estado()); } return Promise.resolve(); }
-      var hueco = pl.length > 1 ? 10 : 0;
-      var anchoHuecoTotal = hueco * (pl.length - 1);
-      var slotW = (W - anchoHuecoTotal) / pl.length;
-      if (opciones.alCambiar) { opciones.alCambiar(estado()); }
+      var slotW = ranura(pl, W);
+      tam = W + 'x' + H;
+      avisar();
       aviso.hidden = true;
 
-      return Promise.all(pl.map(function (pi) {
-        var p = paginas[pi];
-        return pintarPagina(canciones[p.c].partitura, p.n, slotW, H);
-      })).then(function (lienzos) {
+      return Promise.all(pl.map(function (pi) { return lienzoDe(pi, slotW, H); })).then(function (pintados) {
         if (mio !== turno || destruido) { return; }
-        var nueva = h('div', { class: 'pcan-hoja' + (direccion ? ' entra-' + (direccion > 0 ? 'derecha' : 'izquierda') : '') }, lienzos);
+        var lienzos = pintados.map(copia);
+        var cancion = paginas[pl[0]].c;
+        // Media página: dentro de la canción se cambia sin transición, para que lo que se queda no se mueva.
+        var seco = vista === 'media' && cancion === hojaCancion;
+        if (seco) { direccion = 0; }
+        var hijos = lienzos, clase = '';
+        if (pl.mitad) {
+          clase = ' is-mitad';
+          hijos = lienzos.map(function (l, k) { return h('div', { class: 'pcan-mitad ' + (k ? 'is-abajo' : 'is-arriba') }, l); });
+          var corte = h('i', { class: 'pcan-corte' });
+          corte.style.width = Math.max(parseInt(lienzos[0].style.width, 10), parseInt(lienzos[1].style.width, 10)) + 'px';
+          hijos.push(corte);
+        } else if (vista === 'media' && lienzos.length > 1) {
+          // Cada página pegada al centro: al cambiar una, la otra no se desplaza.
+          clase = ' is-libro';
+          hijos = lienzos.map(function (l) { return h('div', { class: 'pcan-ranura' }, l); });
+        }
+        var nueva = h('div', { class: 'pcan-hoja' + clase + (direccion ? ' entra-' + (direccion > 0 ? 'derecha' : 'izquierda') : '') }, hijos);
         var vieja = hoja;
         el.insertBefore(nueva, capaToque);
         hoja = nueva;
-        if (vieja) {
+        hojaCancion = cancion;
+        y = 0; alto = 0; altoEsc = H;
+        if (vista === 'ancho') {
+          alto = parseInt(lienzos[0].style.height, 10);
+          nueva.classList.add('is-ancho');
+          if (alto > H) { nueva.classList.add('is-alta'); }
+          mover(entrada === 'fin' ? maximo() : (entrada.frac || 0) * alto, false);
+        }
+        pintada = true;
+        if (seco && vieja) { vieja.remove(); } else if (vieja) {
           vieja.classList.add(direccion > 0 ? 'sale-izquierda' : direccion < 0 ? 'sale-derecha' : 'sale');
           setTimeout(function () { vieja.remove(); }, 260);
         }
         requestAnimationFrame(function () { nueva.classList.remove('entra-derecha', 'entra-izquierda'); });
-        // Se prepara la siguiente página para que el paso sea instantáneo.
+        // Se deja pintada la página siguiente para que el paso sea instantáneo.
         var sig = pliegos[actual + 1];
-        if (sig) { sig.forEach(function (pi) { var p = paginas[pi]; abrirDocumento(canciones[p.c].partitura).then(function (d) { recorte(canciones[p.c].partitura, d, p.n); }); }); }
+        if (sig) { sig.forEach(function (pi) { lienzoDe(pi, ranura(sig, W), H).catch(function () {}); }); }
+        if (vista === 'ancho') {
+          avisar();
+          // Las pulsaciones que llegaron mientras se pintaba (los tramos no se conocían todavía).
+          while (espera && pintada) { var d = espera > 0 ? 1 : -1; espera -= d; paso(d); }
+        }
       }).catch(function (e) {
         if (mio !== turno) { return; }
+        pintada = true; y = 0; alto = 0; espera = 0;
         aviso.textContent = e.message || __('No se pudo mostrar la página.');
         aviso.hidden = false;
       });
     }
 
-    function siguiente() { if (actual < pliegos.length - 1) { mostrar(actual + 1, 1); return true; } return false; }
-    function anterior() { if (actual > 0) { mostrar(actual - 1, -1); return true; } return false; }
+    /** Un paso adelante (d = 1) o atrás (-1): un tramo de la página (vista «ancho») o el siguiente pliego. */
+    function paso(d) {
+      if (vista === 'ancho') {
+        if (!pintada) { espera += d; return true; }
+        // Tramos repartidos por igual, repitiendo siempre al menos un 20 % de la pantalla.
+        var max = maximo(), n = max > 1 ? Math.ceil(max / (0.8 * altoEsc)) + 1 : 1;
+        for (var k = 0; k < n && n > 1; k++) {
+          var t = (d > 0 ? k : n - 1 - k) * max / (n - 1);
+          if ((t - y) * d > 1) { mover(t, true); avisar(); return true; }
+        }
+      }
+      if (!pliegos[actual + d]) { return false; }
+      mostrar(actual + d, d, d < 0 ? 'fin' : 0);
+      return true;
+    }
+    function siguiente() { return paso(1); }
+    function anterior() { return paso(-1); }
 
     function irACancion(ci, alFinal) {
       for (var i = 0; i < pliegos.length; i++) {
         if (paginas[pliegos[i][0]].c === ci) {
           if (alFinal) { while (pliegos[i + 1] && paginas[pliegos[i + 1][0]].c === ci) { i++; } }
+          espera = 0;
           return mostrar(i, i > actual ? 1 : i < actual ? -1 : 0);
         }
       }
@@ -270,9 +372,27 @@
 
     // Gestos: deslizar o tocar el tercio izquierdo/derecho.
     var inicio = null;
-    capaToque.addEventListener('pointerdown', function (e) { inicio = { x: e.clientX, y: e.clientY, t: Date.now() }; });
+    capaToque.addEventListener('pointerdown', function (e) {
+      inicio = { x: e.clientX, y: e.clientY, t: Date.now(), desde: y };
+      if (vista === 'ancho' && capaToque.setPointerCapture) { capaToque.setPointerCapture(e.pointerId); }
+    });
+    // Vista «ancho»: arrastrar en vertical o la rueda desplazan dentro de la página, sin pasarla.
+    capaToque.addEventListener('pointermove', function (e) {
+      if (!inicio || vista !== 'ancho' || !pintada) { return; }
+      var dx = e.clientX - inicio.x, dy = e.clientY - inicio.y;
+      if (!inicio.arrastra && (Math.abs(dy) < 10 || Math.abs(dy) < Math.abs(dx))) { return; }
+      inicio.arrastra = true;
+      mover(inicio.desde - dy, false);
+      avisar();
+    });
+    capaToque.addEventListener('wheel', function (e) {
+      if (vista !== 'ancho' || e.ctrlKey) { return; }
+      e.preventDefault();
+      if (pintada) { mover(y + e.deltaY * (e.deltaMode === 1 ? 40 : 1), false); avisar(); }
+    }, { passive: false });
     capaToque.addEventListener('pointerup', function (e) {
       if (!inicio) { return; }
+      if (inicio.arrastra) { inicio = null; return; }
       var dx = e.clientX - inicio.x, dy = e.clientY - inicio.y;
       var rect = el.getBoundingClientRect();
       inicio = null;
@@ -287,17 +407,28 @@
     });
     capaToque.addEventListener('pointercancel', function () { inicio = null; });
 
+    /** Rehace los pasos sin perder el sitio: el mismo paso si sigue existiendo y, si no, la página completa que lo contiene. */
+    function recalcular(donde) {
+      var antes = pliegos[actual] || [0];
+      var primera = Math.min.apply(null, antes);
+      calcularPliegos();
+      var igual = -1, contiene = -1;
+      pliegos.forEach(function (pl, i) {
+        if (String(pl) === String(antes) && !pl.medio === !antes.medio) { igual = i; }
+        if (contiene === -1 && !pl.medio && pl.indexOf(primera) !== -1) { contiene = i; }
+      });
+      mostrar(igual !== -1 ? igual : Math.max(0, contiene), 0, donde);
+    }
+
     // Al girar la tableta o cambiar el tamaño se recalcula (una o dos páginas) y se repinta.
     var temporizador = null;
     var observador = window.ResizeObserver ? new ResizeObserver(function () {
       clearTimeout(temporizador);
       temporizador = setTimeout(function () {
         if (!listo || !el.clientWidth) { return; }
-        var primera = (pliegos[actual] || [0])[0];
-        calcularPliegos();
-        var nuevo = 0;
-        pliegos.forEach(function (pl, i) { if (pl.indexOf(primera) !== -1) { nuevo = i; } });
-        mostrar(nuevo, 0);
+        if (tam !== el.clientWidth + 'x' + el.clientHeight) { cache = []; }
+        // Si la página cabe entera (p. ej. al ocultar las barras) se guarda la altura de antes para volver a ella.
+        recalcular(!pintada || !maximo() ? entrada : { frac: y / alto });
       }, 150);
     }) : null;
     if (observador) { observador.observe(el); }
@@ -312,12 +443,18 @@
       anterior: anterior,
       irACancion: function (ci, alFinal) { return promesa.then(function () { return irACancion(ci, alFinal); }); },
       estado: estado,
+      cambiarVista: function (v) {
+        vista = v;
+        espera = 0;
+        cache = [];
+        if (listo) { recalcular(0); }
+      },
       cambiarFuente: function (ci, fuente) {
         canciones[ci].partitura = fuente;
         promesa = cargar().then(function () { return irACancion(ci); });
         return promesa;
       },
-      destruir: function () { destruido = true; if (observador) { observador.disconnect(); } el.remove(); }
+      destruir: function () { destruido = true; cache = []; if (observador) { observador.disconnect(); } el.remove(); }
     };
   }
 
@@ -345,6 +482,13 @@
   }
 
   function limitarTempo(n) { return Math.max(METRO_MIN, Math.min(METRO_MAX, Math.round(n))); }
+
+  /** Las teclas de página del lector no deben dispararse al usar los controles de un panel (Espacio e Intro los activan). */
+  function sinTeclasDePagina(panel) {
+    panel.addEventListener('keydown', function (e) {
+      if ([' ', 'Enter', 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'Backspace'].indexOf(e.key) !== -1) { e.stopPropagation(); }
+    });
+  }
 
   /**
    * Metrónomo con Web Audio. Programa los clics por adelantado (setInterval de 25 ms que agenda 100 ms por delante con
@@ -413,10 +557,7 @@
         h('label', { class: 'pcan-metro-compas-l' }, h('span', { text: __('Compás') }), selCompas), puntos, btnSonido),
       h('div', { class: 'pcan-metro-fila' }, btnMarcha),
       btnCancion);
-    // Las teclas de página del lector no deben dispararse al usar los botones del panel (Espacio e Intro los activan).
-    panel.addEventListener('keydown', function (e) {
-      if ([' ', 'Enter', 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'Backspace'].indexOf(e.key) !== -1) { e.stopPropagation(); }
-    });
+    sinTeclasDePagina(panel);
 
     var pulsoBoton = h('i', { class: 'pcan-metro-pulso', 'aria-hidden': 'true', hidden: true });
     boton.insertBefore(pulsoBoton, boton.lastChild);
@@ -582,10 +723,7 @@
     var panel = h('div', { class: 'pcan-video-lector', role: 'group', 'aria-label': __('Vídeo'), hidden: true },
       h('div', { class: 'pcan-metro-cab' }, h('strong', { text: __('Vídeo') }), h('span', { class: 'pcan-video-acciones' }, btnParar, btnOcultar)),
       selVersion, zona, enlace);
-    // Las teclas de página del lector no deben dispararse al usar los controles del panel.
-    panel.addEventListener('keydown', function (e) {
-      if ([' ', 'Enter', 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'Backspace'].indexOf(e.key) !== -1) { e.stopPropagation(); }
-    });
+    sinTeclasDePagina(panel);
 
     var puntoBoton = h('i', { class: 'pcan-video-sonando', 'aria-hidden': 'true', hidden: true });
     boton.insertBefore(puntoBoton, boton.lastChild);
@@ -672,6 +810,78 @@
     return { panel: panel, alternar: alternar, cambiarCancion: cambiarCancion, destruir: destruir };
   }
 
+  // ---------------------------------------------------------------- panel «Vista» del lector
+
+  /**
+   * Cómo se ve y se pasa la partitura, y modo noche; ambas cosas se recuerdan en el dispositivo. `capa` es el lector.
+   * Devuelve { panel, vista(), alternar(), siguienteVista() (devuelve el nombre), alternarNoche() }.
+   */
+  function crearVista(boton, capa, alCambiarVista) {
+    var vistas = [
+      { id: 'pagina', nombre: __('Página entera'), ayuda: __('Se ve toda la página, o dos si la pantalla es apaisada.') },
+      { id: 'media', nombre: __('Media página'), ayuda: __('Al pasar, cambia primero la mitad y el resto se queda para terminar de tocarlo.') },
+      { id: 'ancho', nombre: __('Ancho'), ayuda: __('Más grande: la página ocupa el ancho y se avanza por tramos.') }
+    ];
+    var ids = vistas.map(function (v) { return v.id; });
+    var vista = leerAlmacen('pcan-lector-vista', 'pagina');
+    if (ids.indexOf(vista) === -1) { vista = 'pagina'; }
+    var noche = leerAlmacen('pcan-lector-noche', '0') === '1';
+    var abierto = false;
+
+    var opciones = vistas.map(function (v) {
+      return h('button', { type: 'button', class: 'pcan-lector-vista-op', onclick: function () { elegir(v.id); } }, h('strong', { text: v.nombre }), h('span', { text: v.ayuda }));
+    });
+    var btnNoche = h('button', { type: 'button', class: 'pcan-metro-sec', title: __('Modo noche (N)'), onclick: alternarNoche });
+    var btnOcultar = h('button', { type: 'button', class: 'pcan-metro-sec', onclick: function () { alternar(); }, text: __('Ocultar') });
+    var panel = h('div', { class: 'pcan-metro pcan-lector-vista', role: 'group', 'aria-label': __('Vista'), hidden: true },
+      h('div', { class: 'pcan-metro-cab' }, h('strong', { text: __('Vista') }), btnOcultar),
+      opciones, btnNoche);
+    // Solo Espacio e Intro (activan los botones): el pedal y las flechas siguen pasando página, para probar la vista al elegirla.
+    panel.addEventListener('keydown', function (e) { if (e.key === ' ' || e.key === 'Enter') { e.stopPropagation(); } });
+    boton.addEventListener('click', function () { alternar(); });
+
+    function pintar() {
+      opciones.forEach(function (b, k) { b.setAttribute('aria-pressed', ids[k] === vista ? 'true' : 'false'); });
+      btnNoche.textContent = noche ? __('Modo noche: sí') : __('Modo noche: no');
+      btnNoche.setAttribute('aria-pressed', noche ? 'true' : 'false');
+      capa.classList.toggle('is-noche', noche);
+      panel.hidden = !abierto;
+      boton.classList.toggle('is-active', abierto);
+      boton.setAttribute('aria-pressed', abierto ? 'true' : 'false');
+      boton.setAttribute('aria-expanded', abierto ? 'true' : 'false');
+    }
+
+    function elegir(id) {
+      if (id === vista) { return; }
+      vista = id;
+      guardarAlmacen('pcan-lector-vista', vista);
+      pintar();
+      alCambiarVista(vista);
+    }
+
+    function alternarNoche() {
+      noche = !noche;
+      guardarAlmacen('pcan-lector-noche', noche ? '1' : '0');
+      pintar();
+    }
+
+    function alternar() {
+      abierto = !abierto;
+      pintar();
+      // Sin desplazar: en pantallas bajas se perderían el título y «Ocultar».
+      if (abierto) { opciones[ids.indexOf(vista)].focus({ preventScroll: true }); } else { boton.focus(); }
+    }
+
+    function siguienteVista() {
+      var k = (ids.indexOf(vista) + 1) % ids.length;
+      elegir(ids[k]);
+      return vistas[k].nombre;
+    }
+
+    pintar();
+    return { panel: panel, vista: function () { return vista; }, alternar: alternar, siguienteVista: siguienteVista, alternarNoche: alternarNoche };
+  }
+
   /** Rellena el título de la barra del lector (y del cantor): contador, número · título, tono, tempo y nota. */
   function pintarTituloLector(titulo, c, i, total) {
     titulo.innerHTML = '';
@@ -705,6 +915,7 @@
     var btnLetra = h('button', { type: 'button', class: 'pcan-chip-btn', onclick: function () { alternarLetra(); } }, icono('letra'), h('span', { text: __('Letra') }));
     var btnVideo = h('button', { type: 'button', class: 'pcan-chip-btn', 'aria-pressed': 'false', 'aria-expanded': 'false', title: __('Vídeo (V)') }, icono('youtube'), h('span', { text: __('Vídeo') }));
     var btnMetro = h('button', { type: 'button', class: 'pcan-chip-btn', 'aria-label': __('Metrónomo'), 'aria-pressed': 'false', 'aria-expanded': 'false', title: __('Metrónomo (M)') }, icono('metronomo'), h('span', { text: __('Metrónomo') }));
+    var btnVista = h('button', { type: 'button', class: 'pcan-chip-btn', 'aria-label': __('Vista'), title: __('Vista (A) · Modo noche (N)') }, icono('vista'), h('span', { text: __('Vista') }));
     var selVariante = h('select', { class: 'pcan-lector-variante', 'aria-label': __('Versión de la partitura'), onchange: function () { cambiarVariante(+selVariante.value); } });
     var paginaInfo = h('span', { class: 'pcan-lector-pagina' });
     var letra = h('div', { class: 'pcan-lector-letra', hidden: true });
@@ -730,10 +941,14 @@
         btnLetra,
         btnVideo,
         btnMetro,
+        btnVista,
         h('button', { type: 'button', class: 'pcan-icon-btn', 'aria-label': __('Pantalla completa'), title: __('Pantalla completa'), onclick: pantallaCompleta }, icono('expandir'))),
-      h('div', { class: 'pcan-lector-cuerpo' }, escenario.el, letra, flechaIzq, flechaDer, h('div', { class: 'pcan-lector-paneles' }, video.panel, metro.panel)),
+      h('div', { class: 'pcan-lector-cuerpo' }, escenario.el, letra, flechaIzq, flechaDer),
       h('div', { class: 'pcan-lector-pie' }, pastillas, paginaInfo));
     P.temaEn(capa);
+    var panelVista = crearVista(btnVista, capa, function (v) { escenario.cambiarVista(v); });
+    escenario.cambiarVista(panelVista.vista());
+    append(capa.querySelector('.pcan-lector-cuerpo'), h('div', { class: 'pcan-lector-paneles' }, video.panel, panelVista.panel, metro.panel));
 
     canciones.forEach(function (c, i) {
       append(pastillas, h('button', {
@@ -763,8 +978,8 @@
         if (opciones.alCambiar) { opciones.alCambiar(est.cancion); }
       }
       paginaInfo.textContent = textoPagina(est);
-      flechaIzq.disabled = est.pliego === 0;
-      flechaDer.disabled = est.pliego >= est.pliegos - 1;
+      flechaIzq.disabled = est.alInicio;
+      flechaDer.disabled = est.alFin;
     }
 
     function cambiarVariante(k) {
@@ -808,6 +1023,12 @@
       else if (e.key === 'm' || e.key === 'M') { metro.alternar(); }
       else if (e.key === 'v' || e.key === 'V') { video.alternar(); }
       else if (e.key === 'f' || e.key === 'F') { pantallaCompleta(); }
+      else if ((e.key === 'a' || e.key === 'A') && !e.ctrlKey && !e.metaKey) {
+        P.aviso(sprintf(/* translators: %s: nombre de la vista de la partitura (Página entera, Media página, Ancho) */ __('Vista: %s'), panelVista.siguienteVista()), '', 1500);
+        // En pantalla completa solo se ve lo que está dentro del lector.
+        if (document.fullscreenElement === capa) { capa.appendChild(document.body.lastElementChild); }
+      }
+      else if ((e.key === 'n' || e.key === 'N') && !e.ctrlKey && !e.metaKey) { panelVista.alternarNoche(); }
       else if (e.key === 'Escape' && !document.fullscreenElement) { cerrar(); }
     }
 

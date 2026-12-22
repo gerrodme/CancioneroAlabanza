@@ -2,6 +2,10 @@
 
 Formato: versión · resumen. El detalle está en `git log`. La versión vive en `pieb-cancionero/pieb-cancionero.php`.
 
+## 1.46.0 · 2026-12-22
+
+**«Tocar» se adapta a cómo toca cada uno.** Nuevo botón **«Vista»** con tres formas de ver la partitura. **Página entera** es la de siempre. En **Media página**, al pasar cambia primero una mitad (o una de las dos páginas en apaisado) y el resto se queda quieto para terminar de tocarlo. En **Ancho** la página ocupa el ancho de la pantalla y se avanza por tramos que repiten siempre una parte del anterior; también se desplaza con el dedo o la rueda. En el mismo panel, el **modo noche** pone la partitura clara sobre fondo oscuro. Todo funciona con el pedal, el teclado (A cambia de vista, N el modo noche) y los toques, y cada dispositivo recuerda lo elegido. La página siguiente se deja ya pintada, así que el paso es más rápido. En pantallas medianas los botones de la barra van solo con texto y el título tiene su propia fila.
+
 ## 1.45.1 · 2026-12-22
 
 **Vuelven los iconos de recursos a la lista.** Partitura, letra, audios, editables y vídeos se ven otra vez de un vistazo en cada canción, con su cabecera para ordenar, en lugar de la columna «Estado». El filtro «Por completar» se queda. Si la lista tiene poco ancho, el tempo solo sale en la vista previa.

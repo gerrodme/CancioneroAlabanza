@@ -3412,6 +3412,42 @@ window.PIEB_I18N = {
   ],
   "Sin vídeo": [
    "No video"
+  ],
+  "Página entera": [
+   "Full page"
+  ],
+  "Se ve toda la página, o dos si la pantalla es apaisada.": [
+   "Shows the whole page, or two in landscape."
+  ],
+  "Media página": [
+   "Half page"
+  ],
+  "Al pasar, cambia primero la mitad y el resto se queda para terminar de tocarlo.": [
+   "When you turn, half changes first and the rest stays so you can finish playing it."
+  ],
+  "Ancho": [
+   "Fit width"
+  ],
+  "Más grande: la página ocupa el ancho y se avanza por tramos.": [
+   "Larger: the page fills the width and moves on in steps."
+  ],
+  "Modo noche (N)": [
+   "Night mode (N)"
+  ],
+  "Vista": [
+   "View"
+  ],
+  "Modo noche: sí": [
+   "Night mode: on"
+  ],
+  "Modo noche: no": [
+   "Night mode: off"
+  ],
+  "Vista (A) · Modo noche (N)": [
+   "View (A) · Night mode (N)"
+  ],
+  "Vista: %s": [
+   "View: %s"
   ]
  }
 };

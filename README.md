@@ -52,6 +52,9 @@ la herramienta: **no incluye ninguna canción ni partitura**; cada instalación 
 - **Tocar (modo culto):** la partitura a pantalla completa en la tableta, sin márgenes en blanco y a dos páginas en
   horizontal. Se pasa de página deslizando, tocando los laterales, con el teclado o con un pedal Bluetooth; tocar el
   centro deja solo la música, y la pantalla no se apaga mientras se toca.
+- **Vista** (tecla A): página entera; media página, que cambia primero una mitad y deja la otra para terminar de tocarla; o
+  ancho, con la partitura más grande y avance por tramos. **Modo noche** (tecla N): partitura clara sobre fondo oscuro. Cada
+  dispositivo recuerda lo elegido.
 - **Cantar:** el mismo lector con la letra de cada canción, a tamaño ajustable y con avance por pantallas.
 - **Metrónomo** (tecla M): parte del tempo de cada canción, con compás, «Marcar» para calcular el tempo a toques y sonido
   que se puede quitar.

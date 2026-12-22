@@ -720,6 +720,7 @@
     copiar: 'M8 3h11v13h-2V5H8V3zM5 7h11v14H5V7zm2 2v10h7V9H7z',
     pantalla: 'M3 4h18v13H3V4zm2 2v9h14V6H5zm3 13h8v2H8v-2z',
     expandir: 'M4 4h6v2H6v4H4V4zm10 0h6v6h-2V6h-4V4zM4 14h2v4h4v2H4v-6zm14 0h2v6h-6v-2h4v-4z',
+    vista: 'M12 5c5 0 9 3.5 10.5 7C21 15.500 17 19 12 19S3 15.5 1.500 12C3 8.500 7 5 12 5zm0 2c-3.8 0-7 2.400-8.300 5 1.3 2.600 4.5 5 8.300 5s7-2.400 8.300-5C19 9.400 15.8 7 12 7zm0 2a3 3 0 1 1 0 6 3 3 0 0 1 0-6z',
     anterior: 'M15.4 6.4 14 5l-7 7 7 7 1.4-1.4L9.8 12z',
     siguiente: 'M8.6 6.4 10 5l7 7-7 7-1.4-1.4 5.6-5.6z',
     aviso: 'M12 2 1 21h22L12 2zm-1 7h2v6h-2V9zm0 8h2v2h-2v-2z',

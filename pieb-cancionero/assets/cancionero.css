@@ -823,6 +823,19 @@ html.pcan-lock, html.pcan-lock body, html.pcan-app-open, html.pcan-app-open body
 .pcan-hoja.sale { opacity: 0; }
 @media (prefers-reduced-motion: reduce) { .pcan-hoja { transition: none; } }
 .pcan-pagina { display: block; background: #fff; box-shadow: 0 2px 14px rgba(0, 0, 0, .28); }
+/* Media página: cada página centrada como si se viera entera y recortada por el centro (el margen negativo deja ver la sombra). */
+.pcan-mitad, .pcan-corte { position: absolute; }
+.pcan-mitad { inset: 0; display: flex; align-items: center; justify-content: center; }
+.pcan-mitad.is-arriba .pcan-pagina { clip-path: inset(-20px -20px 50% -20px); }
+.pcan-mitad.is-abajo .pcan-pagina { clip-path: inset(50% -20px -20px -20px); }
+.pcan-corte { top: 50%; left: 50%; height: 3px; margin-top: -1px; transform: translateX(-50%); background: var(--pc-accent); }
+/* Media página a dos: las páginas pegadas al centro, para que la que se queda no se mueva al cambiar la otra. */
+.pcan-ranura { flex: 1 1 0; display: flex; justify-content: flex-end; min-width: 0; }
+.pcan-ranura + .pcan-ranura { justify-content: flex-start; }
+/* Ancho: la página alta empieza arriba y se desplaza por tramos. */
+.pcan-hoja.is-alta { align-items: flex-start; }
+.pcan-hoja.is-ancho .pcan-pagina { flex: 0 0 auto; transition: transform .25s ease; }
+@media (prefers-reduced-motion: reduce) { .pcan-hoja.is-ancho .pcan-pagina { transition: none; } }
 
 /* ================================================================== lector a pantalla completa */
 
@@ -855,6 +868,10 @@ html.pcan-lock, html.pcan-lock body, html.pcan-app-open, html.pcan-app-open body
 /* Fila fija: al ocultar barra y pie (is-limpio) el cuerpo no debe subir a la primera fila, que es de altura automática. */
 .pcan-lector-cuerpo { position: relative; min-height: 0; grid-row: 2; }
 .pcan-lector .pcan-escenario { inset: 6px; }
+/* Modo noche: solo se invierte la partitura (sin sombra, que se volvería un borde claro); el fondo, del tono del papel invertido. */
+.pcan-lector.is-noche .pcan-lector-cuerpo { background: #141414; }
+.pcan-lector.is-noche .pcan-pagina { filter: invert(.92) hue-rotate(180deg); box-shadow: none; }
+.pcan-lector.is-noche .pcan-corte { background: #8a8a8a; }
 .pcan-lector .pcan-escenario-toque { touch-action: none; }
 .pcan-lector-letra {
   position: absolute; inset: 0; overflow-y: auto; padding: clamp(20px, 5vw, 56px); background: var(--pc-surface); color: var(--pc-text);
@@ -926,6 +943,15 @@ html.pcan-lock, html.pcan-lock body, html.pcan-app-open, html.pcan-app-open body
 [data-pcan-theme] .pcan-metro-enlace { justify-self: center; padding: 6px 8px; border: 0; background: transparent; color: var(--pc-stage-ink); font-size: 13px; text-decoration: underline; }
 .pcan-metro-enlace[hidden] { display: none; }
 .pcan-metro-paso:focus-visible, .pcan-metro-sec:focus-visible, .pcan-metro-marcha:focus-visible, .pcan-metro-enlace:focus-visible, .pcan-metro-bpm:focus-visible, .pcan-metro-compas:focus-visible { outline: 2px solid var(--pc-accent); outline-offset: 2px; }
+/* Panel «Vista»: el mismo aspecto que el del metrónomo. */
+[data-pcan-theme] .pcan-lector-vista-op {
+  display: grid; gap: 2px; min-height: 44px; padding: 7px 12px; border: 1px solid rgba(255, 255, 255, .3); border-radius: 12px;
+  background: transparent; text-align: left; font-size: 12px; line-height: 1.35; touch-action: manipulation;
+}
+.pcan-lector-vista-op strong { font-size: 14px; }
+[data-pcan-theme] .pcan-lector-vista-op:hover { background: rgba(255, 255, 255, .12); }
+[data-pcan-theme] .pcan-lector-vista-op[aria-pressed="true"] { border-color: var(--pc-accent); background: var(--pc-accent); color: var(--pc-accent-ink); }
+.pcan-lector-vista-op:focus-visible { outline: 2px solid var(--pc-accent); outline-offset: 2px; }
 /* Pulso del botón de la barra: se nota que suena aunque el panel esté oculto. */
 .pcan-metro-pulso { flex: 0 0 auto; width: 9px; height: 9px; border-radius: 50%; background: currentColor; opacity: .35; transition: opacity .06s, transform .06s; }
 .pcan-metro-pulso[hidden] { display: none; }
@@ -944,7 +970,20 @@ html.pcan-lock, html.pcan-lock body, html.pcan-app-open, html.pcan-app-open body
     position: static; transform: none; width: auto; flex: 0 0 auto; pointer-events: auto;
   }
 }
-@media (max-width: 760px) { .pcan-lector-paneles { display: contents; } }
+/* «Tocar» con cinco controles: en pantallas medianas los botones van sin icono y, por debajo de 1100 px, el título en su propia fila. */
+@media (min-width: 761px) and (max-width: 1440px) { .pcan-lector:not(.is-cantar) .pcan-lector-barra .pcan-chip-btn .pcan-ico { display: none; } }
+@media (min-width: 761px) and (max-width: 1100px) {
+  .pcan-lector:not(.is-cantar) .pcan-lector-barra { flex-wrap: wrap; row-gap: 4px; justify-content: flex-end; }
+  .pcan-lector:not(.is-cantar) .pcan-lector-titulo { flex-basis: calc(100% - 56px); }
+}
+@media (max-width: 760px) {
+  .pcan-lector-paneles { display: contents; }
+  /* En «Tocar» caben tres paneles: se apilan (vídeo arriba, los demás abajo) y, si no caben, se desplazan; nunca se tapan. */
+  .pcan-lector:not(.is-cantar) .pcan-lector-paneles { position: absolute; inset: 0; z-index: 3; display: flex; flex-direction: column; overflow-y: auto; pointer-events: none; }
+  .pcan-lector:not(.is-cantar) .pcan-lector-paneles::before { content: ''; flex: 1 0 0; order: 1; }
+  .pcan-lector:not(.is-cantar) .pcan-lector-paneles > * { position: static; flex: 0 0 auto; order: 2; transform: none; pointer-events: auto; }
+  .pcan-lector:not(.is-cantar) .pcan-lector-paneles > .pcan-video-lector { order: 0; }
+}
 .pcan-chip-btn[hidden] { display: none; }
 .pcan-lector .pcan-video-lector[hidden] { display: none; }
 .pcan-lector .pcan-video-lector {
@@ -2021,6 +2060,10 @@ a.pcan-barra:hover { background: var(--pc-surface-2); }
   .pcan-chip-btn span { display: none; }
   .pcan-lector .pcan-metro { left: 0; right: 0; bottom: 0; width: auto; transform: none; border-radius: 16px 16px 0 0; border-width: 1px 0 0; }
   .pcan-lector .pcan-video-lector { left: 0; right: 0; top: 0; width: auto; border-radius: 0 0 16px 16px; border-width: 0 0 1px; }
+  /* «Tocar»: tono y tempo en su fila y los controles juntos debajo, para que quepan los cinco. */
+  .pcan-lector:not(.is-cantar) .pcan-lector-barra { column-gap: 6px; justify-content: flex-end; }
+  .pcan-lector:not(.is-cantar) .pcan-lector-t2 { flex-basis: 100%; }
+  [data-pcan-theme] .pcan-lector:not(.is-cantar) .pcan-chip-btn { padding: 0 9px; }
   .pcan-panel-wrap.is-modal { padding: 0; }
   .pcan-panel-wrap.is-modal .pcan-panel { width: 100%; max-height: none; height: 100%; border-radius: 0; }
 }

@@ -51,6 +51,9 @@ can be translated into other languages. In English, an installation without a na
 - **Play (play mode):** the score full screen on the tablet, with blank margins trimmed and two pages in landscape. Turn
   pages by swiping, tapping the sides, with the keyboard or a Bluetooth pedal; tapping the centre leaves only the music,
   and the screen stays on while you play.
+- **View** (A key): full page; half page, which changes one half first and leaves the other so you can finish playing it; or
+  fit width, with a larger score that moves on in steps. **Night mode** (N key): a light score on a dark background. Each
+  device remembers your choice.
 - **Sing:** the same reader with each song's lyrics, at an adjustable size and scrolling by screens.
 - **Metronome** (M key): starts at each song's tempo, with time signature, "Tap" to work out the tempo and sound that can
   be muted.
