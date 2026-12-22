@@ -780,13 +780,16 @@
   XMLHttpRequest.prototype.open = function (metodo, url) {
     this._cancion = /^\/api\/canciones(\/\d+)?$/.test(String(url)) ? String(url).match(/(\d+)$/) || [] : null;
     this._fondo = /^\/api\/fondos$/.test(String(url));
-    this._simulada = this._cancion !== null || this._fondo || /^\/api\/escaleta\/imagen$/.test(String(url));
+    this._subida = /^\/api\/subidas$/.test(String(url));
+    this._simulada = this._cancion !== null || this._fondo || this._subida || /^\/api\/escaleta\/imagen$/.test(String(url));
     return this._simulada ? undefined : xhrAbrir.apply(this, arguments);
   };
   XMLHttpRequest.prototype.setRequestHeader = function () { return this._simulada ? undefined : xhrCabecera.apply(this, arguments); };
   XMLHttpRequest.prototype.send = function (cuerpoXhr) {
     if (!this._simulada) { return xhrEnviar.apply(this, arguments); }
     var xhr = this, paso = 0;
+    // POST subidas (trozos de los archivos nuevos de una canción): se dan por recibidos.
+    if (this._subida) { setTimeout(function () { Object.defineProperty(xhr, 'status', { value: 200 }); Object.defineProperty(xhr, 'responseText', { value: JSON.stringify({ recibido: +cuerpoXhr.get('desde') + cuerpoXhr.get('trozo').size }) }); xhr.onload(); }, 50); return; }
     // POST canciones y canciones/ID: aplica letra y letraHtml como el servidor (si llega letraHtml, la letra plana se deriva de él).
     if (this._cancion) {
       var fd = cuerpoXhr, id = this._cancion[1] ? +this._cancion[1] : 0;

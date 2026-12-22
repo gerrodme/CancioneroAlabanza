@@ -622,6 +622,12 @@
         h('strong', { text: __('Letra') }),
         h('button', { type: 'button', class: 'pcan-btn pcan-btn-primary', onclick: function () { minimizar(true); } }, icono('check'), __('Listo')));
       var pista = h('p', { class: 'pcan-editor-pista', text: __('Escribe «Verso 1», «Coro»… y pulsa Intro: la línea se marca como sección.') });
+      // «ampliarAlClic» (opcional): función que dice, en el momento del clic, si tocar la letra la maximiza; con ella hay además
+      // un botón «Ampliar» para cuando no.
+      var ampliarAlClic = opciones && opciones.ampliarAlClic;
+      if (ampliarAlClic && !soloLectura) {
+        insertar.appendChild(h('button', { type: 'button', class: 'pcan-btn pcan-btn-sm pcan-btn-sec pcan-editor-ampliar', onclick: function () { maximizar(); } }, icono('expandir'), __('Ampliar')));
+      }
       var cont = h('div', { class: 'pcan-editor' + (soloLectura ? ' is-readonly' : '') }, cab, barra, insertar, pista, area);
       var capa = null, hueco = null;
 
@@ -668,7 +674,7 @@
         estados();
       }
       function cerrarAlNavegar() { minimizar(false); }
-      area.addEventListener('click', maximizar);
+      area.addEventListener('click', function () { if (!ampliarAlClic || ampliarAlClic()) { maximizar(); } });
       area.addEventListener('keydown', function (e) { if (e.key === 'Escape' && capa) { e.preventDefault(); e.stopPropagation(); minimizar(true); } });
 
       return {
@@ -2761,8 +2767,9 @@
     }
     // La ficha trae la partitura principal de la iglesia la primera; el formulario trabaja con el orden guardado («orden»)
     // para no cambiar, al guardar, el que fijó quien creó la canción.
-    var existentes = c.partituras.slice().sort(function (a, b) { return (a.orden || 0) - (b.orden || 0); }).map(function (p) { return { id: p.id, label: p.label, tonalidad: p.tonalidad || '', archivo: p.archivo, url: p.url, mio: p.mio, autorNombre: p.autorNombre }; });
+    var existentes = c.partituras.slice().sort(function (a, b) { return (a.orden || 0) - (b.orden || 0); }).map(function (p) { return { id: p.id, label: p.label, tonalidad: p.tonalidad || '', archivo: p.archivo, url: p.url, tipo: p.tipo, mio: p.mio, autorNombre: p.autorNombre }; });
     var nuevas = [];
+    var objetos = []; // direcciones temporales de las partituras sin subir; se liberan al cerrar
     var audiosExistentes = c.audios.map(function (a) { return { id: a.id, nombre: a.nombre, descripcion: a.descripcion, archivo: a.archivo, url: a.url, mio: a.mio, autorNombre: a.autorNombre, universal: !!a.universal }; });
     var audiosNuevos = [];
     var variasIglesias = protegida || hayVariasIglesias();
@@ -2792,7 +2799,8 @@
     var listaTonos = h('datalist', { id: 'pcan-tonos' }, TONALIDADES.map(function (t) { return h('option', { value: tonoVer(t) }); }));
     // El campo edita la tonalidad ORIGINAL de la canción (la habitual de cada iglesia se elige en la ficha).
     var fTono = h('input', { type: 'text', class: 'pcan-input', value: tonoVer(c.tonalidadOriginal !== undefined && c.tonalidadOriginal !== null ? c.tonalidadOriginal : c.tonalidad), list: 'pcan-tonos', maxlength: '20' });
-    var fLetra = Letra.editor(c, { soloLectura: !puedeCampo('letra') });
+    // Con la partitura al lado, tocar la letra no la maximiza (la taparía).
+    var fLetra = Letra.editor(c, { soloLectura: !puedeCampo('letra'), ampliarAlClic: function () { return !previa.offsetWidth; } });
     // Cambios sin guardar que no pasan por un input/change (quitar, hacer principal, soltar archivos…): marcan el panel como sucio.
     // Al abrirse el panel se reinicia, así que las pinturas iniciales no cuentan.
     function sucio() { panelSucio = true; }
@@ -2866,11 +2874,6 @@
       return true;
     }
 
-    /** Pone una etiqueta visible pequeña encima de un campo de una fila de archivo. */
-    function conEtiqueta(texto, input, clase) {
-      return h('label', { class: 'pcan-file-campo' + (clase ? ' ' + clase : '') }, h('span', { class: 'pcan-file-campo-etiqueta', text: texto }), input);
-    }
-
     function campoTexto(item, clave, placeholder, etiqueta) {
       return h('input', {
         type: 'text', class: 'pcan-input pcan-input-sm', value: item[clave], placeholder: placeholder, 'aria-label': etiqueta, disabled: esAjeno(item),
@@ -2880,12 +2883,12 @@
 
     /** Campo opcional «Tonalidad» de una partitura; lo vacío significa «la original de la canción». */
     function campoTonoPartitura(item, nombreArchivo) {
-      return conEtiqueta(__('Tonalidad'), h('input', {
+      return h('input', {
         type: 'text', class: 'pcan-input pcan-input-sm pcan-file-tono', list: 'pcan-tonos', maxlength: '20',
         value: tonoVer(item.tonalidad), placeholder: placeholderTono(), disabled: esAjeno(item),
         'aria-label': sprintf(/* translators: %s: nombre del archivo */ __('Tonalidad de %s'), nombreArchivo),
         oninput: function (e) { item.tonalidad = tonoGuardar(e.target.value); }
-      }), 'pcan-file-campo-tono');
+      });
     }
     /** Texto de ejemplo de la tonalidad de una partitura: la de la canción (la que se hereda) si la hay. */
     function placeholderTono() {
@@ -2893,13 +2896,60 @@
       return t ? sprintf(/* translators: %s: tonalidad de la canción, p. ej. Sol */ __('Original (%s)'), tonoVer(t)) : __('Original');
     }
 
-    // «ajeno» (opcional): el elemento lo añadió otra persona; no lleva botón de quitar y dice de quién es.
-    function filaArchivo(icon, nombre, extra, campos, quitar, ajeno, femenino) {
-      return h('div', { class: 'pcan-file' + (ajeno ? ' is-ajeno' : '') },
-        icono(icon),
-        h('div', { class: 'pcan-file-main' }, h('span', { class: 'pcan-file-name' }, nombre, extra), campos, ajeno ? h('span', { class: 'pcan-file-autor', text: textoAutoria(ajeno, femenino) }) : null),
-        ajeno ? null : h('button', { type: 'button', class: 'pcan-icon-btn', 'aria-label': sprintf(/* translators: %s: nombre del archivo */ __('Quitar %s'), nombre), title: sprintf(/* translators: %s: nombre del archivo */ __('Quitar %s'), nombre), onclick: quitar }, icono('cerrar')));
+    function botonQuitar(etiqueta, quitar) {
+      return h('button', { type: 'button', class: 'pcan-btn pcan-btn-sm pcan-quitar', 'aria-label': etiqueta, onclick: quitar }, __('Quitar'));
     }
+    // «ajeno» (opcional): el elemento lo añadió otra persona; no lleva botón de quitar y dice de quién es.
+    function filaArchivo(nombre, extra, campos, ver, quitar, ajeno, femenino) {
+      return h('div', { class: 'pcan-file' + (ajeno ? ' is-ajeno' : '') },
+        h('div', { class: 'pcan-file-linea' }, campos, ver,
+          ajeno ? null : botonQuitar(sprintf(/* translators: %s: nombre del archivo */ __('Quitar %s'), nombre), quitar)),
+        h('div', { class: 'pcan-file-pie' }, h('span', { class: 'pcan-file-name', text: nombre }), extra,
+          ajeno ? h('span', { class: 'pcan-file-autor', text: textoAutoria(ajeno, femenino) }) : null));
+    }
+    /** «Ver» de una partitura: con la vista previa al lado la cambia; en pantallas estrechas abre el archivo en otra pestaña. */
+    function botonesVer(item, nombre) {
+      var etiqueta = sprintf(/* translators: %s: nombre del archivo */ __('Ver %s'), nombre);
+      return [
+        h('button', { type: 'button', class: 'pcan-btn pcan-btn-sm pcan-ver-previa', 'aria-label': etiqueta, 'aria-pressed': 'false', onclick: function () { viendo = item; pintarPrevia(); } }, __('Ver')),
+        h('a', { class: 'pcan-btn pcan-btn-sm pcan-ver-enlace', 'aria-label': etiqueta, href: item.url, target: '_blank', rel: 'noopener' }, __('Ver'))
+      ];
+    }
+
+    // Vista previa de la partitura (solo en anchos; ver el CSS).
+    var viendo = null, visorPrevia = null, urlPrevia = null;
+    var previaTitulo = h('strong'), previaTono = h('span'), previaZona = h('div', { class: 'pcan-previa-zona' });
+    var previa = h('div', { class: 'pcan-form-previa', role: 'region', 'aria-label': __('Partitura') },
+      h('div', { class: 'pcan-previa-cab' }, previaTitulo, previaTono), previaZona);
+    function pintarPrevia() {
+      var lista = existentes.concat(nuevas);
+      if (lista.indexOf(viendo) === -1) { viendo = null; }
+      var p = viendo || lista[0] || null;
+      Array.prototype.forEach.call(listaPartituras.children, function (fila, i) {
+        fila.classList.toggle('is-viendo', lista[i] === p);
+        fila.querySelector('.pcan-ver-previa').setAttribute('aria-pressed', lista[i] === p ? 'true' : 'false');
+      });
+      previaTitulo.textContent = !p ? __('Partitura') : p.label || (p.file ? p.file.name : sprintf(/* translators: %d: número de orden de la partitura */ __('Partitura %d'), lista.indexOf(p) + 1));
+      var tono = p ? p.tonalidad || tonoGuardar(fTono.value) : '';
+      previaTono.innerHTML = '';
+      if (tono) { append(previaTono, pastillaTono(tono, { title: __('Tonalidad') })); }
+      // Sin sitio (estrecho o aún fuera de la página) no se carga nada: avisa el observador de tamaño.
+      var url = p ? p.url : '';
+      if (!previa.offsetWidth || url === urlPrevia) { return; }
+      urlPrevia = url;
+      if (visorPrevia) { visorPrevia.destruir(); visorPrevia = null; }
+      previaZona.innerHTML = '';
+      if (!p) { append(previaZona, h('p', { class: 'pcan-muted', text: __('Aquí se verá la partitura.') })); return; }
+      if (P.Visor) {
+        visorPrevia = P.Visor.visorCompacto({ titulo: fTitulo.value }, p);
+        append(previaZona, visorPrevia.el);
+      } else {
+        append(previaZona, h(p.tipo === 'pdf' ? 'iframe' : 'img', { class: p.tipo === 'pdf' ? 'pcan-pdf' : 'pcan-img', src: p.url, title: __('Partitura'), alt: __('Partitura') }));
+      }
+    }
+    var observadorPrevia = window.ResizeObserver ? new ResizeObserver(pintarPrevia) : null;
+    if (observadorPrevia) { observadorPrevia.observe(previa); }
+    fTono.addEventListener('input', pintarPrevia);
 
     // Partituras.
     var listaPartituras = h('div', { class: 'pcan-files' });
@@ -2910,7 +2960,11 @@
     var zonaPartituras = zonaArchivos('.pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png', __('Elegir partituras'),
       sprintf(/* translators: %s: tamaño máximo por archivo */ __('PDF, JPG o PNG · máx. %s por archivo'), tamano(CFG.maxPartitura)), function (files) {
         Array.prototype.forEach.call(files, function (f) {
-          if (archivoValido(f, /\.(pdf|jpe?g|png)$/i, /* translators: %s: nombre del archivo */ __('«%s» no es PDF, JPG ni PNG'), CFG.maxPartitura)) { nuevas.push({ file: f, label: '', tonalidad: '' }); }
+          if (archivoValido(f, /\.(pdf|jpe?g|png)$/i, /* translators: %s: nombre del archivo */ __('«%s» no es PDF, JPG ni PNG'), CFG.maxPartitura)) {
+            var url = URL.createObjectURL(f);
+            objetos.push(url);
+            nuevas.push({ file: f, label: '', tonalidad: '', url: url, tipo: /\.pdf$/i.test(f.name) ? 'pdf' : 'imagen' });
+          }
         });
         pintarPartituras();
       });
@@ -2927,25 +2981,26 @@
         return puedeSerlo && puedeOrdenar ? h('button', { type: 'button', class: 'pcan-btn pcan-btn-sec pcan-btn-sm', onclick: hacer }, __('Hacer principal')) : null;
       }
       existentes.forEach(function (p, i) {
-        var extra = h('span', { class: 'pcan-file-extra' },
-          h('a', { href: p.url, target: '_blank', rel: 'noopener', class: 'pcan-file-ver', text: __('ver') }),
-          marca(i === 0, true, function () { existentes.unshift(existentes.splice(i, 1)[0]); pintarPartituras(); }));
-        append(listaPartituras, filaArchivo('partitura', p.archivo || __('Partitura'), extra,
-          [conEtiqueta(__('Descripción'), campoTexto(p, 'label', __('p. ej. «Original», «En Sol», «Acordes»'), sprintf(/* translators: %s: nombre del archivo */ __('Descripción de %s'), p.archivo))),
+        append(listaPartituras, filaArchivo(p.archivo || __('Partitura'),
+          marca(i === 0, true, function () { existentes.unshift(existentes.splice(i, 1)[0]); pintarPartituras(); }),
+          [campoTexto(p, 'label', __('p. ej. «Original», «En Sol», «Acordes»'), sprintf(/* translators: %s: nombre del archivo */ __('Descripción de %s'), p.archivo)),
             campoTonoPartitura(p, p.archivo)],
-          function () { existentes.splice(i, 1); pintarPartituras(); }, esAjeno(p) ? p : null, true));
+          botonesVer(p, p.archivo), function () { existentes.splice(i, 1); pintarPartituras(); }, esAjeno(p) ? p : null, true));
       });
       nuevas.forEach(function (n, i) {
         // Una partitura nueva solo puede ser la principal si no hay otras ya guardadas.
-        var extra = h('span', { class: 'pcan-file-extra' },
+        var extra = [
           h('span', { class: 'pcan-file-new', text: sprintf(/* translators: %s: tamaño del archivo */ __('nueva · %s'), tamano(n.file.size)) }),
-          marca(!existentes.length && i === 0, !existentes.length, function () { nuevas.unshift(nuevas.splice(i, 1)[0]); pintarPartituras(); }));
-        append(listaPartituras, filaArchivo('partitura', n.file.name, extra,
-          [conEtiqueta(__('Descripción'), campoTexto(n, 'label', __('p. ej. «Original», «En Sol», «Acordes»'), sprintf(/* translators: %s: nombre del archivo */ __('Descripción de %s'), n.file.name))),
+          marca(!existentes.length && i === 0, !existentes.length, function () { nuevas.unshift(nuevas.splice(i, 1)[0]); pintarPartituras(); })];
+        append(listaPartituras, filaArchivo(n.file.name, extra,
+          [campoTexto(n, 'label', __('p. ej. «Original», «En Sol», «Acordes»'), sprintf(/* translators: %s: nombre del archivo */ __('Descripción de %s'), n.file.name)),
             campoTonoPartitura(n, n.file.name)],
-          function () { nuevas.splice(i, 1); pintarPartituras(); }));
+          botonesVer(n, n.file.name), function () { nuevas.splice(i, 1); pintarPartituras(); }));
       });
+      pintarPrevia();
+      pintarPestanas();
     }
+    listaPartituras.addEventListener('input', pintarPrevia);
     pintarPartituras();
     // El texto de ejemplo de cada partitura es la tonalidad habitual que haya ahora en el campo Tonalidad de la canción.
     fTono.addEventListener('input', function () {
@@ -2974,13 +3029,14 @@
       sucio();
       listaAudios.innerHTML = '';
       audiosExistentes.forEach(function (a, i) {
-        append(listaAudios, filaArchivo('audio', a.archivo || __('Audio'), h('span', { class: 'pcan-file-extra' }, h('a', { href: a.url, target: '_blank', rel: 'noopener', class: 'pcan-file-ver', text: __('escuchar') }), protegida ? marcaUniversal(a) : null),
-          camposAudio(a), function () { audiosExistentes.splice(i, 1); pintarAudios(); }, esAjeno(a) ? a : null));
+        append(listaAudios, filaArchivo(a.archivo || __('Audio'), [h('a', { href: a.url, target: '_blank', rel: 'noopener', class: 'pcan-file-ver', text: __('escuchar') }), protegida ? marcaUniversal(a) : null],
+          camposAudio(a), null, function () { audiosExistentes.splice(i, 1); pintarAudios(); }, esAjeno(a) ? a : null));
       });
       audiosNuevos.forEach(function (a, i) {
-        append(listaAudios, filaArchivo('audio', a.file.name, h('span', { class: 'pcan-file-new', text: sprintf(/* translators: %s: tamaño del archivo */ __('nuevo · %s'), tamano(a.file.size)) }),
-          camposAudio(a), function () { audiosNuevos.splice(i, 1); pintarAudios(); }));
+        append(listaAudios, filaArchivo(a.file.name, h('span', { class: 'pcan-file-new', text: sprintf(/* translators: %s: tamaño del archivo */ __('nuevo · %s'), tamano(a.file.size)) }),
+          camposAudio(a), null, function () { audiosNuevos.splice(i, 1); pintarAudios(); }));
       });
+      pintarPestanas();
     }
     pintarAudios();
 
@@ -3001,15 +3057,16 @@
       sucio();
       listaEditables.innerHTML = '';
       editablesExistentes.forEach(function (e, i) {
-        append(listaEditables, filaArchivo('editable', e.archivo || __('Archivo'), h('a', { href: e.url, download: e.archivo || true, class: 'pcan-file-ver', text: __('descargar') }),
+        append(listaEditables, filaArchivo(e.archivo || __('Archivo'), h('a', { href: e.url, download: e.archivo || true, class: 'pcan-file-ver', text: __('descargar') }),
           campoTexto(e, 'descripcion', __('Descripción (p. ej. «Arreglo coro», «En Sol»)'), sprintf(/* translators: %s: nombre del archivo */ __('Descripción de %s'), e.archivo)),
-          function () { editablesExistentes.splice(i, 1); pintarEditables(); }, esAjeno(e) ? e : null));
+          null, function () { editablesExistentes.splice(i, 1); pintarEditables(); }, esAjeno(e) ? e : null));
       });
       editablesNuevos.forEach(function (e, i) {
-        append(listaEditables, filaArchivo('editable', e.file.name, h('span', { class: 'pcan-file-new', text: sprintf(/* translators: %s: tamaño del archivo */ __('nuevo · %s'), tamano(e.file.size)) }),
+        append(listaEditables, filaArchivo(e.file.name, h('span', { class: 'pcan-file-new', text: sprintf(/* translators: %s: tamaño del archivo */ __('nuevo · %s'), tamano(e.file.size)) }),
           campoTexto(e, 'descripcion', __('Descripción (p. ej. «Arreglo coro», «En Sol»)'), sprintf(/* translators: %s: nombre del archivo */ __('Descripción de %s'), e.file.name)),
-          function () { editablesNuevos.splice(i, 1); pintarEditables(); }));
+          null, function () { editablesNuevos.splice(i, 1); pintarEditables(); }));
       });
+      pintarPestanas();
     }
     pintarEditables();
 
@@ -3024,81 +3081,125 @@
           type: 'url', class: 'pcan-input', value: v.url, placeholder: 'https://www.youtube.com/watch?v=…', 'aria-label': __('Enlace de YouTube'), disabled: ajeno,
           oninput: function (e) { v.url = e.target.value; url.classList.toggle('is-invalid', !!v.url && !youtubeId(v.url)); }
         });
+        url.classList.toggle('is-invalid', !!v.url && !youtubeId(v.url));
         append(listaVideos, h('div', { class: 'pcan-yt-row' },
           url,
           h('input', { type: 'text', class: 'pcan-input', value: v.label, placeholder: __('Descripción (coro, piano…)'), 'aria-label': __('Descripción del vídeo'), disabled: ajeno, oninput: function (e) { v.label = e.target.value; } }),
           // Un enlace ajeno no se quita: un hueco mantiene la columna del botón.
-          ajeno ? h('span', { class: 'pcan-yt-hueco', 'aria-hidden': 'true' }) : h('button', { type: 'button', class: 'pcan-icon-btn', 'aria-label': __('Quitar enlace'), title: __('Quitar enlace'), onclick: function () { videos.splice(i, 1); pintarVideos(); } }, icono('cerrar'))));
+          ajeno ? h('span', { class: 'pcan-yt-hueco', 'aria-hidden': 'true' }) : botonQuitar(__('Quitar enlace'), function () { videos.splice(i, 1); pintarVideos(); })));
         // La nota es un <p> (no un div) para que «la última fila» de más abajo siga siendo la última fila de verdad.
         if (ajeno) { append(listaVideos, h('p', { class: 'pcan-file-autor pcan-yt-autor', text: textoAutoria(v) })); }
       });
       append(listaVideos, h('button', { type: 'button', class: 'pcan-btn pcan-btn-sm', onclick: function () { videos.push({ url: '', label: '' }); pintarVideos(); listaVideos.querySelector('.pcan-yt-row:last-of-type input').focus(); } }, icono('mas'), __('Añadir enlace')));
+      pintarPestanas();
     }
     pintarVideos();
-
-    /** Sección opcional: plegada mientras está vacía y abierta si ya tiene elementos (<details> nativo, accesible con teclado). */
-    function plegable(clase, titulo, abierta) {
-      return h('details', { class: 'pcan-fieldset pcan-plegable ' + clase, open: !!abierta },
-        h('summary', { text: titulo }),
-        h.apply(null, ['div', { class: 'pcan-plegable-cuerpo' }].concat(Array.prototype.slice.call(arguments, 3))));
-    }
 
     var errorBox = h('div', { class: 'pcan-form-error', role: 'alert', hidden: true });
     var progreso = h('div', { class: 'pcan-progress', hidden: true }, h('span'));
     var guardar = h('button', { type: 'submit', class: 'pcan-btn pcan-btn-primary' }, editando ? __('Guardar cambios') : __('Guardar canción'));
 
-    // Dos columnas en pantallas anchas (datos y letra | archivos y enlaces); en móvil, una sola en el orden de siempre.
+    // Pestañas. Todos los paneles siguen en la página (ocultos): datosCancion() y el envío no dependen de cuál se ve.
+    var idForm = 'pcan-fc' + Date.now().toString(36);
+    var pestanas = [
+      { clave: 'partituras', texto: __('Partituras'), hijos: [
+        h('p', { class: 'pcan-help', text: __('Necesitas al menos una partitura o la letra. Puedes subir varias: la original, en otra tonalidad, con acordes…') }),
+        listaPartituras,
+        !puedeOrdenar ? h('p', { class: 'pcan-help', text: __('La partitura principal la elige quien creó la canción.') }) : null,
+        ayudaTonos,
+        zonaPartituras,
+        !editando ? h('p', { class: 'pcan-help' }, conNodo(/* translators: %s: enlace «Súbelas de golpe» */ __('¿Son varias canciones distintas? %s.'), h('a', { href: '#/subir', text: __('Súbelas de golpe') }))) : null] },
+      { clave: 'letra', texto: __('Letra'), hijos: [
+        fLetra.el,
+        !puedeCampo('letra') ? h('p', { class: 'pcan-help', text: __('La letra solo la pueden corregir quien creó la canción o la administración central.') }) : null,
+        h('p', { class: 'pcan-help', text: __('Opcional. Separa las estrofas con una línea en blanco. Marca con Sección los títulos como Coro o Verso, y con Estribillo las líneas que se repiten. La letra también se usa en la búsqueda.') })] },
+      { clave: 'audios', texto: __('Audios'), hijos: [
+        h('p', { class: 'pcan-help', text: __('Ensayos, voces por separado, pistas… Ponle a cada uno un nombre y, si quieres, una descripción.') }),
+        listaAudios, zonaAudios] },
+      { clave: 'editables', texto: __('Editables'), hijos: [
+        h('p', { class: 'pcan-help', text: __('El archivo original para quien quiera modificar o transportar la partitura (MuseScore, Sibelius, Finale…). Se descargan; la partitura que se ve sigue siendo el PDF o la imagen.') }),
+        listaEditables, zonaEditables] },
+      { clave: 'videos', texto: __('Vídeos'), hijos: [listaVideos] },
+      { clave: 'notas', texto: __('Notas'), hijos: [
+        fNotas,
+        variasIglesias ? h('p', { class: 'pcan-help', text: __('Solo las ve tu iglesia.') }) : null] }
+    ];
+    fNotas.setAttribute('aria-label', __('Notas para el equipo'));
+    pestanas.forEach(function (p, i) {
+      p.cuenta = h('span', { class: 'pcan-tab-cuenta' });
+      p.falta = h('span', { class: 'pcan-tab-falta', text: __('falta'), hidden: true });
+      p.boton = h('button', {
+        type: 'button', role: 'tab', class: 'pcan-seg', id: idForm + '-tab-' + p.clave, 'aria-controls': idForm + '-' + p.clave,
+        onclick: function () { elegirPestana(p.clave); },
+        onkeydown: function (e) {
+          if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') { return; }
+          e.preventDefault();
+          var otra = pestanas[(i + (e.key === 'ArrowRight' ? 1 : pestanas.length - 1)) % pestanas.length];
+          elegirPestana(otra.clave);
+          otra.boton.focus();
+        }
+      }, p.texto, p.cuenta, p.falta);
+      p.panel = h('div', { class: 'pcan-form-panel is-' + p.clave, role: 'tabpanel', id: idForm + '-' + p.clave, 'aria-labelledby': idForm + '-tab-' + p.clave }, p.hijos);
+    });
+    function elegirPestana(clave) {
+      pestanas.forEach(function (p) {
+        var activa = p.clave === clave;
+        p.boton.classList.toggle('is-active', activa);
+        p.boton.setAttribute('aria-selected', activa ? 'true' : 'false');
+        p.boton.tabIndex = activa ? 0 : -1;
+        p.panel.hidden = !activa;
+        if (activa && p.boton.scrollIntoView && p.boton.isConnected) { p.boton.scrollIntoView({ block: 'nearest', inline: 'nearest' }); }
+      });
+    }
+    function pintarPestanas() {
+      if (!pestanas) { return; } // las primeras pinturas de las listas ocurren antes de crearlas
+      var n = { partituras: existentes.length + nuevas.length, audios: audiosExistentes.length + audiosNuevos.length, editables: editablesExistentes.length + editablesNuevos.length, videos: videos.length };
+      var sinNada = !n.partituras && !fLetra.valor().letra.trim();
+      pestanas.forEach(function (p) {
+        p.cuenta.textContent = n[p.clave] ? ' ' + n[p.clave] : '';
+        p.falta.hidden = !(sinNada && (p.clave === 'partituras' || p.clave === 'letra'));
+      });
+    }
+    // En el propio editor y no en el formulario: maximizado, sale de él.
+    fLetra.el.addEventListener('input', pintarPestanas);
+    elegirPestana('partituras');
+    pintarPestanas();
+
+    var guardarSiguiente = editando && siguienteIncompleta(c.id)
+      ? h('button', { type: 'button', class: 'pcan-btn', onclick: function () { enviar(true); } }, __('Guardar y siguiente')) : null;
+
     // Nota general: solo si hay algo que no se puede tocar.
     var algoBloqueado = protegida && (bloqueados.length || !puedeCampo('letra') || !puedeOrdenar
       || existentes.concat(audiosExistentes, editablesExistentes, videos).some(esAjeno));
     var form = h('form', { class: 'pcan-form pcan-form-cancion', novalidate: true },
       algoBloqueado ? h('p', { class: 'pcan-nota-compartida', text: __('Esta canción la comparten varias iglesias: puedes añadir partituras, audios y datos, pero no cambiar lo que añadió otra persona.') }) : null,
-      h('div', { class: 'pcan-form-col pcan-form-col-main' },
-        notaDatos,
-        h('div', { class: 'pcan-grid-2 pcan-form-datos' },
-          h('div', { class: 'pcan-span-2' }, campo(__('Título'), fTitulo, ayudaBloqueo(fTitulo), true), duplicados),
-          h('div', { class: 'pcan-datos-autor' }, campo(__('Autor / compositor'), fAutor, ayudaBloqueo(fAutor))),
-          campo(__('Número de himnario'), fNumero, ayudaBloqueo(fNumero)),
-          campo(protegida ? __('Tonalidad original') : __('Tonalidad'), h('span', null, fTono, listaTonos), ayudaBloqueo(fTono)),
-          campo(__('Tempo (BPM)'), fTempo, ayudaBloqueo(fTempo))),
-        h('fieldset', { class: 'pcan-fieldset pcan-form-letra' },
-          h('legend', { text: __('Letra') }),
-          fLetra.el,
-          !puedeCampo('letra') ? h('p', { class: 'pcan-help', text: __('La letra solo la pueden corregir quien creó la canción o la administración central.') }) : null,
-          h('p', { class: 'pcan-help', text: __('Opcional. Separa las estrofas con una línea en blanco. Marca con Sección los títulos como Coro o Verso, y con Estribillo las líneas que se repiten. La letra también se usa en la búsqueda.') })),
-        h('fieldset', { class: 'pcan-fieldset pcan-form-notas' },
-          h('legend', { text: __('Notas para el equipo') }),
-          fNotas,
-          variasIglesias ? h('p', { class: 'pcan-help', text: __('Solo las ve tu iglesia.') }) : null)),
-      h('div', { class: 'pcan-form-col pcan-form-col-side' },
-        h('fieldset', { class: 'pcan-fieldset pcan-form-partituras' },
-          h('legend', { text: __('Partitura') }),
-          h('p', { class: 'pcan-help', text: __('Necesitas al menos una partitura o la letra. Puedes subir varias: la original, en otra tonalidad, con acordes…') }),
-          listaPartituras,
-          !puedeOrdenar ? h('p', { class: 'pcan-help', text: __('La partitura principal la elige quien creó la canción.') }) : null,
-          ayudaTonos,
-          zonaPartituras,
-          !editando ? h('p', { class: 'pcan-help' }, conNodo(/* translators: %s: enlace «Súbelas de golpe» */ __('¿Son varias canciones distintas? %s.'), h('a', { href: '#/subir', text: __('Súbelas de golpe') }))) : null),
-        plegable('pcan-form-audios', __('Audios (opcional)'), audiosExistentes.length || audiosNuevos.length,
-          h('p', { class: 'pcan-help', text: __('Ensayos, voces por separado, pistas… Ponle a cada uno un nombre y, si quieres, una descripción.') }),
-          listaAudios, zonaAudios),
-        plegable('pcan-form-editables', __('Partituras editables (opcional)'), editablesExistentes.length || editablesNuevos.length,
-          h('p', { class: 'pcan-help', text: __('El archivo original para quien quiera modificar o transportar la partitura (MuseScore, Sibelius, Finale…). Se descargan; la partitura que se ve sigue siendo el PDF o la imagen.') }),
-          listaEditables, zonaEditables),
-        h('fieldset', { class: 'pcan-fieldset pcan-form-etiquetas' },
-          h('legend', { text: __('Etiquetas') }),
-          tagBox, listaEtiquetas,
-          h('p', { class: 'pcan-help', text: __('Pulsa Intro o coma para añadir cada etiqueta.') }),
-          hayVariasIglesias() ? h('p', { class: 'pcan-help', text: __('Las etiquetas son de tu iglesia. Las universales las pone la administración central.') }) : null),
-        plegable('pcan-form-videos', __('Vídeos de YouTube (opcional)'), videos.length, listaVideos)),
+      notaDatos,
+      h('div', { class: 'pcan-form-datos' },
+        h('div', { class: 'pcan-d-titulo' }, campo(__('Título'), fTitulo, ayudaBloqueo(fTitulo), true), duplicados),
+        h('div', { class: 'pcan-d-autor' }, campo(__('Autor'), fAutor, ayudaBloqueo(fAutor))),
+        h('div', { class: 'pcan-d-corto' }, campo(__('Número'), fNumero, ayudaBloqueo(fNumero))),
+        h('div', { class: 'pcan-d-corto' }, campo(protegida ? __('Tonalidad original') : __('Tonalidad'), h('span', null, fTono, listaTonos), ayudaBloqueo(fTono))),
+        h('div', { class: 'pcan-d-corto' }, campo(__('Tempo'), fTempo, ayudaBloqueo(fTempo))),
+        // Un <div> y no un <label>: un clic en el rótulo pulsaría la «×» de la primera etiqueta.
+        h('div', { class: 'pcan-field pcan-d-etiquetas' }, h('span', { class: 'pcan-label', text: __('Etiquetas') }), tagBox, listaEtiquetas)),
+      h('div', { class: 'pcan-form-trabajo' },
+        h('div', { class: 'pcan-form-pestanas' },
+          h('div', { class: 'pcan-segment pcan-form-tabs', role: 'tablist', 'aria-label': __('Partes de la canción') }, pestanas.map(function (p) { return p.boton; })),
+          h('div', { class: 'pcan-form-paneles' }, pestanas.map(function (p) { return p.panel; }))),
+        previa),
       h('div', { class: 'pcan-form-actions' },
         errorBox,
         progreso,
         h('button', { type: 'button', class: 'pcan-btn', onclick: function () { if (editando) { location.hash = '#/cancion/' + c.id; } else { cerrarPanel(); } } }, __('Cancelar')),
+        guardarSiguiente,
         guardar));
+    tagInput.title = __('Pulsa Intro o coma para añadir cada etiqueta.') + (hayVariasIglesias() ? ' ' + __('Las etiquetas son de tu iglesia. Las universales las pone la administración central.') : '');
 
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
+    // Intro en un campo y «Guardar cambios» guardan y van a la ficha; «Guardar y siguiente», a la siguiente canción incompleta.
+    form.addEventListener('submit', function (e) { e.preventDefault(); enviar(false); });
+    function ocupado(si) { guardar.disabled = si; if (guardarSiguiente) { guardarSiguiente.disabled = si; } }
+    function enviar(irASiguiente) {
+      if (guardar.disabled) { return; }
       if (tagInput.value) { addTag(tagInput.value); }
       var errores = [], primero = null;
       function fallo(msg, input) {
@@ -3110,7 +3211,7 @@
       var tempo = fTempo.value.trim();
       if (tempo && !(/^\d+$/.test(tempo) && +tempo >= 20 && +tempo <= 400)) { fallo(__('El tempo va de 20 a 400 BPM.'), fTempo); }
       // Sin partitura solo se puede guardar una canción que tenga letra.
-      if (!existentes.length && !nuevas.length && !fLetra.valor().letra.trim()) { errores.push(__('Añade al menos una partitura o una letra.')); }
+      if (!existentes.length && !nuevas.length && !fLetra.valor().letra.trim()) { errores.push(__('Añade al menos una partitura o una letra.')); elegirPestana('partituras'); }
       if (videos.some(function (v) { return v.url && !youtubeId(v.url); })) {
         errores.push(__('Hay enlaces que no son de YouTube.'));
         primero = primero || listaVideos.querySelector('.pcan-input.is-invalid');
@@ -3118,6 +3219,8 @@
       if (errores.length) {
         errorBox.textContent = errores.join(' ');
         errorBox.hidden = false;
+        // El campo con error puede estar en una pestaña que no se ve.
+        pestanas.forEach(function (p) { if (primero && p.panel.contains(primero)) { elegirPestana(p.clave); } });
         if (primero) { primero.focus(); } else { errorBox.scrollIntoView({ block: 'nearest' }); }
         return;
       }
@@ -3129,7 +3232,7 @@
         .concat(editablesNuevos.map(function (e) { return { item: e, tipo: 'editable' }; }));
       var bytes = pendientes.reduce(function (s, p) { return s + p.item.file.size; }, 0) || 1;
       var hechos = 0;
-      guardar.disabled = true;
+      ocupado(true);
       progreso.hidden = !pendientes.length;
       progreso.firstChild.style.width = '0%';
       pendientes.reduce(function (cadena, p) {
@@ -3144,19 +3247,26 @@
         return apiSubir(editando ? 'canciones/' + c.id : 'canciones', datosCancion());
       }).then(function (guardada) {
         panelSucio = false;
-        aviso(editando ? __('Cambios guardados') : __('Canción añadida'));
+        if (!irASiguiente) { aviso(editando ? __('Cambios guardados') : __('Canción añadida')); }
         return cargar().then(function () {
           pintarChips(); pintarLista();
+          var sig = irASiguiente && siguienteIncompleta(guardada.id);
+          if (sig) {
+            aviso(sprintf(/* translators: 1: título de la siguiente canción, 2: datos que le faltan, p. ej. «Tempo, Autor» */ __('Cambios guardados. Siguiente: «%1$s» (falta: %2$s)'), sig.titulo, datosQueFaltan(sig).join(', ')), null, 6000);
+            location.hash = '#/editar/' + sig.id;
+            return;
+          }
+          if (irASiguiente) { aviso(__('Cambios guardados. No quedan más canciones incompletas.')); }
           location.hash = '#/cancion/' + guardada.id;
         });
       }).catch(function (err) {
         errorBox.textContent = err.message;
         errorBox.hidden = false;
-        guardar.disabled = false;
+        ocupado(false);
         guardar.textContent = editando ? __('Guardar cambios') : __('Guardar canción');
         progreso.hidden = true;
       });
-    });
+    }
 
     function datosCancion() {
       var fd = new FormData();
@@ -3184,7 +3294,22 @@
       cabeceraPanel(h('h2', { text: editando ? __('Editar canción') : __('Nueva canción') })),
       h('div', { class: 'pcan-panel-body' }, form)
     ], editando ? __('Editar canción') : __('Nueva canción'), { vista: 'canciones', id: editando ? c.id : 0 });
+    alCerrarPanel.push(function () {
+      if (observadorPrevia) { observadorPrevia.disconnect(); }
+      if (visorPrevia) { visorPrevia.destruir(); visorPrevia = null; }
+      objetos.forEach(function (u) { URL.revokeObjectURL(u); });
+    });
     if (!editando) { fTitulo.focus(); }
+  }
+
+  function datosQueFaltan(c) {
+    return [!c.tonalidad && __('Tonalidad'), !c.tempo && __('Tempo'), !c.autor && __('Autor'), !c.letra && __('Letra')].filter(Boolean);
+  }
+  /** La siguiente canción a la que le falta algún dato, en orden alfabético a partir de la actual y dando la vuelta. */
+  function siguienteIncompleta(id) {
+    var lista = state.canciones.slice().sort(function (a, b) { return a.titulo.localeCompare(b.titulo, LOCALE, { sensitivity: 'base' }); });
+    var i = lista.map(function (x) { return x.id; }).indexOf(+id);
+    return lista.slice(i + 1).concat(lista.slice(0, Math.max(0, i))).filter(function (x) { return datosQueFaltan(x).length; })[0] || null;
   }
 
   function youtubeId(url) {

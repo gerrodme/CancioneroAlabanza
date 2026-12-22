@@ -2,6 +2,10 @@
 
 Formato: versión · resumen. El detalle está en `git log`. La versión vive en `pieb-cancionero/pieb-cancionero.php`.
 
+## 1.44.0 · 2026-12-22
+
+**Editar una canción cabe en una pantalla.** El título, el autor, el número, la tonalidad, el tempo y las etiquetas van en una franja arriba; las partituras, la letra, los audios, los editables, los vídeos y las notas, en pestañas que dicen cuántos hay; y la partitura se queda al lado mientras se rellenan los datos o se copia la letra (también una recién elegida, antes de subirla). Solo se desplaza por dentro lo que es largo, y los botones de guardar están siempre a la vista. En el móvil la página sigue desplazándose, pero mucho menos. Con la partitura al lado, tocar la letra ya no la maximiza: hay un botón «Ampliar», y las secciones rápidas (+ Verso, + Coro…) se ven siempre. «Quitar» es ahora un botón con texto. Nuevo botón **«Guardar y siguiente»**: guarda y abre la siguiente canción a la que le falta tonalidad, tempo, autor o letra, diciendo qué le falta.
+
 ## 1.43.1 · 2026-12-22
 
 **Tres arreglos.** En Inicio, los botones «Tocar», «Cantar» y «Editar setlist» ya no tapan el nombre del próximo culto en portátiles (ventanas de unos 1366 a 1400 px): solo van a la derecha del título cuando caben. En tabletas y portátiles pequeños la lista de canciones ya no se corta por la derecha: se quitan las columnas que no caben («Añadida» y, en tableta, «Tocada»), y se puede seguir ordenando por ellas en el desplegable. Al cerrar o recargar la pestaña del navegador con cambios sin guardar, el navegador pregunta antes.

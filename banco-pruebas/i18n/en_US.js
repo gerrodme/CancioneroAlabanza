@@ -534,9 +534,6 @@ window.PIEB_I18N = {
   "Hacer principal": [
    "Make main"
   ],
-  "ver": [
-   "view"
-  ],
   "Descripción de %s": [
    "Description of %s"
   ],
@@ -608,15 +605,6 @@ window.PIEB_I18N = {
   ],
   "Guardar canción": [
    "Save song"
-  ],
-  "Número de himnario": [
-   "Hymnal number"
-  ],
-  "Tempo (BPM)": [
-   "Tempo (BPM)"
-  ],
-  "Autor / compositor": [
-   "Author / composer"
   ],
   "¿Son varias canciones distintas? %s.": [
    "Are these several different songs? %s."
@@ -3377,29 +3365,50 @@ window.PIEB_I18N = {
   "Original": [
    "Original"
   ],
-  "Descripción": [
-   "Description"
-  ],
   "p. ej. «Original», «En Sol», «Acordes»": [
    "e.g. “Original”, “In G”, “Chords”"
   ],
   "Necesitas al menos una partitura o la letra. Puedes subir varias: la original, en otra tonalidad, con acordes…": [
    "You need at least one score or the lyrics. You can upload several: the original, in another key, with chords…"
   ],
-  "Audios (opcional)": [
-   "Audio (optional)"
-  ],
-  "Partituras editables (opcional)": [
-   "Editable scores (optional)"
-  ],
   "El archivo original para quien quiera modificar o transportar la partitura (MuseScore, Sibelius, Finale…). Se descargan; la partitura que se ve sigue siendo el PDF o la imagen.": [
    "The original file for anyone who wants to edit or transpose the score (MuseScore, Sibelius, Finale…). They are downloaded; the score shown is still the PDF or image."
   ],
-  "Vídeos de YouTube (opcional)": [
-   "YouTube videos (optional)"
-  ],
   "El tempo va de 20 a 400 BPM.": [
    "Tempo must be between 20 and 400 BPM."
+  ],
+  "Ampliar": [
+   "Expand"
+  ],
+  "Ver %s": [
+   "View %s"
+  ],
+  "Aquí se verá la partitura.": [
+   "The sheet music will appear here."
+  ],
+  "Vídeos": [
+   "Videos"
+  ],
+  "falta": [
+   "missing"
+  ],
+  "Guardar y siguiente": [
+   "Save and next"
+  ],
+  "Autor": [
+   "Author"
+  ],
+  "Número": [
+   "Number"
+  ],
+  "Partes de la canción": [
+   "Song sections"
+  ],
+  "Cambios guardados. Siguiente: «%1$s» (falta: %2$s)": [
+   "Changes saved. Next: “%1$s” (missing: %2$s)"
+  ],
+  "Cambios guardados. No quedan más canciones incompletas.": [
+   "Changes saved. There are no more incomplete songs."
   ]
  }
 };

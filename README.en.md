@@ -27,6 +27,8 @@ can be translated into other languages. In English, an installation without a na
 - **Song page:** one or more scores (PDF or image), lyrics, notes for the team, audio, editable scores (MuseScore,
   MusicXML…), colored tags, key, tempo (BPM), hymnal number and YouTube videos. The page tells you what is missing
   ("Complete the song page").
+- **One-screen editor:** details at the top, files and lyrics in tabs, and the score next to them while you copy.
+  “Save and next” takes you to the next song with missing details.
 - **Key per score:** each score can have its own key. On the song page and when playing you pick the key and see only its
   scores; the list shows every key of each song.
 - **Main score:** if a song has several scores, the first one is the main one (the one used by default); change it with
