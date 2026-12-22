@@ -1083,8 +1083,7 @@
     titulo: { texto: __('A–Z'), asc: true }, numero: { texto: __('Nº himnario'), asc: true }, tono: { texto: _x('Tono', 'tonalidad de la canción'), asc: true },
     tempo: { texto: __('Tempo'), asc: true }, etiquetas: { texto: __('Etiquetas'), asc: true }, recientes: { texto: __('Recientes'), asc: false },
     uso: { texto: __('Más tocadas'), asc: false }, partituras: { texto: __('Partituras'), asc: false }, letra: { texto: __('Con letra'), asc: false },
-    audios: { texto: __('Audios'), asc: false }, editables: { texto: __('Editables'), asc: false }, youtube: { texto: 'YouTube', asc: false },
-    estado: { texto: __('Estado'), asc: false }
+    audios: { texto: __('Audios'), asc: false }, editables: { texto: __('Editables'), asc: false }, youtube: { texto: 'YouTube', asc: false }
   };
 
   /** Valor por el que se ordena cada columna; null si la canción no tiene ese dato (va siempre al final). */
@@ -1098,7 +1097,6 @@
       case 'recientes': return c.creada;
       case 'uso': n = state.uso[c.id]; return n ? n.n * 1e9 + Number(String(n.ultima).replace(/\D/g, '').slice(0, 8)) : 0;
       case 'letra': return c.letra ? 1 : 0;
-      case 'estado': return datosQueFaltan(c).length;
       case 'partituras': case 'audios': case 'editables': case 'youtube': return c[orden] || 0;
       default: return c.titulo;
     }
@@ -1839,24 +1837,35 @@
       var asc = ORDENES[orden].asc !== state.ordenInverso;
       return h('span', { class: 'pcan-th-flecha', 'aria-hidden': 'true', text: asc ? '▴' : '▾' });
     }
-    function col(clase, contenido, orden) {
-      var titulo = contenido.toLowerCase();
+    function boton(clase, orden, titulo, contenido) {
       var activo = state.orden === orden;
       return h('button', {
         type: 'button', class: clase + ' pcan-th' + (activo ? ' is-active' : ''), 'aria-pressed': activo ? 'true' : 'false',
         title: activo ? sprintf(/* translators: %s: nombre de la columna */ __('Ordenar por %s (pulsa otra vez para invertir)'), titulo) : sprintf(/* translators: %s: nombre de la columna */ __('Ordenar por %s'), titulo),
+        // Las columnas de solo icono necesitan nombre accesible (title no basta con lectores de pantalla).
+        'aria-label': typeof contenido === 'string' ? null : sprintf(/* translators: %s: nombre de la columna */ __('Ordenar por %s'), titulo),
         onclick: function () { ordenarPor(orden); }
       }, contenido, flecha(orden));
     }
+    var col = function (clase, texto, orden) { return boton(clase, orden, texto.toLowerCase(), texto); };
+    var rec = function (orden, nombre, ico) { return boton('pcan-th-rec', orden, nombre, icono(ico)); };
     append(ui.thead, [
       col('pcan-c-num', __('Nº'), 'numero'),
       col('pcan-c-titulo', __('Título'), 'titulo'),
       col('pcan-c-tono', _x('Tono', 'tonalidad de la canción'), 'tono'),
       col('pcan-c-tempo', __('Tempo'), 'tempo'),
-      col('pcan-c-estado', __('Estado'), 'estado'),
+      h('span', { class: 'pcan-c-rec' },
+        rec('partituras', __('partituras'), 'partitura'), rec('letra', __('letra'), 'letra'), rec('audios', __('audios'), 'audio'),
+        rec('editables', __('partituras editables'), 'editable'), rec('youtube', __('vídeos de YouTube'), 'youtube')),
       col('pcan-c-uso', __('Tocada'), 'uso'),
       col('pcan-c-fecha', __('Añadida'), 'recientes')
     ]);
+  }
+
+  /** Punto de un recurso (partitura, letra, audio…); `titulo` ya lleva el recuento o «Sin …». */
+  function puntoRecurso(n, nombre, titulo, extra) {
+    return h('span', { class: 'pcan-dot' + (n ? ' is-on' : '') + (extra || ''), title: titulo, role: 'img', 'aria-label': titulo },
+      icono(nombre), n > 1 ? h('small', { text: String(n) }) : null);
   }
 
   // ---------------------------------------------------------------- selección múltiple: etiquetar y borrar (administradores)
@@ -2053,7 +2062,6 @@
       var c = r.c;
       var snippet = r.enLetra ? fragmentoLetra(c.letra, state.query) : '';
       var uso = state.uso[c.id];
-      var faltan = datosQueFaltan(c);
 
       // En modo selección la fila no abre la canción: marca o desmarca su casilla.
       var marcar = function (e) {
@@ -2097,10 +2105,13 @@
         h('span', { class: 'pcan-row-meta' },
           h('span', { class: 'pcan-c-tono' + (tonosDeCancion(c).length > 1 ? ' is-varios' : ''), title: tonosDeCancion(c).length > 1 ? __('Partituras en varias tonalidades') : null }, tonosDeCancion(c).map(function (t) { return pastillaTono(t); })),
           h('span', { class: 'pcan-c-tempo', title: c.tempo ? sprintf(/* translators: %s: tempo en pulsaciones por minuto */ __('%s pulsaciones por minuto'), c.tempo) : null, text: c.tempo ? '♩ ' + c.tempo : '' }),
-          etiquetas(c),
-          h('span', { class: 'pcan-c-estado ' + (faltan.length ? 'is-falta' : 'is-ok'), text: faltan.length
-            ? sprintf(/* translators: %s: datos que le faltan a la canción, en minúsculas y separados por comas (p. ej. «tempo, letra») */ __('Falta %s'), faltan.join(', ').toLocaleLowerCase(LOCALE))
-            : __('Completa') })),
+          etiquetas(c)),
+        h('span', { class: 'pcan-c-rec' },
+          puntoRecurso(c.partituras, 'partitura', c.partituras ? sprintf(_n('%d partitura', '%d partituras', c.partituras), c.partituras) : __('Sin partitura')),
+          puntoRecurso(c.letra ? 1 : 0, 'letra', c.letra ? __('1 letra') : __('Sin letra')),
+          puntoRecurso(c.audios, 'audio', c.audios ? sprintf(_n('%d audio', '%d audios', c.audios), c.audios) : __('Sin audio')),
+          puntoRecurso(c.editables, 'editable', c.editables ? sprintf(_n('%d partitura editable', '%d partituras editables', c.editables), c.editables) : __('Sin partitura editable')),
+          puntoRecurso(c.youtube, 'youtube', c.youtube ? sprintf(_n('%d vídeo', '%d vídeos', c.youtube), c.youtube) : __('Sin vídeo'), c.youtube ? ' is-yt' : '')),
         h('span', { class: 'pcan-c-uso' + (uso ? '' : ' is-nunca') },
           !state.usoCargado ? '' : uso ? [h('strong', { text: sprintf(_n('%d vez', '%d veces', uso.n), uso.n) }), ' · ' + fechaCorta(uso.ultima)] : __('Nunca')),
         h('span', { class: 'pcan-c-fecha', text: fechaCorta(c.creada) })));

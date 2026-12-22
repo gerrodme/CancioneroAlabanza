@@ -3357,9 +3357,6 @@ window.PIEB_I18N = {
   "Cambios guardados. No quedan más canciones incompletas.": [
    "Changes saved. There are no more incomplete songs."
   ],
-  "Estado": [
-   "Status"
-  ],
   "Vista previa de la canción": [
    "Song preview"
   ],
@@ -3369,17 +3366,52 @@ window.PIEB_I18N = {
   "Contenido": [
    "Content"
   ],
-  "Falta %s": [
-   "Missing %s"
-  ],
-  "Completa": [
-   "Complete"
-  ],
   "Ver ficha": [
    "View song"
   ],
   "Esta canción todavía no tiene partitura ni letra.": [
    "This song has no score or lyrics yet."
+  ],
+  "partituras": [
+   "scores"
+  ],
+  "letra": [
+   "lyrics"
+  ],
+  "audios": [
+   "audio"
+  ],
+  "partituras editables": [
+   "editable scores"
+  ],
+  "vídeos de YouTube": [
+   "YouTube videos"
+  ],
+  "Sin partitura": [
+   "No score"
+  ],
+  "1 letra": [
+   "Has lyrics"
+  ],
+  "Sin letra": [
+   "No lyrics"
+  ],
+  "Sin audio": [
+   "No audio"
+  ],
+  "%d partitura editable": [
+   "%d editable score",
+   "%d editable scores"
+  ],
+  "Sin partitura editable": [
+   "No editable score"
+  ],
+  "%d vídeo": [
+   "%d video",
+   "%d videos"
+  ],
+  "Sin vídeo": [
+   "No video"
   ]
  }
 };

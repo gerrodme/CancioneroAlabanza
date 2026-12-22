@@ -1639,18 +1639,19 @@ a.pcan-barra:hover { background: var(--pc-surface-2); }
   .pcan-resumen-t { white-space: nowrap; }
 }
 
-/* Filas: en móvil, compactas (nº · título, autor y tono/etiquetas/lo que falta) */
+/* Filas: en móvil, compactas (nº · título, autor y tono/etiquetas · recursos) */
 .pcan-thead, .pcan-vp { display: none; }
 /* En estrecho la envoltura de barra y filtros no existe: la barra sigue fija como siempre. */
 .pcan-cabeza { display: contents; }
 .pcan-split-list .pcan-row {
-  display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "num main" "num meta";
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "num main rec" "num meta rec";
   column-gap: 12px; row-gap: 2px; align-items: center;
   scroll-margin: calc(var(--pc-top-h) + var(--pc-cabeza, 0px) + 36px) 0 8px;
 }
 .pcan-split-list .pcan-row > .pcan-num { grid-area: num; }
 .pcan-split-list .pcan-row > .pcan-row-main { grid-area: main; }
 .pcan-split-list .pcan-row > .pcan-row-meta { grid-area: meta; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+.pcan-split-list .pcan-row > .pcan-c-rec { grid-area: rec; }
 .pcan-split-list .pcan-row > .pcan-c-uso, .pcan-split-list .pcan-row > .pcan-c-fecha { display: none; }
 .pcan-c-tono:empty, .pcan-c-tags:empty, .pcan-c-tempo:empty, .pcan-row-sub .pcan-c-tags { display: none; }
 .pcan-c-tempo { color: var(--pc-muted); font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
@@ -1659,9 +1660,13 @@ a.pcan-barra:hover { background: var(--pc-surface-2); }
 .pcan-row-sub { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; min-width: 0; }
 .pcan-row-sub:not(:has(.pcan-row-autor)) { display: none; }
 .pcan-row-autor { max-width: 100%; color: var(--pc-muted); font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.pcan-c-estado { font-size: 11.5px; line-height: 1.3; }
-.pcan-c-estado.is-falta { color: var(--pc-warn); font-weight: 600; }
-.pcan-c-estado.is-ok { display: none; color: var(--pc-muted); }
+.pcan-c-rec { --rec: 22px; display: inline-flex; align-items: center; gap: 2px; }
+.pcan-dot { position: relative; display: grid; place-items: center; width: var(--rec); height: 22px; color: var(--pc-line); }
+.pcan-dot .pcan-ico { width: 14px; height: 14px; }
+.pcan-dot.is-on { color: var(--pc-muted); }
+.pcan-dot.is-on.is-yt { color: #e0453a; }
+:is([data-pcan-theme="pulso"], [data-pcan-theme="sitio"]) .pcan-dot.is-on { color: var(--pc-text); }
+.pcan-dot small { position: absolute; right: -3px; top: -4px; min-width: 14px; padding: 0 3px; border-radius: 999px; background: var(--pc-text); color: var(--pc-bg); font-size: 9px; font-weight: 800; line-height: 14px; text-align: center; }
 .pcan-c-uso, .pcan-c-fecha { color: var(--pc-muted); font-size: 13px; white-space: nowrap; }
 .pcan-c-uso strong { color: var(--pc-text); font-weight: 650; }
 .pcan-c-uso.is-nunca { font-style: italic; }
@@ -1669,6 +1674,8 @@ a.pcan-barra:hover { background: var(--pc-surface-2); }
 /* Pantallas estrechas y tabletas en vertical: zona de toque de 40 px en los filtros */
 @container pcan (max-width: 859px) {
   [data-pcan-theme] .pcan-chips .pcan-chip { height: 40px; }
+  /* Sin tabla, solo los recursos que la canción tiene; los apagados no aportan nada */
+  .pcan-dot:not(.is-on) { display: none; }
 }
 
 /* La biblioteca ocupa todo el ancho; la canción se abre como página propia */
@@ -1699,7 +1706,7 @@ a.pcan-barra:hover { background: var(--pc-surface-2); }
   .pcan:not(.is-app) .pcan-vp { height: 70vh; }
   .pcan-split-list .pcan-list { display: flex !important; flex-direction: column; gap: 0 !important; }
   .pcan-thead, .pcan-split-list .pcan-row {
-    display: grid; grid-template-areas: none; grid-template-columns: 40px minmax(0, 1fr) 76px 46px 104px; column-gap: 10px; align-items: center;
+    display: grid; grid-template-areas: none; grid-template-columns: 40px minmax(0, 1fr) 76px 46px 118px; column-gap: 10px; align-items: center;
   }
   .pcan-thead {
     position: sticky; top: calc(var(--pc-top-h) + var(--pc-cabeza, 110px)); z-index: 10; padding: 6px 8px; margin-bottom: 2px;
@@ -1712,15 +1719,18 @@ a.pcan-barra:hover { background: var(--pc-surface-2); }
     font: inherit; letter-spacing: inherit; text-transform: inherit; text-align: left; cursor: pointer;
   }
   [data-pcan-theme] .pcan-th:hover, [data-pcan-theme] .pcan-th.is-active { color: var(--pc-text); }
+  [data-pcan-theme] .pcan-th-rec { position: relative; display: grid; place-items: center; width: var(--rec); height: 26px; padding: 0; border-radius: 6px; }
+  [data-pcan-theme] .pcan-th-rec:hover, [data-pcan-theme] .pcan-th-rec.is-active { background: var(--pc-surface-2); }
+  .pcan-th-rec .pcan-ico { width: 15px; height: 15px; }
+  .pcan-th-rec .pcan-th-flecha { position: absolute; right: -3px; bottom: -3px; font-size: 10px; line-height: 1; }
   .pcan-split-list .pcan-row { min-height: 54px; padding: 6px 8px; row-gap: 0; }
-  .pcan-split-list .pcan-row > :is(.pcan-num, .pcan-row-main, .pcan-row-meta), .pcan-split-list .pcan-row > .pcan-row-meta > * { grid-area: auto; }
+  .pcan-split-list .pcan-row > :is(.pcan-num, .pcan-row-main, .pcan-row-meta, .pcan-c-rec), .pcan-split-list .pcan-row > .pcan-row-meta > * { grid-area: auto; }
   .pcan-split-list .pcan-row > .pcan-row-meta { display: contents; }
   .pcan-split-list .pcan-row > .pcan-row-meta > .pcan-c-tags { display: none; }
   .pcan-split-list .pcan-row .pcan-row-sub { display: flex; }
   .pcan-split-list .pcan-row .pcan-row-sub .pcan-c-tags { display: inline-flex; }
   .pcan-row-sub .pcan-tag { font-size: 11px; }
   .pcan-split-list .pcan-row .pcan-c-tono:empty, .pcan-split-list .pcan-row .pcan-c-tempo:empty { display: block; }
-  .pcan-split-list .pcan-row .pcan-c-estado.is-ok { display: block; }
   .pcan-split-list .pcan-row .pcan-num { width: 40px; height: 40px; font-size: 14px; }
   .pcan-split-list .pcan-row .pcan-row-title { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
   /* En tabla, filas finas con línea divisoria en todos los temas; la elegida se marca en todos */
@@ -1747,19 +1757,23 @@ a.pcan-barra:hover { background: var(--pc-surface-2); }
   .pcan-vp .pcan-uso-stats > span:last-child { flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 0 8px; font-size: 13px; }
   .pcan-vp .pcan-uso-add > label { display: none; }
 }
-/* Columnas según el ancho de la lista: «Tocada» y «Añadida» solo si sobra sitio para el título */
+/* Columnas según el ancho de la lista: «Tocada» y «Añadida» solo si sobra sitio para el título; con poco, tampoco el tempo (está en la vista previa) */
+@container biblio (max-width: 599px) {
+  .pcan-thead, .pcan-split-list .pcan-row { grid-template-columns: 40px minmax(0, 1fr) 76px 118px; }
+  [data-pcan-theme] .pcan-thead > .pcan-c-tempo, .pcan-split-list .pcan-row .pcan-c-tempo { display: none !important; }
+}
 @container biblio (max-width: 479px) {
-  .pcan-thead, .pcan-split-list .pcan-row { grid-template-columns: 30px minmax(0, 1fr) 46px 42px 76px; column-gap: 6px; }
+  .pcan-thead, .pcan-split-list .pcan-row { grid-template-columns: 30px minmax(0, 1fr) 46px 90px; column-gap: 6px; }
+  .pcan-c-rec { --rec: 18px; gap: 0; }
   .pcan-thead { font-size: 11px; letter-spacing: 0; }
   .pcan-split-list .pcan-row { padding-inline: 4px; }
   .pcan-split-list .pcan-row .pcan-num { width: 30px; }
-  .pcan-split-list .pcan-row .pcan-c-estado { font-size: 11px; }
 }
 @container biblio (min-width: 600px) {
-  .pcan-thead, .pcan-split-list .pcan-row { grid-template-columns: 44px minmax(0, 1fr) 76px 54px 132px; column-gap: 12px; }
+  .pcan-thead, .pcan-split-list .pcan-row { grid-template-columns: 44px minmax(0, 1fr) 76px 54px 118px; column-gap: 12px; }
 }
 @container biblio (min-width: 860px) {
-  .pcan-thead, .pcan-split-list .pcan-row { grid-template-columns: 44px minmax(0, 1fr) 80px 54px 150px 124px 72px; }
+  .pcan-thead, .pcan-split-list .pcan-row { grid-template-columns: 44px minmax(0, 1fr) 80px 54px 118px 124px 72px; }
   [data-pcan-theme] .pcan-thead > :is(.pcan-c-uso, .pcan-c-fecha) { display: inline-flex; }
   .pcan-split-list .pcan-row > .pcan-c-uso, .pcan-split-list .pcan-row > .pcan-c-fecha { display: block; }
 }
